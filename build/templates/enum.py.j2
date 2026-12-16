@@ -1,0 +1,7 @@
+class {{ name }}(StrEnum):
+{%- for member in members %}
+    {{ member.name }} = {{ member.value }}
+{%- if member.doc %}
+{{ member.doc }}
+{%- endif %}
+{%- endfor %}

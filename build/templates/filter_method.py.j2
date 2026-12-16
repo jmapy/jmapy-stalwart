@@ -1,0 +1,4 @@
+    @classmethod
+    def {{ method }}(cls, value: {{ value_type }}) -> FilterCondition:
+        """Filter by {{ label }} (`{{ wire }}`)."""
+        return FilterCondition({{ wire | tojson }}, value)

@@ -1,0 +1,38 @@
+/* The version selector in the sidebar, and the note on the docs of an older
+   version: docs/_templates/sidebar/versions.html and versions.js. */
+
+.sidebar-versions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 var(--sidebar-item-spacing-horizontal) 0.75rem;
+  font-size: var(--sidebar-item-font-size);
+  color: var(--color-sidebar-link-text);
+}
+
+.sidebar-versions select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-sidebar-search-border);
+  border-radius: 0.25rem;
+  background: var(--color-sidebar-search-background);
+  color: var(--color-sidebar-search-text);
+  font: inherit;
+}
+
+.sidebar-versions select:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 1px;
+}
+
+.version-notice {
+  /* A block of its own beside the theme's floated buttons, not under them */
+  display: flow-root;
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.6rem 1rem;
+  border-left: 0.2rem solid var(--color-admonition-title--caution);
+  border-radius: 0.2rem;
+  background: var(--color-admonition-title-background--caution);
+  font-size: var(--font-size--small);
+}

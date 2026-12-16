@@ -1,0 +1,20 @@
+class {{ name }}({{ bases | join(", ") }}):{% if mixins %}  # pyright: ignore[reportUnsafeMultipleInheritance]{% endif %}
+{%- if doc %}
+{{ doc }}
+{% endif %}
+{%- if data_type_name %}
+    __data_type_name__: ClassVar[str] = "{{ data_type_name }}"
+{% endif %}
+{%- for field in fields %}
+    {{ field.declaration }}
+{%- if field.doc %}
+{{ field.doc }}
+{%- endif %}
+{%- endfor %}
+{%- for method in methods %}
+
+{{ method }}
+{%- endfor %}
+{%- if not (doc or fields or methods) %}
+    ...
+{%- endif %}

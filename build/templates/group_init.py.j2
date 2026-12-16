@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Nathan Zilora
+# SPDX-License-Identifier: MIT
+#
+# Generated from the Stalwart v{{ version }} schema. Do not edit.
+{% for line in imports %}
+{{ line }}
+{%- endfor %}
+
+__all__ = [
+{%- for name in names %}
+    {{ name | tojson }},
+{%- endfor %}
+]

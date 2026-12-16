@@ -1,0 +1,9 @@
+{#- The version selector. It names this build's version, and docs/_static/versions.js
+    adds the others from the versions.json at the root of the site, where there is
+    one: a local build has just this one. -#}
+<div class="sidebar-versions" id="version-selector" data-line="{{ version }}" data-page="{{ pagename }}">
+  <label for="version-select">Stalwart</label>
+  <select id="version-select" title="The Stalwart release these docs are for">
+    <option value="{{ version }}" selected>{{ version }} ({{ stalwart_version }})</option>
+  </select>
+</div>

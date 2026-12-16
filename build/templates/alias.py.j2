@@ -1,0 +1,10 @@
+type {{ name }} = Annotated[
+    {% for tag, cls in choices -%}
+    Annotated[{{ cls }}, Tag({{ tag | tojson }})]{% if not loop.last %}
+    | {% endif %}
+    {%- endfor %},
+    BY_TYPE,
+]
+{%- if doc %}
+{{ doc }}
+{%- endif %}

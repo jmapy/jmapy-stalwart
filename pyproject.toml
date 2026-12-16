@@ -1,0 +1,144 @@
+[project]
+name = "jmapy-stalwart"
+# The version of Stalwart the bindings were generated for: `python -m build.main`
+# sets it. See "Versions" in the README.
+version = "1.3.0"
+description = "Stalwart management API (urn:stalwart:jmap) capability for the jmapy client"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Nathan Zilora", email = "njz@cvm.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "jmapy>=1.0.0",
+    "pydantic>=2.12.5",
+]
+keywords = [
+    "jmap",
+    "stalwart",
+    "stalwart-mail",
+    "mail-server",
+    "email",
+    "administration",
+    "asyncio",
+    "pydantic",
+]
+# No License :: classifier: with the license expression above, PEP 639 forbids
+# one. The Python versions are the ones CI tests the wheel on.
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: AsyncIO",
+    "Framework :: Pydantic :: 2",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Communications :: Email",
+    "Topic :: Communications :: Email :: Mail Transport Agents",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/jmapy/jmapy-stalwart"
+Documentation = "https://jmapy.github.io/jmapy-stalwart/"
+Source = "https://github.com/jmapy/jmapy-stalwart"
+Issues = "https://github.com/jmapy/jmapy-stalwart/issues"
+
+[tool.pyright]
+include = ["src", "tests", "build", ".github"]
+# The oldest Python that requires-python allows, so that using something newer
+# is an error here and not only in CI's run on that Python
+pythonVersion = "3.12"
+reportMissingTypeStubs=false
+reportExplicitAny=false
+reportImportCycles=false
+reportImplicitStringConcatenation=false
+
+[tool.ruff]
+lint.select = ["ALL"]
+lint.ignore = [
+    "ISC003",
+    "COM812",
+    "D100", "D415", "D101", "D103", "D107", "D102", "D105", "D203", "D212", "D106", "D104",
+    "PLR2004", "PLR0913", "PLR0917",
+    "S101",
+    "TD003",
+    "FIX002",
+    "FBT001",
+    "RET504",
+    "INP001",
+]
+# The docs' punctuation: "Objects A–Z", and "Management › Directory" for a menu
+lint.allowed-confusables = ["–", "›"]
+
+[tool.ruff.lint.per-file-ignores]
+# Generated from Stalwart's schema: enumeration members such as SPF results are
+# named PASS, which reads as a password to ruff.
+"src/jmapy/capability/stalwart/**" = ["S105"]
+# The generator is a command-line tool: it tells what it does on stdout.
+"build/main.py" = ["T201"]
+# The secrets in tests are made up.
+"tests/**" = ["S105", "S106"]
+# CI's scripts print what they do (T201) and run pip, pytest and Sphinx (S603).
+".github/**" = ["T201", "S603"]
+
+[tool.ruff.format]
+# Python files only: the code blocks in README.md are laid out by hand
+exclude = ["*.md"]
+
+[tool.pytest]
+# Run in parallel on every core; `-n0` runs in this process, for a
+# debugger or a single test.
+addopts = ["-n", "auto"]
+asyncio_mode = "auto"
+asyncio_default_test_loop_scope = "session"
+asyncio_default_fixture_loop_scope = "session"
+
+[tool.coverage.run]
+source = ["jmapy.capability.stalwart"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "src"
+module-name = "jmapy.capability.stalwart"
+namespace = true
+
+[dependency-groups]
+# What the tests need: .github/workflows/test.yml installs it with the wheel
+test = [
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+    "pytest-xdist>=3.9.0",
+]
+dev = [
+    { include-group = "test" },
+    "basedpyright>=1.40.2",
+    # The generator's templates, in build/
+    "jinja2>=3.1.6",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+]
+# Sphinx 9.2 needs Python 3.13, which is more than jmapy-stalwart does. The docs
+# are built with the Python in .python-version. These are markers rather than
+# [tool.uv.dependency-groups] requires-python, which uv writes in uv.lock as a
+# group-requires-python table that uv2nix can't read.
+docs = [
+    "furo>=2025.12.19; python_version >= '3.13'",
+    "sphinx>=9.2.0; python_version >= '3.13'",
+]

@@ -1,0 +1,55 @@
+[
+    {
+        "@type": "create",
+        "object": "Domain",
+        "value": {
+            "dom-a": {
+                "name": "example.com"
+            },
+            "dom-b": {
+                "name": "example2.xyz"
+            }
+        }
+    },
+    {
+        "@type": "create",
+        "object": "Account",
+        "value": {
+            "grp-sales": {
+                "@type": "Group",
+                "name": "sales",
+                "domainId": "#dom-a"
+            },
+            "acc-s": {
+                "@type": "User",
+                "name": "superadmin",
+                "domainId": "#dom-a",
+                "credentials": {
+                    "0": {
+                        "@type": "Password",
+                        "secret": "testpasswordbutnotweak"
+                    }
+                },
+                "roles": {"@type": "Admin"},
+                "permissions": {"@type": "Inherit"}
+            }
+        }
+    },
+    {
+        "@type": "create",
+        "object": "Tracer",
+        "value": {
+            "t-0": {
+                "@type": "Stdout"
+            }
+        }
+    },
+    {
+        "@type": "update",
+        "object": "SystemSettings",
+        "value": {
+            "defaultDomainId": "#dom-a",
+            "defaultHostname": "example.net"
+        }
+    }
+]

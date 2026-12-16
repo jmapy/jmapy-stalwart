@@ -1,0 +1,7 @@
+# The package and its API reference are written by `python -m build.main` from
+# Stalwart's schema; see the README. Marked as generated, GitHub collapses them
+# in a pull request's diff and leaves them out of the language statistics. The
+# files stay committed: they are what gets built, tested and released, and
+# their diff shows how Stalwart's API changed.
+src/** linguist-generated=true
+docs/api/** linguist-generated=true

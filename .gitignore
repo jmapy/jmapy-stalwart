@@ -1,0 +1,31 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+dist/
+wheels/
+wheelhouse/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets
+.env
+
+# Stalwart's schemas, which the generator downloads
+build/schema/
+
+# Test coverage
+.coverage
+.coverage.*
+
+# Nix and direnv
+.direnv/
+result
+
+# Sphinx output
+docs/_build/
+_site/
+
+# Claude Code's local settings
+.claude/

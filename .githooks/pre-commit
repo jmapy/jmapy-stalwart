@@ -1,0 +1,17 @@
+#!/bin/bash
+
+set -e
+
+# Apply what can be fixed automatically, then run the flake's quick checks:
+# ruff (lint and formatting) and basedpyright. The docs, a page for each of
+# Stalwart's objects, take minutes to build: CI builds them, and so does
+# `nix flake check`.
+nix fmt
+system=$(nix eval --impure --raw --expr builtins.currentSystem)
+nix build --no-link ".#checks.$system.ruff" ".#checks.$system.basedpyright"
+
+# Then the tests, in parallel, which takes seconds. With 100% coverage
+# required they run in CI and with `nix flake check`.
+nix develop --command uv run pytest -q
+
+git add -u

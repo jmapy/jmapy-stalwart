@@ -1,0 +1,47 @@
+{%- if gettable %}
+    @override
+    @classmethod
+    def get(  # pyright: ignore[reportIncompatibleMethodOverride]
+        cls,
+        ids: Iterable[ID] | ReferenceBase[Any, list[ID]] | None = None,
+        properties: Iterable[str | ReferenceBase[Any, Any]]
+        | ListReference[Any, str]
+        | None = None,
+        account_id: ID | Reference[Any, ID] | DEFAULT_ACCOUNT = DEFAULT,
+    ) -> MethodChain[GetResponse[{{ alias }}]]:
+        """
+        Fetch {{ name }} objects, each as the class of its variant.
+
+        When `properties` names some, `@type` is asked for too: it tells the
+        variants apart.
+        """
+        return returning(
+            super().get(ids, with_type(properties), account_id),
+            GetResponse[{{ alias }}],
+        )
+{%- endif %}
+{%- if gettable and settable %}
+
+{% endif %}
+{%- if settable %}
+
+    @override
+    @classmethod
+    def set(  # pyright: ignore[reportIncompatibleMethodOverride]
+        cls,
+        if_in_state: str | Reference[Any, str] | None = None,
+        create: Mapping[ID, {{ alias }}] | DictReference[Any, ID, Any] | None = None,
+        update: Mapping[ID, Patch[Any]] | None = None,
+        destroy: Iterable[ID] | ListReference[Any, ID] | None = None,
+        account_id: ID | Reference[Any, ID] | DEFAULT_ACCOUNT = DEFAULT,
+    ) -> MethodChain[SetResponse[Self]]:
+        """
+        Create, update and destroy {{ name }} objects.
+
+        Each one created is an object of a variant's class. An update patches the
+        properties it names, those of a variant's class too.
+        """
+        # Each variant's class is an object of the type, for the server.
+        created = cast("Mapping[ID, Self] | DictReference[Any, ID, Self] | None", create)
+        return super().set(if_in_state, created, update, destroy, account_id)
+{%- endif %}

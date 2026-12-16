@@ -1,0 +1,65 @@
+# Copyright (c) 2026 Nathan Zilora
+# SPDX-License-Identifier: MIT
+#
+# Generated from the Stalwart v{{ version }} schema. Do not edit.
+"""
+The Stalwart management API, urn:stalwart:jmap, for jmapy.
+
+Every object Stalwart is managed through is a data type here, generated from the
+schema of Stalwart {{ version }}. Start the session with StalwartCapability to call
+their methods.
+"""
+
+from collections.abc import AsyncGenerator, Sequence
+from contextlib import asynccontextmanager
+from typing import TYPE_CHECKING, ClassVar, override
+
+from jmapy.capability.base import CapabilityType
+from jmapy.orm import DataType
+from pydantic import BaseModel
+{% for line in imports %}
+{{ line }}
+{%- endfor %}
+
+if TYPE_CHECKING:
+    from jmapy.session import JMAPSession
+
+__all__ = [
+{%- for name in names %}
+    {{ name | tojson }},
+{%- endfor %}
+]
+
+STALWART_VERSION = "{{ version }}"
+"""The version of Stalwart these bindings were generated for."""
+
+
+class StalwartSessionSettings(BaseModel):
+    """What the session resource says of the capability for the whole server."""
+
+
+class StalwartAccountSettings(BaseModel):
+    """What the session resource says of the capability for an account."""
+
+
+class StalwartCapability[S: JMAPSession](
+    CapabilityType[S, StalwartSessionSettings, StalwartAccountSettings]
+):
+    """The Stalwart management API: every object Stalwart is managed through."""
+
+    URN: ClassVar[str] = "urn:stalwart:jmap"
+    SessionInformation: ClassVar[type[BaseModel]] = StalwartSessionSettings
+    AccountInformation: ClassVar[type[BaseModel]] = StalwartAccountSettings
+    DATA_TYPES: ClassVar[Sequence[type[DataType]]] = (  # pyright: ignore[reportIncompatibleVariableOverride]
+{%- for name in data_types %}
+        {{ name }},
+{%- endfor %}
+    )
+
+    def __init__(self, session: S) -> None:  # pyright: ignore[reportMissingSuperCall]
+        self.session: S = session
+
+    @override
+    @asynccontextmanager
+    async def lifespan(self) -> AsyncGenerator[None]:
+        yield
