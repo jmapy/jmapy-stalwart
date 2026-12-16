@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -39,7 +39,11 @@ class MtaQueueQuota(GettableData, SettableData, QueryableData, DataType):  # pyr
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
     description: NullReference[Self, str] = NullReference(str, default=None)
-    """Short description for the quota."""
+    """
+    Short description for the quota.
+
+    It can't be changed once the object is created.
+    """
     key: DictReference[Self, MtaQueueQuotaKey | str, bool] = DictReference(
         MtaQueueQuotaKey | str, bool, default=...
     )

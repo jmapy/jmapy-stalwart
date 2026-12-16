@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -25,6 +25,8 @@ class TlsReportSettings(GettableData, SettableData, DataType):  # pyright: ignor
     Email address that will be used in the From header of the TLS aggregate report
     email.
     """
+    subject: Reference[Self, Expression] = Reference(Expression, default=...)
+    """Subject name that will be used in the TLS aggregate report email."""
     dkim_sign_domain: Reference[Self, Expression] = Reference(Expression, default=...)
     """Which domain's DKIM signatures to use when signing the TLS aggregate report."""
     org_name: Reference[Self, Expression] = Reference(Expression, default=...)

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Self, cast, override
@@ -13,7 +13,6 @@ from jmapy.orm import (
     GetResponse,
     GettableData,
     ListReference,
-    NullReference,
     QueryableData,
     Reference,
     SetResponse,
@@ -76,6 +75,7 @@ from jmapy.capability.stalwart.common import (
 
 type DnsServerVariant = Annotated[
     Annotated[DnsServerTsig, Tag("Tsig")]
+    | Annotated[DnsServerDeprecated1, Tag("Deprecated1")]
     | Annotated[DnsServerCloudflare, Tag("Cloudflare")]
     | Annotated[DnsServerCloud, Tag("DigitalOcean")]
     | Annotated[DnsServerCloud, Tag("DeSEC")]
@@ -150,6 +150,17 @@ type DnsServerVariant = Annotated[
 """DnsServer of any variant, by its `@type`."""
 
 
+class DnsServerDeprecated1(DataType):
+    """RFC2136 (SIG0 - deprecated)."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["Deprecated1"]] = Reference(
+        Literal["Deprecated1"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+
+
 class DnsServer(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """Defines a DNS server for automatic record management."""
 
@@ -161,6 +172,7 @@ class DnsServer(GettableData, SettableData, QueryableData, DataType):  # pyright
         Self,
         Literal[
             "Tsig",
+            "Deprecated1",
             "Cloudflare",
             "DigitalOcean",
             "DeSEC",
@@ -234,6 +246,7 @@ class DnsServer(GettableData, SettableData, QueryableData, DataType):  # pyright
     ] = Reference(
         Literal[
             "Tsig",
+            "Deprecated1",
             "Cloudflare",
             "DigitalOcean",
             "DeSEC",
@@ -308,44 +321,6 @@ class DnsServer(GettableData, SettableData, QueryableData, DataType):  # pyright
         init=False,
     )
     """The variant this is, its `@type`."""
-    timeout: Reference[Self, int] = Reference(int, init=False)
-    """
-    Request timeout for the DNS server.
-
-    In milliseconds.
-    """
-    ttl: Reference[Self, int] = Reference(int, init=False)
-    """
-    The TTL for new DNS record.
-
-    In milliseconds.
-    """
-    poll_interval: Reference[Self, int] = Reference(int, init=False)
-    """
-    How often to check for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_timeout: Reference[Self, int] = Reference(int, init=False)
-    """
-    How long to wait for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_delay: NullReference[Self, int] = NullReference(int, init=False)
-    """
-    Initial delay before first propagation check (useful for slow providers).
-
-    In milliseconds.
-    """
-    description: Reference[Self, str] = Reference(str, init=False)
-    """Short description of this DNS server."""
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, init=False)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
 
     @override
     @classmethod

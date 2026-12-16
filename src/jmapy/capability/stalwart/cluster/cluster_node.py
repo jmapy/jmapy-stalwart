@@ -1,13 +1,13 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
 
 from jmapy.models import ID, UTCDate
-from jmapy.orm import DataType, GettableData, QueryableData, Reference
+from jmapy.orm import DataType, GettableData, QueryableData, Reference, SettableData
 
 
 class ClusterNodeStatus(StrEnum):
@@ -19,7 +19,7 @@ class ClusterNodeStatus(StrEnum):
     """Inactive."""
 
 
-class ClusterNode(GettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
+class ClusterNode(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """Represents a node in the cluster."""
 
     __data_type_name__: ClassVar[str] = "x:ClusterNode"

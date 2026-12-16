@@ -19,22 +19,7 @@ AiModel
 
 .. automodule:: jmapy.capability.stalwart.ai_model
    :members:
-   :exclude-members: AiModel, AiModelOpenAi, AiModelAnthropic, AiModelGemini, AiModelOllama, AiModelTypeSafe
+   :exclude-members: AiModel
 
    .. autoclass:: AiModel
-      :members:
-
-   .. autoclass:: AiModelOpenAi
-      :members:
-
-   .. autoclass:: AiModelAnthropic
-      :members:
-
-   .. autoclass:: AiModelGemini
-      :members:
-
-   .. autoclass:: AiModelOllama
-      :members:
-
-   .. autoclass:: AiModelTypeSafe
       :members:

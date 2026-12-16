@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -33,8 +33,6 @@ class AccountType(StrEnum):
     """User account."""
     GROUP = "Group"
     """Group account."""
-    RESOURCE = "Resource"
-    """Resource account."""
 
 
 class ArchivedItemType(StrEnum):
@@ -50,15 +48,15 @@ class ArchivedItemType(StrEnum):
     """Archived Sieve Script."""
 
 
-class SharedObjectType(StrEnum):
-    MAILBOX = "mailbox"
-    """Mailbox."""
+class IndexDocumentType(StrEnum):
+    EMAIL = "email"
+    """Email."""
     CALENDAR = "calendar"
     """Calendar."""
-    ADDRESS_BOOK = "addressBook"
-    """Address Book."""
-    FILE_NODE = "fileNode"
-    """File Node."""
+    CONTACTS = "contacts"
+    """Contacts."""
+    FILE = "file"
+    """File."""
 
 
 class TaskAccountMaintenanceType(StrEnum):
@@ -70,47 +68,6 @@ class TaskAccountMaintenanceType(StrEnum):
     """Recalculate IMAP UIDs for the account's email messages."""
     RECALCULATE_QUOTA = "recalculateQuota"
     """Recalculate storage quota usage for the account."""
-    REBUILD_SHARES = "rebuildShares"
-    """Rebuild the sharing index of the items the account has shared."""
-
-
-class TaskBlobRecodeCompression(StrEnum):
-    KEEP = "keep"
-    """Leave as is."""
-    DISABLE = "disable"
-    """Disable compression."""
-    LZ4 = "lz4"
-    """LZ4."""
-    ZSTD = "zstd"
-    """Zstandard."""
-
-
-class TaskBookingTimeoutKind(StrEnum):
-    VERIFICATION = "verification"
-    """Email confirmation."""
-    APPROVAL = "approval"
-    """Host approval."""
-    RESCHEDULE = "reschedule"
-    """New time after a host reschedule request."""
-
-
-class TaskPollAction(StrEnum):
-    REMINDER = "reminder"
-    """Remind participants who have not voted."""
-    DIGEST = "digest"
-    """Send the organizer digest."""
-    DEADLINE = "deadline"
-    """Close voting at the deadline."""
-    AUTO_CLOSE = "autoClose"
-    """Close voting when every proposed time has passed."""
-    ARCHIVE = "archive"
-    """Archive after the meeting."""
-    PENDING_VOTE_EXPIRY = "pendingVoteExpiry"
-    """Discard votes whose email was not confirmed in time."""
-    REMOVE_HOLDS = "removeHolds"
-    """Remove tentative holds once the poll is closed or finalized."""
-    VOTE_NOTICE = "voteNotice"
-    """Tell the organizer about a vote once the voter stops changing it."""
 
 
 class TaskSpamFilterMaintenanceType(StrEnum):
@@ -153,12 +110,10 @@ class TaskStoreMaintenanceType(StrEnum):
     """Delete all task manager locks."""
     REMOVE_LOCK_DAV = "removeLockDav"
     """Delete all DAV locks."""
+    REMOVE_SIEVE_ID = "removeSieveId"
+    """Delete all Sieve vacation and duplicate ID lists."""
     REMOVE_GREYLIST = "removeGreylist"
     """Delete all spam filter grey list entries."""
-    BACKUP = "backup"
-    """Back up the data store."""
-    REPAIR_BLOB_MIRROR = "repairBlobMirror"
-    """Repair the mirrored blob store."""
 
 
 class TaskTenantMaintenanceType(StrEnum):
@@ -167,7 +122,10 @@ class TaskTenantMaintenanceType(StrEnum):
 
 
 type TaskVariant = Annotated[
-    Annotated[TaskCalendarAlarmEmail, Tag("CalendarAlarmEmail")]
+    Annotated[TaskIndexDocument, Tag("IndexDocument")]
+    | Annotated[TaskIndexDocument, Tag("UnindexDocument")]
+    | Annotated[TaskIndexTrace, Tag("IndexTrace")]
+    | Annotated[TaskCalendarAlarmEmail, Tag("CalendarAlarmEmail")]
     | Annotated[TaskCalendarAlarmNotification, Tag("CalendarAlarmNotification")]
     | Annotated[TaskCalendarItipMessage, Tag("CalendarItipMessage")]
     | Annotated[TaskMergeThreads, Tag("MergeThreads")]
@@ -181,15 +139,7 @@ type TaskVariant = Annotated[
     | Annotated[TaskSpamFilterMaintenance, Tag("SpamFilterMaintenance")]
     | Annotated[TaskDomainManagement, Tag("AcmeRenewal")]
     | Annotated[TaskDomainManagement, Tag("DkimManagement")]
-    | Annotated[TaskDnsManagement, Tag("DnsManagement")]
-    | Annotated[TaskShareRevokeCleanup, Tag("ShareRevokeCleanup")]
-    | Annotated[TaskReportWindow, Tag("DmarcReportWindow")]
-    | Annotated[TaskReportWindow, Tag("TlsReportWindow")]
-    | Annotated[TaskExternalPublicKeyMaintenance, Tag("ExternalPublicKeyMaintenance")]
-    | Annotated[TaskBlobRecode, Tag("BlobRecode")]
-    | Annotated[TaskBookingMessage, Tag("BookingMessage")]
-    | Annotated[TaskBookingTimeout, Tag("BookingTimeout")]
-    | Annotated[TaskPollMessage, Tag("PollMessage")],
+    | Annotated[TaskDnsManagement, Tag("DnsManagement")],
     BY_TYPE,
 ]
 """Task of any variant, by its `@type`."""
@@ -198,16 +148,7 @@ type TaskVariant = Annotated[
 type TaskStatus = Annotated[
     Annotated[TaskStatusPending, Tag("Pending")]
     | Annotated[TaskStatusRetry, Tag("Retry")]
-    | Annotated[TaskStatusFailed, Tag("Failed")]
-    | Annotated[TaskStatusRetry, Tag("Stalled")],
-    BY_TYPE,
-]
-
-
-type TaskBlobRecodeEncryption = Annotated[
-    Annotated[TaskBlobRecodeEncryptionKeep, Tag("Keep")]
-    | Annotated[TaskBlobRecodeEncryptionDisable, Tag("Disable")]
-    | Annotated[TaskBlobRecodeKey, Tag("Encrypt")],
+    | Annotated[TaskStatusFailed, Tag("Failed")],
     BY_TYPE,
 ]
 
@@ -226,31 +167,24 @@ class TaskStatusPending(DataType):
 
 
 class TaskStatusRetry(DataType):
-    """
-    A `TaskStatusRetry`.
+    """Task scheduled for retry."""
 
-    Task scheduled for retry after a transient failure or Task still retrying after
-    repeated transient failures.
-    """
-
-    data_type: Reference[Self, Literal["Retry", "Stalled"]] = Reference(
-        Literal["Retry", "Stalled"], attr_name="@type"
+    data_type: Reference[Self, Literal["Retry"]] = Reference(
+        Literal["Retry"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
     failure_reason: Reference[Self, str] = Reference(str)
     """Reason for the last failure."""
     due: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
-    """Date and time of the next attempt."""
+    """Due date and time for the task."""
     attempt_number: Reference[Self, int] = Reference(int, default=1)
-    """Number of failed attempts so far."""
+    """Number of attempts made to complete the task."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Date and time when the task was created."""
-    first_failed_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
-    """Date and time of the first failed attempt."""
 
 
 class TaskStatusFailed(DataType):
-    """Task that failed permanently and needs operator action."""
+    """Failed task."""
 
     data_type: Reference[Self, Literal["Failed"]] = Reference(
         Literal["Failed"], attr_name="@type", init=False
@@ -264,6 +198,62 @@ class TaskStatusFailed(DataType):
     """Number of attempts made before the task failed."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Date and time when the task was created."""
+
+
+class TaskIndexDocument(DataType):
+    """Index document or Unindex document."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["IndexDocument", "UnindexDocument"]] = Reference(
+        Literal["IndexDocument", "UnindexDocument"], attr_name="@type"
+    )
+    """The variant this is, its `@type`."""
+    account_id: Reference[Self, ID] = Reference(ID)
+    """
+    Identifier of the account associated with this task.
+
+    It can't be changed once the object is created.
+    """
+    document_id: Reference[Self, str] = Reference(str)
+    """
+    Identifier of the document associated with this task.
+
+    It can't be changed once the object is created.
+    """
+    document_type: Reference[Self, IndexDocumentType | str] = Reference(
+        IndexDocumentType | str, default=...
+    )
+    """
+    Type of document associated with the task.
+
+    It can't be changed once the object is created.
+    """
+    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
+    """Current status of the task."""
+    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
+    """Due date and time for the task."""
+
+
+class TaskIndexTrace(DataType):
+    """Index telemetry trace."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["IndexTrace"]] = Reference(
+        Literal["IndexTrace"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    trace_id: Reference[Self, ID] = Reference(ID)
+    """
+    Identifier of the trace associated with this task.
+
+    It can't be changed once the object is created.
+    """
+    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
+    """Current status of the task."""
+    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
+    """Due date and time for the task."""
 
 
 class TaskCalendarAlarmEmail(DataType):
@@ -301,10 +291,6 @@ class TaskCalendarAlarmEmail(DataType):
     """Timezone identifier for the start date and time."""
     event_end_tz: Reference[Self, int] = Reference(int, init=False)
     """Timezone identifier for the end date and time."""
-    target_account_id: NullReference[Self, ID] = NullReference(ID, init=False)
-    """Account that receives the alarm when it is not the owner of the event."""
-    recurrence_id: NullReference[Self, int] = NullReference(int, init=False)
-    """Recurrence identifier for the alarm, if applicable."""
     due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
     """Due date and time for the task."""
 
@@ -338,8 +324,6 @@ class TaskCalendarAlarmNotification(DataType):
     """Identifier of the calendar event associated with this task."""
     recurrence_id: NullReference[Self, int] = NullReference(int, init=False)
     """Recurrence identifier for the alarm, if applicable."""
-    target_account_id: NullReference[Self, ID] = NullReference(ID, init=False)
-    """Account that receives the alarm when it is not the owner of the event."""
     due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
     """Due date and time for the task."""
 
@@ -416,8 +400,6 @@ class TaskRestoreArchivedItem(DataType):
         ArchivedItemType | str, init=False
     )
     """Type of the archived item associated with the blob."""
-    name: NullReference[Self, str] = NullReference(str, init=False)
-    """Name under which the archived file or Sieve script is restored."""
     account_id: Reference[Self, ID] = Reference(ID, init=False)
     """Identifier of the account to which the archived item belongs."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
@@ -451,10 +433,6 @@ class TaskDestroyAccount(DataType):
         AccountType | str, init=False
     )
     """Type of the deleted account (user or group)."""
-    member_group_ids: DictReference[Self, ID, bool] = DictReference(
-        ID, bool, init=False
-    )
-    """Groups the deleted account was a member of."""
     due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
     """Due date and time for the task."""
 
@@ -624,175 +602,6 @@ class TaskDnsManagement(DataType):
     """Due date and time for the task."""
 
 
-class TaskShareRevokeCleanup(DataType):
-    """Remove per-user data left behind by a revoked share."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["ShareRevokeCleanup"]] = Reference(
-        Literal["ShareRevokeCleanup"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    account_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the account associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    document_id: Reference[Self, str] = Reference(str)
-    """
-    Identifier of the document associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    object_type: Reference[Self, SharedObjectType | str] = Reference(
-        SharedObjectType | str, init=False
-    )
-    """Type of the shared item."""
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
-class TaskReportWindow(DataType):
-    """
-    A `TaskReportWindow`.
-
-    Create the DMARC aggregate reports of an ended window or Create the TLS aggregate
-    reports of an ended window.
-    """
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["DmarcReportWindow", "TlsReportWindow"]] = (
-        Reference(Literal["DmarcReportWindow", "TlsReportWindow"], attr_name="@type")
-    )
-    """The variant this is, its `@type`."""
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    window_end: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
-    """End of the aggregation window whose reports this task creates."""
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
-class TaskExternalPublicKeyMaintenance(DataType):
-    """Fetch external public keys and recheck S/MIME certificates."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["ExternalPublicKeyMaintenance"]] = Reference(
-        Literal["ExternalPublicKeyMaintenance"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
-class TaskBookingMessage(DataType):
-    """Send a booking reminder."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["BookingMessage"]] = Reference(
-        Literal["BookingMessage"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    account_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the account associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    document_id: Reference[Self, str] = Reference(str)
-    """
-    Identifier of the document associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    reminder: Reference[Self, str] = Reference(str, init=False)
-    """Key of the reminder in the booking page's reminders."""
-    start: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
-    """
-    Start of the meeting the reminder was scheduled for; a moved meeting makes the task
-    obsolete.
-    """
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
-class TaskBookingTimeout(DataType):
-    """Release a booking that was not verified, approved or rescheduled in time."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["BookingTimeout"]] = Reference(
-        Literal["BookingTimeout"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    account_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the account associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    document_id: Reference[Self, str] = Reference(str)
-    """
-    Identifier of the document associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    timeout: Reference[Self, TaskBookingTimeoutKind | str] = Reference(
-        TaskBookingTimeoutKind | str, init=False
-    )
-    """What the booking was waiting for."""
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
-class TaskPollMessage(DataType):
-    """
-    A `TaskPollMessage`.
-
-    Send poll reminders and digests, close polls at their deadline and clean up votes
-    and holds.
-    """
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["PollMessage"]] = Reference(
-        Literal["PollMessage"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    account_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the account associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    document_id: Reference[Self, str] = Reference(str)
-    """
-    Identifier of the document associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    action: Reference[Self, TaskPollAction | str] = Reference(
-        TaskPollAction | str, init=False
-    )
-    """What the task does."""
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
 class TaskCalendarItipContents(DataType):
     from_: Reference[Self, str] = Reference(str, init=False)
     """Email address of the sender of the iTIP message."""
@@ -800,8 +609,6 @@ class TaskCalendarItipContents(DataType):
     """Email addresses of the recipients of the iTIP message."""
     is_from_organizer: Reference[Self, bool] = Reference(bool, init=False)
     """Indicates whether the sender is the organizer of the calendar event."""
-    from_name: NullReference[Self, str] = NullReference(str, init=False)
-    """Display name of the sender, taken from the iTIP message."""
     summary: Reference[Self, str] = Reference(str, init=False)
     """Summary of the calendar event associated with the iTIP message."""
     i_calendar_data: Reference[Self, str] = Reference(str, init=False)
@@ -839,71 +646,6 @@ class TaskCalendarItipMessage(DataType):
     """Due date and time for the task."""
 
 
-class TaskBlobRecodeEncryptionKeep(DataType):
-    """Leave as is."""
-
-    data_type: Reference[Self, Literal["Keep"]] = Reference(
-        Literal["Keep"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class TaskBlobRecodeEncryptionDisable(DataType):
-    """Disable encryption."""
-
-    data_type: Reference[Self, Literal["Disable"]] = Reference(
-        Literal["Disable"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class TaskBlobRecodeKey(DataType):
-    """Encrypt with a key."""
-
-    data_type: Reference[Self, Literal["Encrypt"]] = Reference(
-        Literal["Encrypt"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    key_id: Reference[Self, ID] = Reference(ID)
-    """Key used to encrypt each blob."""
-
-
-class TaskBlobRecode(DataType):
-    """Rewrite stored blobs with new compression and encryption settings."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["BlobRecode"]] = Reference(
-        Literal["BlobRecode"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    compression: Reference[Self, TaskBlobRecodeCompression | str] = Reference(
-        TaskBlobRecodeCompression | str, default=TaskBlobRecodeCompression.KEEP
-    )
-    """
-    Compression to apply to each blob.
-
-    It can't be changed once the object is created.
-    """
-    encryption: Reference[Self, TaskBlobRecodeEncryption] = Reference(
-        TaskBlobRecodeEncryption, default=...
-    )
-    """
-    Encryption to apply to each blob.
-
-    It can't be changed once the object is created.
-    """
-    shard_index: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Index of the blob shard to recode; when empty, the task schedules one task per
-    shard.
-    """
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
 class Task(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """Represents a background task scheduled for execution."""
 
@@ -914,6 +656,9 @@ class Task(GettableData, SettableData, QueryableData, DataType):  # pyright: ign
     data_type: Reference[
         Self,
         Literal[
+            "IndexDocument",
+            "UnindexDocument",
+            "IndexTrace",
             "CalendarAlarmEmail",
             "CalendarAlarmNotification",
             "CalendarItipMessage",
@@ -929,17 +674,12 @@ class Task(GettableData, SettableData, QueryableData, DataType):  # pyright: ign
             "AcmeRenewal",
             "DkimManagement",
             "DnsManagement",
-            "ShareRevokeCleanup",
-            "DmarcReportWindow",
-            "TlsReportWindow",
-            "ExternalPublicKeyMaintenance",
-            "BlobRecode",
-            "BookingMessage",
-            "BookingTimeout",
-            "PollMessage",
         ],
     ] = Reference(
         Literal[
+            "IndexDocument",
+            "UnindexDocument",
+            "IndexTrace",
             "CalendarAlarmEmail",
             "CalendarAlarmNotification",
             "CalendarItipMessage",
@@ -955,14 +695,6 @@ class Task(GettableData, SettableData, QueryableData, DataType):  # pyright: ign
             "AcmeRenewal",
             "DkimManagement",
             "DnsManagement",
-            "ShareRevokeCleanup",
-            "DmarcReportWindow",
-            "TlsReportWindow",
-            "ExternalPublicKeyMaintenance",
-            "BlobRecode",
-            "BookingMessage",
-            "BookingTimeout",
-            "PollMessage",
         ],
         attr_name="@type",
         init=False,

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -11,25 +11,28 @@ from jmapy.models import ID
 from jmapy.orm import (
     DataType,
     DictReference,
+    GetResponse,
+    GettableData,
     ListReference,
     NullReference,
+    QueryableData,
     Reference,
     SetResponse,
     SettableData,
 )
-from jmapy.orm.base import DEFAULT, DEFAULT_ACCOUNT, MethodChain
+from jmapy.orm.base import DEFAULT, DEFAULT_ACCOUNT, MethodChain, ReferenceBase
 from jmapy.orm.set import Patch
 from pydantic import Tag
 
-from jmapy.capability.stalwart._variants import BY_TYPE
+from jmapy.capability.stalwart._variants import BY_TYPE, returning, with_type
 from jmapy.capability.stalwart.enums import DmarcDisposition
 
 
 class SpamClassifyParameters(StrEnum):
     BIT7 = "bit7"
     """7-bit message content."""
-    BIT8_MIME = "bit8Mime"
-    """8-bit MIME message content."""
+    BIT8_MIME_8_BIT_MIME_MESSAGE_CONTENT = "bit8Mime - 8-bit MIME message content"
+    """bit8Mime - 8-bit MIME message content."""
     BINARY_MIME = "binaryMime"
     """Binary MIME message content."""
     SMTP_UTF8 = "smtpUtf8"
@@ -57,7 +60,7 @@ class SpamClassifyTagDisposition(StrEnum):
 
 
 type ActionVariant = Annotated[
-    Annotated[ReloadSettingsResult, Tag("ReloadSettings")]
+    Annotated[ActionReloadSettings, Tag("ReloadSettings")]
     | Annotated[ActionReloadTlsCertificates, Tag("ReloadTlsCertificates")]
     | Annotated[ActionReloadLookupStores, Tag("ReloadLookupStores")]
     | Annotated[ActionReloadBlockedIps, Tag("ReloadBlockedIps")]
@@ -85,7 +88,7 @@ type DmarcTroubleshootAuthResult = Annotated[
 ]
 
 
-class ReloadSettingsResult(DataType):
+class ActionReloadSettings(DataType):
     """Reload: Server settings."""
 
     id: Reference[Self, ID] = Reference(ID, init=False)
@@ -94,10 +97,6 @@ class ReloadSettingsResult(DataType):
         Literal["ReloadSettings"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    warnings: DictReference[Self, str, bool] = DictReference(str, bool, init=False)
-    """
-    Warnings reported while building the new configuration, such as licence problems.
-    """
 
 
 class ActionReloadTlsCertificates(DataType):
@@ -233,16 +232,13 @@ class DmarcTroubleshoot(DataType):
     """Remote IP address of the SMTP client."""
     ehlo_domain: Reference[Self, str] = Reference(str)
     """EHLO domain provided by the SMTP client."""
+    mail_from: Reference[Self, str] = Reference(str)
+    """MAIL FROM address provided by the SMTP client."""
     spf_ehlo_domain: Reference[Self, str] = Reference(str)
     """Domain used for SPF check based on EHLO domain."""
     spf_mail_from_domain: Reference[Self, str] = Reference(str)
     """Domain used for SPF check based on MAIL FROM address."""
-    mail_from: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    MAIL FROM address provided by the SMTP client, or null for the null reverse-path
-    (MAIL FROM:<>).
-    """
-    rcpt_to: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
+    to: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
     """
     RCPT TO addresses provided by the SMTP client, used for DKIM2 envelope verification.
     """
@@ -320,20 +316,17 @@ class SpamClassify(DataType):
     """Remote IP address of the SMTP client."""
     ehlo_domain: Reference[Self, str] = Reference(str)
     """EHLO domain provided by the SMTP client."""
+    env_from: Reference[Self, str] = Reference(str)
+    """MAIL FROM address provided by the SMTP client."""
     authenticated_as: NullReference[Self, str] = NullReference(str, default=None)
     """Authentication identity of the SMTP client, if authenticated."""
     is_tls: Reference[Self, bool] = Reference(bool, default=True)
     """Whether the SMTP connection is secured with TLS."""
-    mail_from: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    MAIL FROM address provided by the SMTP client, or null for the null reverse-path
-    (MAIL FROM:<>).
-    """
-    mail_from_parameters: NullReference[Self, SpamClassifyParameters | str] = (
+    env_from_parameters: NullReference[Self, SpamClassifyParameters | str] = (
         NullReference(SpamClassifyParameters | str, default=None)
     )
     """Parameters related to the MAIL FROM address."""
-    rcpt_to: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
+    env_rcpt_to: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
     """List of RCPT TO addresses provided by the SMTP client."""
     score: Reference[Self, float] = Reference(float, init=False)
     """Spam score for the classified message."""
@@ -345,28 +338,9 @@ class SpamClassify(DataType):
         str, SpamClassifyTag, init=False
     )
     """List of tags contributing to the spam classification of the message."""
-    ai_gate: NullReference[Self, str] = NullReference(str, init=False)
-    """
-    Outcome of the AI classifier gate: "run" when the classifier was queried, otherwise
-    the reason it was skipped.
-
-    Enterprise feature.
-    """
-    ai_verdict: NullReference[Self, str] = NullReference(str, init=False)
-    """
-    Verdict of the AI classifier in the format of the X-Spam-AI header.
-
-    Enterprise feature.
-    """
-    ai_facts: NullReference[Self, str] = NullReference(str, init=False)
-    """
-    Message facts sent to the AI classifier, as JSON.
-
-    Enterprise feature.
-    """
 
 
-class Action(SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
+class Action(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """
     The `x:Action` object.
 
@@ -411,6 +385,27 @@ class Action(SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInh
         init=False,
     )
     """The variant this is, its `@type`."""
+
+    @override
+    @classmethod
+    def get(  # pyright: ignore[reportIncompatibleMethodOverride]
+        cls,
+        ids: Iterable[ID] | ReferenceBase[Any, list[ID]] | None = None,
+        properties: Iterable[str | ReferenceBase[Any, Any]]
+        | ListReference[Any, str]
+        | None = None,
+        account_id: ID | Reference[Any, ID] | DEFAULT_ACCOUNT = DEFAULT,
+    ) -> MethodChain[GetResponse[ActionVariant]]:
+        """
+        Fetch Action objects, each as the class of its variant.
+
+        When `properties` names some, `@type` is asked for too: it tells the
+        variants apart.
+        """
+        return returning(
+            super().get(ids, with_type(properties), account_id),
+            GetResponse[ActionVariant],
+        )
 
     @override
     @classmethod

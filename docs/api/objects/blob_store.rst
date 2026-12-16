@@ -19,7 +19,7 @@ BlobStore
 
 .. automodule:: jmapy.capability.stalwart.blob_store
    :members:
-   :exclude-members: BlobStore, BlobStoreDefault, ShardedBlobStore, FileSystemStore, MirroredBlobStore
+   :exclude-members: BlobStore, BlobStoreDefault, ShardedBlobStore, S3Store, AzureStore, FileSystemStore
 
    .. autoclass:: BlobStore
       :members:
@@ -30,8 +30,11 @@ BlobStore
    .. autoclass:: ShardedBlobStore
       :members:
 
-   .. autoclass:: FileSystemStore
+   .. autoclass:: S3Store
       :members:
 
-   .. autoclass:: MirroredBlobStore
+   .. autoclass:: AzureStore
+      :members:
+
+   .. autoclass:: FileSystemStore
       :members:

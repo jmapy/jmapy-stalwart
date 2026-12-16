@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Self, cast, override
@@ -24,7 +24,6 @@ from pydantic import Tag
 
 from jmapy.capability.stalwart._variants import BY_TYPE, returning, with_type
 from jmapy.capability.stalwart.common import (
-    KeepStore,
     RedisClusterStore,
     RedisSentinelStore,
     RedisStore,
@@ -40,8 +39,7 @@ type CoordinatorVariant = Annotated[
     | Annotated[ZenohCoordinator, Tag("Zenoh")]
     | Annotated[RedisStore, Tag("Redis")]
     | Annotated[RedisClusterStore, Tag("RedisCluster")]
-    | Annotated[RedisSentinelStore, Tag("RedisSentinel")]
-    | Annotated[KeepStore, Tag("Keep")],
+    | Annotated[RedisSentinelStore, Tag("RedisSentinel")],
     BY_TYPE,
 ]
 """Coordinator of any variant, by its `@type`."""
@@ -59,7 +57,7 @@ class CoordinatorDisabled(DataType):
 
 
 class CoordinatorDefault(DataType):
-    """Use in-memory store (Stalwart Keep or Redis only)."""
+    """Use in-memory store (Redis only)."""
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
@@ -79,29 +77,21 @@ class KafkaCoordinator(DataType):
     )
     """The variant this is, its `@type`."""
     group_id: Reference[Self, str] = Reference(str)
-    """
-    Consumer group ID prefix. Each node joins its own consumer group, named after this
-    prefix followed by a dash and the node ID, so that every node receives every
-    notification.
-    """
-    hosts: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
-    """Kafka bootstrap brokers, as host:port pairs."""
-    message_timeout: Reference[Self, int] = Reference(int, default=5000)
+    """Consumer group ID."""
+    brokers: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
+    """List of Kafka brokers."""
+    timeout_message: Reference[Self, int] = Reference(int, default=5000)
     """
     Timeout for message processing.
 
     In milliseconds.
     """
-    session_timeout: Reference[Self, int] = Reference(int, default=5000)
+    timeout_session: Reference[Self, int] = Reference(int, default=5000)
     """
     Timeout for session.
 
     In milliseconds.
     """
-    use_tls: Reference[Self, bool] = Reference(bool, default=...)
-    """Use TLS to connect to the Kafka brokers."""
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Allow invalid TLS certificates when connecting to the Kafka brokers."""
 
 
 class NatsCoordinator(DataType):
@@ -113,17 +103,17 @@ class NatsCoordinator(DataType):
         Literal["Nats"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    hosts: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
-    """NATS servers to connect to, as host:port pairs."""
+    addresses: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
+    """Address of the NATS server."""
     max_reconnects: NullReference[Self, int] = NullReference(int, default=None)
     """Maximum number of times to attempt to reconnect to the server."""
-    connect_timeout: Reference[Self, int] = Reference(int, default=5000)
+    timeout_connection: Reference[Self, int] = Reference(int, default=5000)
     """
     Timeout for establishing a connection to the server.
 
     In milliseconds.
     """
-    request_timeout: Reference[Self, int] = Reference(int, default=10000)
+    timeout_request: Reference[Self, int] = Reference(int, default=10000)
     """
     Timeout for requests to the server.
 
@@ -135,17 +125,17 @@ class NatsCoordinator(DataType):
 
     In milliseconds.
     """
-    client_capacity: Reference[Self, int] = Reference(int, default=2048)
+    capacity_client: Reference[Self, int] = Reference(int, default=2048)
     """
     By default, Client dispatches op's to the Client onto the channel with capacity of
     2048. This option enables overriding it.
     """
-    read_buffer_capacity: Reference[Self, int] = Reference(int, default=65535)
+    capacity_read_buffer: Reference[Self, int] = Reference(int, default=65535)
     """
     Sets the initial capacity of the read buffer. Which is a buffer used to gather
     partial protocol messages.
     """
-    subscription_capacity: Reference[Self, int] = Reference(int, default=65536)
+    capacity_subscription: Reference[Self, int] = Reference(int, default=65536)
     """
     Sets the capacity for Subscribers. Exceeding it will trigger slow consumer error
     callback and drop messages.
@@ -153,9 +143,7 @@ class NatsCoordinator(DataType):
     no_echo: Reference[Self, bool] = Reference(bool, default=True)
     """Disables delivering messages that were published from the same connection."""
     use_tls: Reference[Self, bool] = Reference(bool, default=...)
-    """Use TLS to connect to the NATS server."""
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Allow invalid TLS certificates when connecting to the NATS server."""
+    """Use TLS to connect to the store."""
     auth_username: NullReference[Self, str] = NullReference(str, default="stalwart")
     """Username to connect to the store."""
     auth_secret: Reference[Self, SecretKeyOptional] = Reference(
@@ -199,7 +187,6 @@ class Coordinator(GettableData, SettableData, DataType):  # pyright: ignore[repo
             "Redis",
             "RedisCluster",
             "RedisSentinel",
-            "Keep",
         ],
     ] = Reference(
         Literal[
@@ -211,7 +198,6 @@ class Coordinator(GettableData, SettableData, DataType):  # pyright: ignore[repo
             "Redis",
             "RedisCluster",
             "RedisSentinel",
-            "Keep",
         ],
         attr_name="@type",
         init=False,

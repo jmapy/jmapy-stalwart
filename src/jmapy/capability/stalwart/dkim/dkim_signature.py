@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -29,15 +29,12 @@ from jmapy.capability.stalwart.common import SecretText
 
 
 class Dkim2Flag(StrEnum):
+    DONOTMODIFY = "donotmodify"
+    """Request that the message not be modified in transit."""
+    DONOTEXPLODE = "donotexplode"
+    """Request that the message not be delivered to more than one recipient."""
     FEEDBACK = "feedback"
     """Request feedback about how the message is handled during delivery."""
-
-
-class Dkim2HashAlgorithm(StrEnum):
-    SHA256 = "sha256"
-    """SHA-256."""
-    SHA512 = "sha512"
-    """SHA-512."""
 
 
 class DkimCanonicalization(StrEnum):
@@ -73,8 +70,7 @@ type DkimSignatureVariant = Annotated[
     Annotated[Dkim1Signature, Tag("Dkim1Ed25519Sha256")]
     | Annotated[Dkim1Signature, Tag("Dkim1RsaSha256")]
     | Annotated[Dkim2Signature, Tag("Dkim2Ed25519Sha256")]
-    | Annotated[Dkim2Signature, Tag("Dkim2RsaSha256")]
-    | Annotated[Dkim2Signature, Tag("Dkim2MlDsa44")],
+    | Annotated[Dkim2Signature, Tag("Dkim2RsaSha256")],
     BY_TYPE,
 ]
 """DkimSignature of any variant, by its `@type`."""
@@ -145,23 +141,19 @@ class Dkim1Signature(DataType):
     """
     public_key: Reference[Self, str] = Reference(str, init=False)
     """
-    Base64-encoded public key published in the p= tag of the DNS record, derived from
-    the private key.
+    PEM-encoded public key used to verify signatures, derived from the private key.
     """
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Creation date of the DKIM signature."""
 
 
 class Dkim2Signature(DataType):
-    """DKIM2 (Ed25519 SHA-256), DKIM2 (RSA SHA-256) or DKIM2 (ML-DSA-44)."""
+    """DKIM2 (Ed25519 SHA-256) or DKIM2 (RSA SHA-256)."""
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
-    data_type: Reference[
-        Self, Literal["Dkim2Ed25519Sha256", "Dkim2RsaSha256", "Dkim2MlDsa44"]
-    ] = Reference(
-        Literal["Dkim2Ed25519Sha256", "Dkim2RsaSha256", "Dkim2MlDsa44"],
-        attr_name="@type",
+    data_type: Reference[Self, Literal["Dkim2Ed25519Sha256", "Dkim2RsaSha256"]] = (
+        Reference(Literal["Dkim2Ed25519Sha256", "Dkim2RsaSha256"], attr_name="@type")
     )
     """The variant this is, its `@type`."""
     selector: Reference[Self, str] = Reference(str)
@@ -178,15 +170,8 @@ class Dkim2Signature(DataType):
         Dkim2Flag | str, bool, default=...
     )
     """
-    Flags added to the signature, such as a request for feedback about how the message
-    is handled.
-    """
-    instance_hashes: DictReference[Self, Dkim2HashAlgorithm | str, bool] = (
-        DictReference(Dkim2HashAlgorithm | str, bool, default=...)
-    )
-    """
-    Hash algorithms used for the header and body hashes of the Message-Instance header
-    fields added when signing.
+    Policy flags added to the signature, requesting downstream handlers to honor
+    delivery constraints or provide feedback.
     """
     private_key: Reference[Self, SecretText] = Reference(SecretText, default=...)
     """PEM-encoded private key used to sign outgoing messages."""
@@ -203,8 +188,7 @@ class Dkim2Signature(DataType):
     """
     public_key: Reference[Self, str] = Reference(str, init=False)
     """
-    Base64-encoded public key published in the p= tag of the DNS record, derived from
-    the private key.
+    PEM-encoded public key used to verify signatures, derived from the private key.
     """
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Creation date of the DKIM signature."""
@@ -224,7 +208,6 @@ class DkimSignature(GettableData, SettableData, QueryableData, DataType):  # pyr
             "Dkim1RsaSha256",
             "Dkim2Ed25519Sha256",
             "Dkim2RsaSha256",
-            "Dkim2MlDsa44",
         ],
     ] = Reference(
         Literal[
@@ -232,7 +215,6 @@ class DkimSignature(GettableData, SettableData, QueryableData, DataType):  # pyr
             "Dkim1RsaSha256",
             "Dkim2Ed25519Sha256",
             "Dkim2RsaSha256",
-            "Dkim2MlDsa44",
         ],
         attr_name="@type",
         init=False,
@@ -252,8 +234,7 @@ class DkimSignature(GettableData, SettableData, QueryableData, DataType):  # pyr
     """PEM-encoded private key used to sign outgoing messages."""
     public_key: Reference[Self, str] = Reference(str, init=False)
     """
-    Base64-encoded public key published in the p= tag of the DNS record, derived from
-    the private key.
+    PEM-encoded public key used to verify signatures, derived from the private key.
     """
     stage: Reference[Self, DkimRotationStage | str] = Reference(
         DkimRotationStage | str, init=False

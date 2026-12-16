@@ -11,7 +11,7 @@ The objects under Management › Observability in Stalwart's WebUI.
      - Methods
    * - :doc:`Log <../objects/log>`
      - Represents a server log entry.
-     - ``get``, ``query``
+     - ``get``, ``set``, ``query``
 
 .. toctree::
    :hidden:

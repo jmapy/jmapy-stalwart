@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -48,8 +48,6 @@ class AcmeProvider(GettableData, SettableData, QueryableData, DataType):  # pyri
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
-    description: Reference[Self, str] = Reference(str)
-    """A name for this provider, used to identify it when selecting it for a domain."""
     directory: Reference[Self, str] = Reference(
         str, default="https://acme-v02.api.letsencrypt.org/directory"
     )
@@ -85,6 +83,8 @@ class AcmeProvider(GettableData, SettableData, QueryableData, DataType):  # pyri
 
     It can't be changed once the object is created.
     """
+    max_retries: Reference[Self, int] = Reference(int, default=10)
+    """Maximum number of retry attempts for failed challenges."""
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
     """
     Identifier for the tenant this ACME provider belongs to.
@@ -100,24 +100,10 @@ class AcmeProvider(GettableData, SettableData, QueryableData, DataType):  # pyri
     """
     account_key: Reference[Self, str] = Reference(str, init=False)
     """The account key used to authenticate with the ACME provider."""
-    account_hash_prefix: NullReference[Self, str] = NullReference(str, init=False)
+    description: Reference[Self, str] = Reference(str, init=False)
     """
-    The prefix for hashed account URIs advertised by the ACME server in its directory,
-    used to build DNS-PERSIST-01 validation records.
-    """
-    issuer_domain_names: DictReference[Self, str, bool] = DictReference(
-        str, bool, init=False
-    )
-    """
-    The issuer domain names advertised by the ACME server in its directory for
-    DNS-PERSIST-01 validation records.
-    """
-    caa_identities: DictReference[Self, str, bool] = DictReference(
-        str, bool, init=False
-    )
-    """
-    The CAA issuer domain names advertised by the ACME server in its directory,
-    published in CAA issue records.
+    Descriptive label for this provider, built from the directory URL and the contact
+    address.
     """
 
     @classmethod

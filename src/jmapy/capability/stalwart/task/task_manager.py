@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import Annotated, ClassVar, Literal, Self
 
@@ -33,7 +33,7 @@ class TaskRetryStrategyBackoff(DataType):
 
     In milliseconds.
     """
-    max_delay: Reference[Self, int] = Reference(int, default=21600000)
+    max_delay: Reference[Self, int] = Reference(int, default=1800000)
     """
     Maximum delay between retry attempts.
 
@@ -59,21 +59,21 @@ class TaskRetryStrategyFixed(DataType):
 
 
 class TaskManager(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
-    """Configures how background tasks are retried after transient failures."""
+    """Configures task execution settings including retry strategies."""
 
     __data_type_name__: ClassVar[str] = "x:TaskManager"
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
-    alert_after: Reference[Self, int] = Reference(int, default=5)
+    max_attempts: Reference[Self, int] = Reference(int, default=3)
+    """Maximum number of attempts for retrying a task."""
+    total_deadline: Reference[Self, int] = Reference(int, default=21600000)
     """
-    Number of failed attempts after which a task is reported as stalled; stalled tasks
-    keep retrying with the configured strategy.
+    Total deadline for retrying a task before it is marked as failed.
+
+    In milliseconds.
     """
     strategy: Reference[Self, TaskRetryStrategy] = Reference(
         TaskRetryStrategy, default=...
     )
-    """
-    Strategy used to compute the delay before a task that failed with a transient error
-    is retried.
-    """
+    """Strategy to use for retrying failed tasks."""

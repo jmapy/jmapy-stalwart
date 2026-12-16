@@ -7,9 +7,7 @@ Metric
    * - In the API
      - ``x:Metric``
    * - Methods
-     - ``Metric.get``, ``Metric.query``
-   * - Edition
-     - Enterprise
+     - ``Metric.get``, ``Metric.set``, ``Metric.query``
    * - Stalwart's reference
      - `Metric <https://stalw.art/docs/ref/object/metric/>`__
    * - Import

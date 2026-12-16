@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -58,5 +58,12 @@ class SieveSystemInterpreter(GettableData, SettableData, DataType):  # pyright: 
     """Maximum number CPU cycles a script can use."""
     max_nested_includes: Reference[Self, int] = Reference(int, default=5)
     """Maximum number of nested includes."""
+    duplicate_expiry: Reference[Self, int] = Reference(int, default=604800000)
+    """
+    Default expiration time for IDs stored by the duplicate extension from trusted
+    scripts.
+
+    In milliseconds.
+    """
     max_var_size: Reference[Self, int] = Reference(int, default=52428800)
     """Maximum size of a variable."""

@@ -1,9 +1,9 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
-from typing import ClassVar, Self
+from typing import Annotated, ClassVar, Literal, Self
 
 from jmapy.models import ID, UTCDate
 from jmapy.orm import (
@@ -14,8 +14,32 @@ from jmapy.orm import (
     Reference,
     SettableData,
 )
+from pydantic import Tag
 
-from jmapy.capability.stalwart.common import PublicText, SecretText
+from jmapy.capability.stalwart._variants import BY_TYPE
+from jmapy.capability.stalwart.common import (
+    SecretKeyEnvironmentVariable,
+    SecretKeyFile,
+    SecretText,
+)
+
+type PublicText = Annotated[
+    Annotated[PublicTextValue, Tag("Text")]
+    | Annotated[SecretKeyEnvironmentVariable, Tag("EnvironmentVariable")]
+    | Annotated[SecretKeyFile, Tag("File")],
+    BY_TYPE,
+]
+
+
+class PublicTextValue(DataType):
+    """Text value."""
+
+    data_type: Reference[Self, Literal["Text"]] = Reference(
+        Literal["Text"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    value: Reference[Self, str] = Reference(str)
+    """Text value."""
 
 
 class Certificate(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]

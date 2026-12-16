@@ -7,7 +7,7 @@ Log
    * - In the API
      - ``x:Log``
    * - Methods
-     - ``Log.get``, ``Log.query``
+     - ``Log.get``, ``Log.set``, ``Log.query``
    * - In the WebUI
      - Management › Observability › Logs
    * - Stalwart's reference

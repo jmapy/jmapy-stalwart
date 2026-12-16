@@ -735,7 +735,7 @@ wheels = [
 
 [[package]]
 name = "jmapy-stalwart"
-version = "1.3.0"
+version = "0.16.27"
 source = { editable = "." }
 dependencies = [
     { name = "jmapy" },

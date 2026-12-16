@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -23,6 +23,10 @@ class SearchCalendarField(StrEnum):
     """Event Owner."""
     ATTENDEE = "attendee"
     """Event Attendee."""
+    START = "start"
+    """Event Start Date."""
+    UID = "uid"
+    """Event UID."""
 
 
 class SearchContactField(StrEnum):
@@ -46,6 +50,8 @@ class SearchContactField(StrEnum):
     """Contact Address."""
     NOTE = "note"
     """Contact Note."""
+    UID = "uid"
+    """Contact UID."""
 
 
 class SearchEmailField(StrEnum):
@@ -63,16 +69,32 @@ class SearchEmailField(StrEnum):
     """Body Content."""
     ATTACHMENT = "attachment"
     """Attachment Content."""
+    RECEIVED_AT = "receivedAt"
+    """Received Date."""
+    SENT_AT = "sentAt"
+    """Sent Date."""
+    SIZE = "size"
+    """Message Size."""
+    HAS_ATTACHMENT = "hasAttachment"
+    """Has Attachment."""
     HEADERS = "headers"
     """Email Headers."""
+
+
+class SearchTracingField(StrEnum):
+    EVENT_TYPE = "eventType"
+    """Event Type."""
+    QUEUE_ID = "queueId"
+    """Queue ID."""
+    KEYWORDS = "keywords"
+    """Keywords."""
 
 
 class Search(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """
     The `x:Search` object.
 
-    Configures full-text search indexing for emails, calendars, contacts, files, and
-    tracing.
+    Configures full-text search indexing for emails, calendars, contacts, and tracing.
     """
 
     __data_type_name__: ClassVar[str] = "x:Search"
@@ -87,8 +109,6 @@ class Search(GettableData, SettableData, DataType):  # pyright: ignore[reportUns
         Locale | str, bool, default=...
     )
     """List of languages to enable for full-text search."""
-    max_concurrent_index_tasks: Reference[Self, int] = Reference(int, default=5)
-    """Maximum number of indexing tasks that run at the same time."""
     index_batch_size: Reference[Self, int] = Reference(int, default=100)
     """Number of items to process in each batch during indexing operations."""
     index_email: Reference[Self, bool] = Reference(bool, default=True)
@@ -109,45 +129,17 @@ class Search(GettableData, SettableData, DataType):  # pyright: ignore[reportUns
         DictReference(SearchContactField | str, bool, default=...)
     )
     """List of contact fields to index."""
-    index_files: Reference[Self, bool] = Reference(bool, default=True)
-    """
-    Enable full-text search indexing for file storage content (file names are always
-    searchable).
-    """
-    max_extract_document_size: Reference[Self, int] = Reference(int, default=67108864)
-    """
-    Maximum size in bytes of a document (file or email attachment) from which text is
-    extracted for indexing.
-    """
-    max_extract_text_size: Reference[Self, int] = Reference(int, default=4194304)
-    """Maximum amount of text in bytes extracted from a single document for indexing."""
-    max_extract_decompressed_size: Reference[Self, int] = Reference(
-        int, default=268435456
-    )
-    """
-    Maximum number of bytes decompressed while extracting text from a single document.
-    """
-    max_extract_part_size: Reference[Self, int] = Reference(int, default=67108864)
-    """
-    Maximum decompressed size in bytes of a single part (XML part, EPUB chapter or PDF
-    stream) inside a document.
-    """
-    max_extract_parts: Reference[Self, int] = Reference(int, default=10000)
-    """
-    Maximum number of parts (XML parts, slides, sheets or chapters) read from a single
-    document.
-    """
-    max_extract_archive_entries: Reference[Self, int] = Reference(int, default=10000)
-    """
-    Maximum number of ZIP entries accepted in an Office, OpenDocument or EPUB file.
-    """
-    max_extract_pdf_objects: Reference[Self, int] = Reference(int, default=1048576)
-    """Maximum number of objects in a PDF cross-reference table."""
-    max_extract_rtf_depth: Reference[Self, int] = Reference(int, default=256)
-    """Maximum group nesting depth of an RTF document."""
     index_telemetry: Reference[Self, bool] = Reference(bool, default=True)
     """
     Enable full-text search indexing for tracing data.
+
+    Enterprise feature.
+    """
+    index_tracing_fields: DictReference[Self, SearchTracingField | str, bool] = (
+        DictReference(SearchTracingField | str, bool, default=...)
+    )
+    """
+    List of tracing fields to index.
 
     Enterprise feature.
     """

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -55,29 +55,15 @@ class ArchivedEmail(DataType):
     )
     """The variant this is, its `@type`."""
     from_: Reference[Self, str] = Reference(str)
-    """
-    Sender of the archived email message.
-
-    It can't be changed once the object is created.
-    """
+    """Sender of the archived email message."""
     subject: Reference[Self, str] = Reference(str)
-    """
-    Subject of the archived email message.
-
-    It can't be changed once the object is created.
-    """
+    """Subject of the archived email message."""
     blob_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the archived blob.
-
-    It can't be changed once the object is created.
-    """
+    """Identifier of the archived blob."""
+    account_id: Reference[Self, ID] = Reference(ID)
+    """The account to which the archived item belongs."""
     received_at: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
-    """
-    Received date of the archived email message.
-
-    It can't be changed once the object is created.
-    """
+    """Received date of the archived email message."""
     size: Reference[Self, int] = Reference(int, default=0)
     """
     Size of the archived email message.
@@ -85,11 +71,7 @@ class ArchivedEmail(DataType):
     In bytes. It can't be changed once the object is created.
     """
     archived_at: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
-    """
-    Timestamp when the item was archived.
-
-    It can't be changed once the object is created.
-    """
+    """Timestamp when the item was archived."""
     archived_until: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
     """
     Timestamp until which the archived item will be deleted permanently if not restored.
@@ -98,8 +80,6 @@ class ArchivedEmail(DataType):
         ArchivedItemStatus | str, default=...
     )
     """Current status of the archived item."""
-    account_id: Reference[Self, ID] = Reference(ID, init=False)
-    """The account to which the archived item belongs."""
 
 
 class ArchivedFileNode(DataType):
@@ -112,23 +92,13 @@ class ArchivedFileNode(DataType):
     )
     """The variant this is, its `@type`."""
     name: Reference[Self, str] = Reference(str)
-    """
-    Name of the archived file.
-
-    It can't be changed once the object is created.
-    """
+    """Name of the archived file."""
+    account_id: Reference[Self, ID] = Reference(ID)
+    """The account to which the archived item belongs."""
     blob_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the archived blob.
-
-    It can't be changed once the object is created.
-    """
+    """Identifier of the archived blob."""
     archived_at: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
-    """
-    Timestamp when the item was archived.
-
-    It can't be changed once the object is created.
-    """
+    """Timestamp when the item was archived."""
     archived_until: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
     """
     Timestamp until which the archived item will be deleted permanently if not restored.
@@ -139,8 +109,6 @@ class ArchivedFileNode(DataType):
     """Current status of the archived item."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Creation date of the archived file."""
-    account_id: Reference[Self, ID] = Reference(ID, init=False)
-    """The account to which the archived item belongs."""
 
 
 class ArchivedCalendarEvent(DataType):
@@ -153,29 +121,15 @@ class ArchivedCalendarEvent(DataType):
     )
     """The variant this is, its `@type`."""
     title: Reference[Self, str] = Reference(str)
-    """
-    Title of the archived calendar event.
-
-    It can't be changed once the object is created.
-    """
+    """Title of the archived calendar event."""
+    account_id: Reference[Self, ID] = Reference(ID)
+    """The account to which the archived item belongs."""
     blob_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the archived blob.
-
-    It can't be changed once the object is created.
-    """
+    """Identifier of the archived blob."""
     start_time: NullReference[Self, UTCDate] = NullReference(UTCDate, default=None)
-    """
-    Start time of the archived calendar event.
-
-    It can't be changed once the object is created.
-    """
+    """Start time of the archived calendar event."""
     archived_at: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
-    """
-    Timestamp when the item was archived.
-
-    It can't be changed once the object is created.
-    """
+    """Timestamp when the item was archived."""
     archived_until: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
     """
     Timestamp until which the archived item will be deleted permanently if not restored.
@@ -186,8 +140,6 @@ class ArchivedCalendarEvent(DataType):
     """Current status of the archived item."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Creation date of the archived calendar event."""
-    account_id: Reference[Self, ID] = Reference(ID, init=False)
-    """The account to which the archived item belongs."""
 
 
 class ArchivedContactCard(DataType):
@@ -199,24 +151,14 @@ class ArchivedContactCard(DataType):
         Literal["ContactCard"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
+    account_id: Reference[Self, ID] = Reference(ID)
+    """The account to which the archived item belongs."""
     blob_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the archived blob.
-
-    It can't be changed once the object is created.
-    """
+    """Identifier of the archived blob."""
     name: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Full name of the archived contact card.
-
-    It can't be changed once the object is created.
-    """
+    """Full name of the archived contact card."""
     archived_at: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
-    """
-    Timestamp when the item was archived.
-
-    It can't be changed once the object is created.
-    """
+    """Timestamp when the item was archived."""
     archived_until: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
     """
     Timestamp until which the archived item will be deleted permanently if not restored.
@@ -227,8 +169,6 @@ class ArchivedContactCard(DataType):
     """Current status of the archived item."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Creation date of the archived contact card."""
-    account_id: Reference[Self, ID] = Reference(ID, init=False)
-    """The account to which the archived item belongs."""
 
 
 class ArchivedSieveScript(DataType):
@@ -241,23 +181,15 @@ class ArchivedSieveScript(DataType):
     )
     """The variant this is, its `@type`."""
     name: Reference[Self, str] = Reference(str)
-    """
-    Name of the archived sieve script.
-
-    It can't be changed once the object is created.
-    """
+    """Name of the archived sieve script."""
+    content: Reference[Self, str] = Reference(str)
+    """Content of the archived sieve script."""
+    account_id: Reference[Self, ID] = Reference(ID)
+    """The account to which the archived item belongs."""
     blob_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the archived blob.
-
-    It can't be changed once the object is created.
-    """
+    """Identifier of the archived blob."""
     archived_at: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
-    """
-    Timestamp when the item was archived.
-
-    It can't be changed once the object is created.
-    """
+    """Timestamp when the item was archived."""
     archived_until: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
     """
     Timestamp until which the archived item will be deleted permanently if not restored.
@@ -267,12 +199,7 @@ class ArchivedSieveScript(DataType):
     )
     """Current status of the archived item."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
-    """
-    Time the Sieve script was archived, as the server does not record when a script was
-    created.
-    """
-    account_id: Reference[Self, ID] = Reference(ID, init=False)
-    """The account to which the archived item belongs."""
+    """Creation date of the archived sieve script."""
 
 
 class ArchivedItem(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
@@ -296,19 +223,11 @@ class ArchivedItem(GettableData, SettableData, QueryableData, DataType):  # pyri
     )
     """The variant this is, its `@type`."""
     blob_id: Reference[Self, ID] = Reference(ID, init=False)
-    """
-    Identifier of the archived blob.
-
-    It can't be changed once the object is created.
-    """
+    """Identifier of the archived blob."""
     account_id: Reference[Self, ID] = Reference(ID, init=False)
     """The account to which the archived item belongs."""
     archived_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
-    """
-    Timestamp when the item was archived.
-
-    It can't be changed once the object is created.
-    """
+    """Timestamp when the item was archived."""
     archived_until: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """
     Timestamp until which the archived item will be deleted permanently if not restored.

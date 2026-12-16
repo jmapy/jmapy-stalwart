@@ -1,21 +1,25 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
-from collections.abc import Iterable
-from typing import Annotated, Any, ClassVar, Literal, Self, override
+from collections.abc import Iterable, Mapping
+from typing import Annotated, Any, ClassVar, Literal, Self, cast, override
 
 from jmapy.models import ID, UTCDate
 from jmapy.orm import (
     DataType,
+    DictReference,
     GetResponse,
     GettableData,
     ListReference,
     QueryableData,
     Reference,
+    SetResponse,
+    SettableData,
 )
 from jmapy.orm.base import DEFAULT, DEFAULT_ACCOUNT, MethodChain, ReferenceBase
+from jmapy.orm.set import Patch
 from pydantic import Tag
 
 from jmapy.capability.stalwart._variants import BY_TYPE, returning, with_type
@@ -43,8 +47,6 @@ class MetricCount(DataType):
     """Count associated with the metric."""
     metric: Reference[Self, MetricType | str] = Reference(MetricType | str, default=...)
     """Metric event type."""
-    node_id: Reference[Self, int] = Reference(int, default=0)
-    """Id of the cluster node that recorded the data point."""
     timestamp: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
     """Timestamp of the metric entry."""
 
@@ -59,27 +61,17 @@ class MetricSum(DataType):
     )
     """The variant this is, its `@type`."""
     count: Reference[Self, int] = Reference(int, default=0)
-    """
-    Number of observations recorded since the previous data point from the same node.
-    """
+    """Value associated with the metric."""
     sum: Reference[Self, int] = Reference(int, default=0)
-    """
-    Sum of the observations recorded since the previous data point from the same node.
-    """
+    """Sum associated with the metric."""
     metric: Reference[Self, MetricType | str] = Reference(MetricType | str, default=...)
     """Metric event type."""
-    node_id: Reference[Self, int] = Reference(int, default=0)
-    """Id of the cluster node that recorded the data point."""
     timestamp: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
     """Timestamp of the metric entry."""
 
 
-class Metric(GettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
-    """
-    Stores a collected server metric data point.
-
-    Enterprise feature.
-    """
+class Metric(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
+    """Stores a collected server metric data point."""
 
     __data_type_name__: ClassVar[str] = "x:Metric"
 
@@ -93,8 +85,6 @@ class Metric(GettableData, QueryableData, DataType):  # pyright: ignore[reportUn
     """Count associated with the metric."""
     metric: Reference[Self, MetricType | str] = Reference(MetricType | str, init=False)
     """Metric event type."""
-    node_id: Reference[Self, int] = Reference(int, init=False)
-    """Id of the cluster node that recorded the data point."""
     timestamp: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Timestamp of the metric entry."""
 
@@ -118,3 +108,25 @@ class Metric(GettableData, QueryableData, DataType):  # pyright: ignore[reportUn
             super().get(ids, with_type(properties), account_id),
             GetResponse[MetricVariant],
         )
+
+    @override
+    @classmethod
+    def set(  # pyright: ignore[reportIncompatibleMethodOverride]
+        cls,
+        if_in_state: str | Reference[Any, str] | None = None,
+        create: Mapping[ID, MetricVariant] | DictReference[Any, ID, Any] | None = None,
+        update: Mapping[ID, Patch[Any]] | None = None,
+        destroy: Iterable[ID] | ListReference[Any, ID] | None = None,
+        account_id: ID | Reference[Any, ID] | DEFAULT_ACCOUNT = DEFAULT,
+    ) -> MethodChain[SetResponse[Self]]:
+        """
+        Create, update and destroy Metric objects.
+
+        Each one created is an object of a variant's class. An update patches the
+        properties it names, those of a variant's class too.
+        """
+        # Each variant's class is an object of the type, for the server.
+        created = cast(
+            "Mapping[ID, Self] | DictReference[Any, ID, Self] | None", create
+        )
+        return super().set(if_in_state, created, update, destroy, account_id)

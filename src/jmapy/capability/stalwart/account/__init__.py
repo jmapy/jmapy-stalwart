@@ -1,21 +1,14 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from jmapy.capability.stalwart.account.account import (
     Account,
     AccountVariant,
-    AutomaticBooking,
     Credential,
     GroupAccount,
-    PasskeyAlgorithm,
-    PasskeyCredential,
     PasswordCredential,
-    ResourceAccount,
-    ResourceBooking,
-    ResourceBookingManual,
-    ResourceKind,
     SecondaryCredential,
     StorageQuota,
     UserAccount,
@@ -31,17 +24,10 @@ __all__ = [
     "AccountPassword",
     "AccountSettings",
     "AccountVariant",
-    "AutomaticBooking",
     "Credential",
     "GroupAccount",
     "OtpAuth",
-    "PasskeyAlgorithm",
-    "PasskeyCredential",
     "PasswordCredential",
-    "ResourceAccount",
-    "ResourceBooking",
-    "ResourceBookingManual",
-    "ResourceKind",
     "SecondaryCredential",
     "StorageQuota",
     "UserAccount",

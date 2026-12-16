@@ -69,7 +69,9 @@ The objects
 
 Each object of the API is a class, with a class method for each method Stalwart
 has for it. The :doc:`API reference <api/index>` lists them as Stalwart's WebUI
-arranges them, and says which methods each has:
+arranges them. Stalwart |line| has ``get``, ``set`` and ``query`` for every
+object but the singletons, and refuses those that mean nothing for one. What
+each kind of object is used with:
 
 .. list-table::
    :header-rows: 1
@@ -84,7 +86,7 @@ arranges them, and says which methods each has:
      - ``get`` and ``set``, with the id ``"singleton"``
      - `.SystemSettings`, `.SpamSettings`
    * - What the server keeps itself
-     - ``get``, ``query``
+     - ``get``, ``query``; the server refuses their ``set``
      - `.Log`, `.ClusterNode`
    * - `.Action`: something for the server to do
      - ``set``, to create one

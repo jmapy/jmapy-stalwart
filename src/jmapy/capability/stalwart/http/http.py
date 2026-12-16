@@ -1,9 +1,8 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
-from enum import StrEnum
 from typing import ClassVar, Self
 
 from jmapy.models import ID
@@ -17,15 +16,6 @@ from jmapy.orm import (
 )
 
 from jmapy.capability.stalwart.common import Expression, Rate
-
-
-class ClientIpSource(StrEnum):
-    PEER = "peer"
-    """TCP peer address."""
-    X_FORWARDED_FOR = "xForwardedFor"
-    """X-Forwarded-For header."""
-    FORWARDED = "forwarded"
-    """Forwarded header (RFC 7239)."""
 
 
 class Http(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
@@ -48,18 +38,10 @@ class Http(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsaf
     The URL to redirect users to when they access the root path of the HTTP server. If
     not set, the server will return a 404 Not Found response.
     """
-    client_ip_source: Reference[Self, ClientIpSource | str] = Reference(
-        ClientIpSource | str, default=ClientIpSource.PEER
-    )
+    use_x_forwarded: Reference[Self, bool] = Reference(bool, default=...)
     """
-    Specifies where the client's IP address is obtained from. When a forwarding header
-    is selected, the listener must only be reachable through the trusted proxies, since
-    any client that connects directly can claim an arbitrary address.
-    """
-    forwarded_hops: Reference[Self, int] = Reference(int, default=1)
-    """
-    Number of trusted proxy entries appended to the forwarding header; the client
-    address is taken this many entries from the right.
+    Specifies whether to use the Forwarded or X-Forwarded-For header to determine the
+    client's IP address.
     """
     allowed_endpoints: Reference[Self, Expression] = Reference(Expression, default=...)
     """

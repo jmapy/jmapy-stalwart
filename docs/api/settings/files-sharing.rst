@@ -10,7 +10,7 @@ The objects under Settings › Files & Sharing in Stalwart's WebUI.
      - What it is
      - Methods
    * - :doc:`FileStorage <../objects/file_storage>`
-     - Configures file storage limits, compression and encryption.
+     - Configures file storage limits.
      - ``get``, ``set``
    * - :doc:`Sharing <../objects/sharing>`
      - Configures sharing settings for calendars, address books, and files.

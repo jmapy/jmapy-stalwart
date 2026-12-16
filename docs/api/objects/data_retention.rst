@@ -11,7 +11,7 @@ DataRetention
    * - Kind
      - A singleton: one object, whose id is ``singleton``
    * - In the WebUI
-     - Settings › Storage › Data Retention › Auto-Expunge, Data Cleanup, Backup, Archiving, Telemetry
+     - Settings › Storage › Data Retention › Auto-Expunge, Data Cleanup, Archiving, Telemetry
    * - Stalwart's reference
      - `DataRetention <https://stalw.art/docs/ref/object/data-retention/>`__
    * - Import

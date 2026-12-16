@@ -34,7 +34,7 @@ Directory
      - Defines a tenant for multi-tenant environments with isolated resources and quotas. *Enterprise.*
      - ``get``, ``set``, ``query``
    * - :doc:`Role <objects/role>`
-     - Defines a named set of permissions that can be assigned to accounts and groups.
+     - Defines a named set of permissions that can be assigned to accounts, groups, or tenants.
      - ``get``, ``set``, ``query``
    * - :doc:`OAuthClient <objects/oauth_client>`
      - Defines a registered OAuth client application.
@@ -70,9 +70,6 @@ Emails
      - ``get``, ``set``, ``query``
    * - :doc:`Trace <objects/trace>`
      - Stores a message delivery trace with associated events. *Enterprise.*
-     - ``get``, ``query``
-   * - :doc:`PublicOptOut <objects/public_opt_out>`
-     - An email address that stopped poll or booking email from this server, outside invitations and changes to meetings it is part of.
      - ``get``, ``set``, ``query``
 
 Reports
@@ -111,7 +108,7 @@ Observability
      - Methods
    * - :doc:`Log <objects/log>`
      - Represents a server log entry.
-     - ``get``, ``query``
+     - ``get``, ``set``, ``query``
 
 Tasks
 -----
@@ -125,9 +122,6 @@ Tasks
    * - :doc:`Task <objects/task>`
      - Represents a background task scheduled for execution.
      - ``get``, ``set``, ``query``
-   * - :doc:`IndexQueueStatus <objects/index_queue_status>`
-     - Represents the processing state of a search index queue.
-     - ``get``, ``set``, ``query``
 
 More
 ----
@@ -140,7 +134,7 @@ More
      - Methods
    * - :doc:`ClusterNode <objects/cluster_node>`
      - Represents a node in the cluster.
-     - ``get``, ``query``
+     - ``get``, ``set``, ``query``
    * - :doc:`Action <objects/action>`
      - Defines server management actions such as reloads, troubleshooting and cache operations.
-     - ``set``
+     - ``get``, ``set``, ``query``

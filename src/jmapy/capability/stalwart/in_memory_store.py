@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Self, cast, override
@@ -23,7 +23,6 @@ from pydantic import Tag
 
 from jmapy.capability.stalwart._variants import BY_TYPE, returning, with_type
 from jmapy.capability.stalwart.common import (
-    KeepStore,
     RedisClusterStore,
     RedisSentinelStore,
     RedisStore,
@@ -35,15 +34,14 @@ type InMemoryStoreVariant = Annotated[
     | Annotated[ShardedInMemoryStore, Tag("Sharded")]
     | Annotated[RedisStore, Tag("Redis")]
     | Annotated[RedisClusterStore, Tag("RedisCluster")]
-    | Annotated[RedisSentinelStore, Tag("RedisSentinel")]
-    | Annotated[KeepStore, Tag("Keep")],
+    | Annotated[RedisSentinelStore, Tag("RedisSentinel")],
     BY_TYPE,
 ]
 """InMemoryStore of any variant, by its `@type`."""
 
 
 class InMemoryStoreDefault(DataType):
-    """Local in-process store (single node only)."""
+    """Use data store."""
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
@@ -61,10 +59,9 @@ class InMemoryStore(GettableData, SettableData, DataType):  # pyright: ignore[re
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
     data_type: Reference[
-        Self,
-        Literal["Default", "Sharded", "Redis", "RedisCluster", "RedisSentinel", "Keep"],
+        Self, Literal["Default", "Sharded", "Redis", "RedisCluster", "RedisSentinel"]
     ] = Reference(
-        Literal["Default", "Sharded", "Redis", "RedisCluster", "RedisSentinel", "Keep"],
+        Literal["Default", "Sharded", "Redis", "RedisCluster", "RedisSentinel"],
         attr_name="@type",
         init=False,
     )

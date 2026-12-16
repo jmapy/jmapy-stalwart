@@ -1,14 +1,13 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import Annotated, ClassVar, Literal, Self
 
 from jmapy.models import ID
 from jmapy.orm import (
     DataType,
-    DictReference,
     GettableData,
     NullReference,
     QueryableData,
@@ -18,7 +17,6 @@ from jmapy.orm import (
 from pydantic import Tag
 
 from jmapy.capability.stalwart._variants import BY_TYPE
-from jmapy.capability.stalwart.common import HttpAuth
 
 type HttpLookupFormat = Annotated[
     Annotated[HttpLookupCsv, Tag("Csv")] | Annotated[HttpLookupFormatList, Tag("List")],
@@ -73,15 +71,13 @@ class HttpLookup(GettableData, SettableData, QueryableData, DataType):  # pyrigh
     """Whether to use gzip compression when downloading the list."""
     enable: Reference[Self, bool] = Reference(bool, default=True)
     """Whether to enable this HTTP list."""
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether to allow invalid SSL certificates."""
     retry: Reference[Self, int] = Reference(int, default=3600000)
     """
     How long to wait before retrying to download the list in case of failure.
 
     In milliseconds.
     """
-    refresh_interval: Reference[Self, int] = Reference(int, default=43200000)
+    refresh: Reference[Self, int] = Reference(int, default=43200000)
     """
     How often to refresh the list.
 
@@ -89,15 +85,13 @@ class HttpLookup(GettableData, SettableData, QueryableData, DataType):  # pyrigh
     """
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """
-    Timeout for HTTP requests.
+    How long to wait for the list to download before timing out.
 
     In milliseconds.
     """
     max_size: Reference[Self, int] = Reference(int, default=104857600)
     """
-    Maximum size of the downloaded list and of each of its lines. A download exceeding
-    this size is rejected and the previously loaded list is kept; lines exceeding it are
-    skipped.
+    Maximum size of the list. The list is truncated if it exceeds this size.
 
     In bytes.
     """
@@ -112,7 +106,3 @@ class HttpLookup(GettableData, SettableData, QueryableData, DataType):  # pyrigh
 
     In bytes.
     """
-    http_auth: Reference[Self, HttpAuth] = Reference(HttpAuth, default=...)
-    """The type of HTTP authentication to use."""
-    http_headers: DictReference[Self, str, str] = DictReference(str, str, default=...)
-    """Additional headers to include in HTTP requests."""

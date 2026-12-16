@@ -1,18 +1,16 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
 from jmapy.models import ID
 from jmapy.orm import DataType, GettableData, NullReference, Reference, SettableData
 
-from jmapy.capability.stalwart.enums import CompressionAlgo
-
 
 class FileStorage(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
-    """Configures file storage limits, compression and encryption."""
+    """Configures file storage limits."""
 
     __data_type_name__: ClassVar[str] = "x:FileStorage"
 
@@ -28,9 +26,3 @@ class FileStorage(GettableData, SettableData, DataType):  # pyright: ignore[repo
     """The default maximum number of files a user can create."""
     max_folders: NullReference[Self, int] = NullReference(int, default=None)
     """The default maximum number of file folders a user can create."""
-    compression_algorithm: Reference[Self, CompressionAlgo | str] = Reference(
-        CompressionAlgo | str, default=CompressionAlgo.LZ4
-    )
-    """Algorithm to use to compress file data."""
-    blob_encryption_key: NullReference[Self, ID] = NullReference(ID, default=None)
-    """Key used to encrypt new file blobs; when empty, they are stored unencrypted."""

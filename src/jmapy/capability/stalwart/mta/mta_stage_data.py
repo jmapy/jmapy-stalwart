@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -54,11 +54,6 @@ class MtaStageData(GettableData, SettableData, DataType):  # pyright: ignore[rep
     add_return_path_header: Reference[Self, Expression] = Reference(
         Expression, default=...
     )
-    """
-    Whether to add a Return-Path header to relayed messages received over SMTP; messages
-    delivered to a local mailbox always receive one with the envelope sender.
-    """
+    """Whether to add a Return-Path header to the message."""
     add_delivered_to_header: Reference[Self, bool] = Reference(bool, default=True)
     """Whether to add a Delivered-To header to the message."""
-    dkim_sign_domain: Reference[Self, Expression] = Reference(Expression, default=...)
-    """Domain to use for DKIM signing."""

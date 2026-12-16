@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -43,11 +43,7 @@ class MailingList(GettableData, SettableData, QueryableData, DataType):  # pyrig
     description: NullReference[Self, str] = NullReference(str, default=None)
     """Description of the mailing list."""
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this mailing list belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this mailing list belongs to."""
     email_address: Reference[Self, str] = Reference(str, init=False)
     """The email address of the mailing list, formed as name@domain."""
 

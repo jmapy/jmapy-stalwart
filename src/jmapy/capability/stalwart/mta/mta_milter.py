@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -35,7 +35,7 @@ class MtaMilter(GettableData, SettableData, QueryableData, DataType):  # pyright
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
-    host: Reference[Self, str] = Reference(str)
+    hostname: Reference[Self, str] = Reference(str)
     """Hostname or IP address of the server where the Milter filter is running."""
     port: Reference[Self, int] = Reference(int, default=11332)
     """Network port on the Milter filter host server."""
@@ -82,20 +82,20 @@ class MtaMilter(GettableData, SettableData, QueryableData, DataType):  # pyright
     Optional protocol flags to set on the Milter connection. See the Milter protocol
     documentation for details on available protocol flags.
     """
-    connect_timeout: Reference[Self, int] = Reference(int, default=30000)
+    timeout_connect: Reference[Self, int] = Reference(int, default=30000)
     """
     Maximum amount of time that Stalwart will wait to establish a connection with this
     Milter server.
 
     In milliseconds.
     """
-    command_timeout: Reference[Self, int] = Reference(int, default=30000)
+    timeout_command: Reference[Self, int] = Reference(int, default=30000)
     """
     How long Stalwart will wait to send a command to the Milter server.
 
     In milliseconds.
     """
-    data_timeout: Reference[Self, int] = Reference(int, default=60000)
+    timeout_data: Reference[Self, int] = Reference(int, default=60000)
     """
     Maximum amount of time Stalwart will wait for a response from the Milter server.
 

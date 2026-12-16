@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -61,12 +61,9 @@ class TracerLog(DataType):
     )
     """The variant this is, its `@type`."""
     path: Reference[Self, str] = Reference(str)
-    """Directory in which log files are written."""
-    prefix: Reference[Self, str] = Reference(str, default="stalwart.log")
-    """
-    The prefix for the log file names. When rotation is enabled, the date is appended to
-    it.
-    """
+    """The path to the log file."""
+    prefix: Reference[Self, str] = Reference(str, default="stalwart")
+    """The prefix for the log file."""
     rotate: Reference[Self, LogRotateFrequency | str] = Reference(
         LogRotateFrequency | str, default=LogRotateFrequency.DAILY
     )
@@ -162,21 +159,16 @@ class TracerOtelHttp(DataType):
         Literal["OtelHttp"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    url: Reference[Self, str] = Reference(str)
-    """Base URL of the OpenTelemetry collector; /v1/traces and /v1/logs are appended."""
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """
-    Whether to allow invalid TLS certificates when connecting to the OpenTelemetry
-    collector.
-    """
+    endpoint: Reference[Self, str] = Reference(str)
+    """The endpoint for Open Telemetry."""
     enable_log_exporter: Reference[Self, bool] = Reference(bool, default=True)
     """Whether to export logs to OpenTelemetry."""
     enable_span_exporter: Reference[Self, bool] = Reference(bool, default=True)
     """Whether to export spans to OpenTelemetry."""
     throttle: Reference[Self, int] = Reference(int, default=1000)
     """
-    Maximum amount of time that events are held before they are sent to the
-    OpenTelemetry endpoint.
+    The minimum amount of time that must pass between each request to the OpenTelemetry
+    endpoint.
 
     In milliseconds.
     """
@@ -218,24 +210,16 @@ class TracerOtelGrpc(DataType):
         Literal["OtelGrpc"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    url: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    URL of the OpenTelemetry collector; when unset, the collector on localhost port 4317
-    is used.
-    """
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """
-    Whether to allow invalid TLS certificates when connecting to the OpenTelemetry
-    collector.
-    """
+    endpoint: NullReference[Self, str] = NullReference(str, default=None)
+    """The endpoint for Open Telemetry."""
     enable_log_exporter: Reference[Self, bool] = Reference(bool, default=True)
     """Whether to export logs to OpenTelemetry."""
     enable_span_exporter: Reference[Self, bool] = Reference(bool, default=True)
     """Whether to export spans to OpenTelemetry."""
     throttle: Reference[Self, int] = Reference(int, default=1000)
     """
-    Maximum amount of time that events are held before they are sent to the
-    OpenTelemetry endpoint.
+    The minimum amount of time that must pass between each request to the OpenTelemetry
+    endpoint.
 
     In milliseconds.
     """

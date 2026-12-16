@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from jmapy.capability.stalwart.mta.mta_connection_strategy import (
     MtaConnectionIpHost,
@@ -37,11 +37,6 @@ from jmapy.capability.stalwart.mta.mta_queue_quota import (
 from jmapy.capability.stalwart.mta.mta_route import (
     MtaIpStrategy,
     MtaProtocol,
-    MtaRelayAuth,
-    MtaRelayAuthBasic,
-    MtaRelayAuthClient,
-    MtaRelayAuthNone,
-    MtaRelayAuthToken,
     MtaRoute,
     MtaRouteCommon,
     MtaRouteMx,
@@ -86,11 +81,6 @@ __all__ = [
     "MtaProtocol",
     "MtaQueueQuota",
     "MtaQueueQuotaKey",
-    "MtaRelayAuth",
-    "MtaRelayAuthBasic",
-    "MtaRelayAuthClient",
-    "MtaRelayAuthNone",
-    "MtaRelayAuthToken",
     "MtaRequiredOrOptional",
     "MtaRoute",
     "MtaRouteCommon",

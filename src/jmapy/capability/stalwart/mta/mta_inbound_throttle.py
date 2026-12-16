@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -48,7 +48,11 @@ class MtaInboundThrottle(GettableData, SettableData, QueryableData, DataType):  
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
     description: Reference[Self, str] = Reference(str)
-    """Short description for the throttle."""
+    """
+    Short description for the throttle.
+
+    It can't be changed once the object is created.
+    """
     key: DictReference[Self, MtaInboundThrottleKey | str, bool] = DictReference(
         MtaInboundThrottleKey | str, bool, default=...
     )

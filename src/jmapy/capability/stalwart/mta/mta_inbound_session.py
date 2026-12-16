@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -18,7 +18,7 @@ class MtaInboundSession(GettableData, SettableData, DataType):  # pyright: ignor
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
-    idle_timeout: Reference[Self, Expression] = Reference(Expression, default=...)
+    timeout: Reference[Self, Expression] = Reference(Expression, default=...)
     """How long to wait for a client to send a command before timing out."""
     transfer_limit: Reference[Self, Expression] = Reference(Expression, default=...)
     """The maximum number of bytes that can be transferred per session."""

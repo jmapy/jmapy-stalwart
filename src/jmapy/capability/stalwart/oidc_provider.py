@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -37,15 +37,6 @@ class JwtSignatureAlgorithm(StrEnum):
     """HMAC using SHA-512."""
 
 
-class OAuthClientMetadataPolicy(StrEnum):
-    DISABLED = "disabled"
-    """Disabled."""
-    SAME_DOMAIN = "sameDomain"
-    """Same domain only."""
-    ANY = "any"
-    """Any HTTPS URL."""
-
-
 class OidcProvider(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """Configures the OAuth and OpenID Connect provider settings."""
 
@@ -55,6 +46,8 @@ class OidcProvider(GettableData, SettableData, DataType):  # pyright: ignore[rep
     """The id the server gave the object."""
     encryption_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
     """Encryption key to use for OAuth."""
+    auth_code_max_attempts: Reference[Self, int] = Reference(int, default=3)
+    """Number of failed login attempts before an authorization code is invalidated."""
     user_code_expiry: Reference[Self, int] = Reference(int, default=1800000)
     """
     Expiration time of a user code issued by the device authentication flow.
@@ -64,23 +57,24 @@ class OidcProvider(GettableData, SettableData, DataType):  # pyright: ignore[rep
     auth_code_expiry: Reference[Self, int] = Reference(int, default=600000)
     """
     Expiration time of an authorization code issued by the authorization code flow.
-    OAuth clients require at least 10 minutes.
 
     In milliseconds.
     """
     access_token_expiry: Reference[Self, int] = Reference(int, default=3600000)
     """
-    Expiration time of an OAuth access token. OAuth clients require at least 10 minutes
-    and expect at least 1 hour.
+    Expiration time of an OAuth access token.
 
     In milliseconds.
     """
     refresh_token_expiry: Reference[Self, int] = Reference(int, default=2592000000)
     """
-    How long an OAuth application can stay unused before it is signed out. Each refresh
-    issues a new refresh token valid for this long, so a grant ends only after this much
-    inactivity. Values below 30 days do not follow the OAuth profile for open public
-    clients and make mail applications ask users to sign in again more often.
+    Expiration time of an OAuth refresh token.
+
+    In milliseconds.
+    """
+    refresh_token_renewal: Reference[Self, int] = Reference(int, default=345600000)
+    """
+    Remaining time in a refresh token before a new one is issued to the client.
 
     In milliseconds.
     """
@@ -90,18 +84,10 @@ class OidcProvider(GettableData, SettableData, DataType):  # pyright: ignore[rep
 
     In milliseconds.
     """
-    client_metadata_documents: Reference[Self, OAuthClientMetadataPolicy | str] = (
-        Reference(
-            OAuthClientMetadataPolicy | str, default=OAuthClientMetadataPolicy.DISABLED
-        )
-    )
-    """
-    Whether OAuth client ids that are HTTPS URLs of Client ID Metadata Documents
-    published by third-party applications are accepted. Same domain accepts only
-    documents hosted under the same registrable domain as this server. Third-party
-    clients are always shown as unverified on the consent screen. Documents served by
-    this server's own web applications are always accepted.
-    """
+    require_client_registration: Reference[Self, bool] = Reference(bool, default=...)
+    """Whether to require OAuth client_ids to be registered before they can be used."""
+    anonymous_client_registration: Reference[Self, bool] = Reference(bool, default=True)
+    """Whether to allow OAuth clients to register without authentication."""
     signature_algorithm: Reference[Self, JwtSignatureAlgorithm | str] = Reference(
         JwtSignatureAlgorithm | str, default=JwtSignatureAlgorithm.HS256
     )

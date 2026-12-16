@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -31,7 +31,10 @@ class MtaHook(GettableData, SettableData, QueryableData, DataType):  # pyright: 
     enable: Reference[Self, Expression] = Reference(Expression, default=...)
     """Expression that determines whether to enable this hook."""
     allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether to allow invalid SSL certificates."""
+    """
+    Whether Stalwart should connect to a hook server that has an invalid TLS
+    certificate.
+    """
     stages: DictReference[Self, MtaStage | str, bool] = DictReference(
         MtaStage | str, bool, default=...
     )
@@ -45,7 +48,7 @@ class MtaHook(GettableData, SettableData, QueryableData, DataType):  # pyright: 
     """
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """
-    Timeout for HTTP requests.
+    Maximum amount of time that Stalwart will wait for a response from this hook server.
 
     In milliseconds.
     """

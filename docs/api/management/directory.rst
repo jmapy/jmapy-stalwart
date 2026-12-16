@@ -19,7 +19,7 @@ The objects under Management › Directory in Stalwart's WebUI.
      - Defines a tenant for multi-tenant environments with isolated resources and quotas. *Enterprise.*
      - ``get``, ``set``, ``query``
    * - :doc:`Role <../objects/role>`
-     - Defines a named set of permissions that can be assigned to accounts and groups.
+     - Defines a named set of permissions that can be assigned to accounts, groups, or tenants.
      - ``get``, ``set``, ``query``
    * - :doc:`OAuthClient <../objects/oauth_client>`
      - Defines a registered OAuth client application.

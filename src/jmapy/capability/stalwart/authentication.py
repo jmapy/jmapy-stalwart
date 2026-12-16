@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -71,11 +71,11 @@ class Authentication(GettableData, SettableData, DataType):  # pyright: ignore[r
     Password hashing algorithm to use for storing user passwords in the internal
     directory.
     """
-    min_password_length: Reference[Self, int] = Reference(int, default=8)
+    password_min_length: Reference[Self, int] = Reference(int, default=8)
     """Minimum length for user passwords in the internal directory."""
-    max_password_length: Reference[Self, int] = Reference(int, default=128)
+    password_max_length: Reference[Self, int] = Reference(int, default=128)
     """Maximum length for user passwords in the internal directory."""
-    min_password_strength: Reference[Self, PasswordStrength | str] = Reference(
+    password_min_strength: Reference[Self, PasswordStrength | str] = Reference(
         PasswordStrength | str, default=PasswordStrength.THREE
     )
     """
@@ -113,5 +113,3 @@ class Authentication(GettableData, SettableData, DataType):  # pyright: ignore[r
     """The default maximum number of app passwords a user can create."""
     max_api_keys: NullReference[Self, int] = NullReference(int, default=5)
     """The default maximum number of API keys a user can create."""
-    max_passkeys: NullReference[Self, int] = NullReference(int, default=10)
-    """The default maximum number of passkeys a user can register."""

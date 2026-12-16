@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -48,16 +48,6 @@ class Imap(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsaf
     clients through the SAVELIMIT capability. These commands are atomic, so exceeding
     the limit stores nothing; keep it at or above the MESSAGELIMIT value.
     """
-    enable_compression: Reference[Self, bool] = Reference(bool, default=True)
-    """
-    Whether to offer the COMPRESS=DEFLATE extension (RFC 4978) to authenticated clients.
-    Each compressed session holds about 450 KB of compression state.
-    """
-    compression_level: Reference[Self, int] = Reference(int, default=6)
-    """
-    DEFLATE compression level used for server responses on compressed sessions, from 1
-    (fastest) to 9 (smallest).
-    """
     min_uid_batch_size: Reference[Self, int] = Reference(int, default=500)
     """
     Smallest batch size a client may ask for in a UIDBATCHES command; smaller requests
@@ -69,31 +59,26 @@ class Imap(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsaf
     Maximum number of UID ranges returned by a single UIDBATCHES command; wider requests
     are rejected with a TOOMANY response code.
     """
-    authenticated_timeout: Reference[Self, int] = Reference(int, default=1800000)
+    timeout_authenticated: Reference[Self, int] = Reference(int, default=1800000)
     """
     Time an authenticated session can remain idle before the server terminates it.
 
     In milliseconds.
     """
-    anonymous_timeout: Reference[Self, int] = Reference(int, default=60000)
+    timeout_anonymous: Reference[Self, int] = Reference(int, default=60000)
     """
     Time an unauthenticated session can stay inactive before being ended by the server.
 
     In milliseconds.
     """
-    idle_timeout: Reference[Self, int] = Reference(int, default=1800000)
+    timeout_idle: Reference[Self, int] = Reference(int, default=1800000)
     """
     Time a connection can stay idle in the IMAP IDLE state before the server breaks the
     connection.
 
     In milliseconds.
     """
-    rate_limit: NullReference[Self, Rate] = NullReference(Rate, default=None)
-    """
-    Maximum number of requests an account may issue within the rate period (applies to
-    IMAP, POP3 and ManageSieve).
-    """
-    max_concurrent_connections: NullReference[Self, int] = NullReference(
-        int, default=16
-    )
-    """Maximum number of concurrent authenticated IMAP connections per account."""
+    max_request_rate: NullReference[Self, Rate] = NullReference(Rate, default=None)
+    """The maximum number of requests per minute."""
+    max_concurrent: NullReference[Self, int] = NullReference(int, default=16)
+    """The maximum number of concurrent connections."""

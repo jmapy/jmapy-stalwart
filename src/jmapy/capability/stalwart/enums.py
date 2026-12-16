@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 
@@ -13,78 +13,6 @@ class AzureEnvironment(StrEnum):
     """China."""
     US_GOVERNMENT = "us-government"
     """US Government."""
-
-
-class BrandColorScheme(StrEnum):
-    AUTO = "auto"
-    """Follow the device."""
-    LIGHT = "light"
-    """Light."""
-    DARK = "dark"
-    """Dark."""
-
-
-class BrandCorners(StrEnum):
-    ROUNDED = "rounded"
-    """Rounded."""
-    SHARP = "sharp"
-    """Sharp."""
-    PILL = "pill"
-    """Pill."""
-
-
-class BrandField(StrEnum):
-    DISPLAY_NAME = "displayName"
-    """Display name."""
-    LOGO = "logo"
-    """Logo."""
-    LOGO_DARK = "logoDark"
-    """Logo (dark)."""
-    ICON = "icon"
-    """Icon."""
-    ACCENT_COLOR = "accentColor"
-    """Accent colour."""
-    ACCENT_COLOR_DARK = "accentColorDark"
-    """Accent colour (dark)."""
-    FONT = "font"
-    """Font."""
-    CORNERS = "corners"
-    """Corners."""
-    COLOR_SCHEME = "colorScheme"
-    """Colour scheme."""
-    FOOTER_TEXT = "footerText"
-    """Footer text."""
-    LINKS = "links"
-    """Links."""
-    COOKIE_NOTICE = "cookieNotice"
-    """Cookie notice."""
-    HIDE_POWERED_BY = "hidePoweredBy"
-    """Hide Powered by Stalwart."""
-
-
-class BrandFieldAccess(StrEnum):
-    ADMINS = "admins"
-    """Tenant and domain administrators."""
-    LOCKED = "locked"
-    """Nobody."""
-
-
-class BrandFont(StrEnum):
-    SYSTEM = "system"
-    """System typeface."""
-    INTER = "inter"
-    """Inter."""
-    PLUS_JAKARTA_SANS = "plusJakartaSans"
-    """Plus Jakarta Sans."""
-
-
-class CompressionAlgo(StrEnum):
-    LZ4 = "lz4"
-    """LZ4."""
-    NONE = "none"
-    """None."""
-    ZSTD = "zstd"
-    """Zstandard."""
 
 
 class DkimAuthResult(StrEnum):
@@ -197,8 +125,6 @@ class DnsRecordType(StrEnum):
     """Legacy Autoconfig records."""
     AUTO_DISCOVER = "autoDiscover"
     """Microsoft Autodiscover records."""
-    DKIM2_POLICY = "dkim2Policy"
-    """DKIM2 domain policy record."""
 
 
 class EventPolicy(StrEnum):
@@ -359,57 +285,50 @@ class EventType(StrEnum):
     """
     AI API error.
 
-    A request to the AI provider API failed; features relying on AI assistance (e.g. the
-    AI spam classifier) may be degraded. Check the reason and the provider status.
+    A request to the AI provider API failed; features relying on LLM assistance (e.g.
+    smart spam classification) may be degraded.
     """
-    AI_REQUEST = "ai.request"
+    ARC_CHAIN_TOO_LONG = "arc.chain-too-long"
     """
-    AI request completed.
+    ARC chain too long.
 
-    A request to an AI model completed; includes the model, latency, token usage, finish
-    reason and provider request ID.
+    The message contains more than 50 ARC header sets, exceeding the maximum allowed
+    chain length; ARC verification will fail.
     """
-    AI_SPAM_VERDICT = "ai.spam-verdict"
+    ARC_INVALID_INSTANCE = "arc.invalid-instance"
     """
-    AI spam verdict.
+    Invalid ARC instance.
 
-    The AI spam classifier returned a verdict for a message; includes the category,
-    probability, confidence and the tier that produced it.
+    An ARC header set has an instance number that is out of sequence or otherwise
+    invalid, breaking the chain integrity.
     """
-    AI_SPAM_SKIPPED = "ai.spam-skipped"
+    ARC_INVALID_CV = "arc.invalid-cv"
     """
-    AI spam classifier skipped.
+    Invalid ARC CV.
 
-    The AI spam classifier did not run for a message; the reason shows whether the gate
-    condition, an open circuit breaker or missing content prevented the call.
+    The ARC chain validation (cv=) tag contains an invalid or contradictory value; the
+    chain cannot be trusted.
     """
-    AI_BREAKER_OPEN = "ai.breaker-open"
+    ARC_HAS_HEADER_TAG = "arc.has-header-tag"
     """
-    AI model circuit breaker open.
+    ARC has header tag.
 
-    An AI model failed repeatedly or returned an authentication or billing error and is
-    skipped until the cooldown expires.
+    An ARC-Seal header contains an unexpected header tag, which violates the ARC
+    specification.
     """
-    ARC_CHAIN_INVALID = "arc.chain-invalid"
+    ARC_BROKEN_CHAIN = "arc.broken-chain"
     """
-    ARC chain invalid.
+    Broken ARC chain.
 
-    The ARC chain is broken, missing, too long, has an invalid instance number or an
-    invalid chain validation (cv=) value; the details hold the exact error.
+    One or more ARC signatures in the chain failed verification; forwarded messages from
+    this path cannot be trusted.
     """
-    ARC_SIGNATURE_INVALID = "arc.signature-invalid"
+    ARC_SEALER_NOT_FOUND = "arc.sealer-not-found"
     """
-    ARC signature invalid.
+    ARC sealer not found.
 
-    An ARC header field has an expired signature, a forbidden h= tag in the ARC-Seal or
-    an insecure body length tag; the details hold the exact error.
-    """
-    ARC_HASH_MISMATCH = "arc.hash-mismatch"
-    """
-    ARC body hash mismatch.
-
-    The hash of the message body does not match the body hash in the
-    ARC-Message-Signature; the message body was likely modified in transit.
+    The ARC sealer referenced in configuration was not found; outbound ARC signing will
+    be skipped for affected messages.
     """
     AUTH_SUCCESS = "auth.success"
     """
@@ -473,113 +392,6 @@ class EventType(StrEnum):
     The credential (password, token, or certificate) used for authentication has passed
     its expiry date.
     """
-    AUTH_UNAVAILABLE = "auth.unavailable"
-    """
-    Authentication backend unavailable.
-
-    The directory or identity provider needed to verify the credentials could not be
-    reached or answered with an error; the client is told to retry later and the attempt
-    is not counted as a failed login.
-    """
-    CACHE_MISS = "cache.miss"
-    """
-    Cache miss.
-
-    No cached account data was found; the data will be loaded from the database and
-    cached for subsequent requests.
-    """
-    CACHE_HIT = "cache.hit"
-    """
-    Cache hit.
-
-    Valid cached account data was found; the database lookup is skipped for this
-    request.
-    """
-    CACHE_STALE = "cache.stale"
-    """
-    Cache is stale.
-
-    The cached account data has expired or been invalidated; it is being rebuilt from
-    the database.
-    """
-    CACHE_UPDATE = "cache.update"
-    """
-    Cache update.
-
-    The account data cache was refreshed with the latest changes from the database.
-    """
-    CACHE_ENTRY_TOO_LARGE = "cache.entry-too-large"
-    """
-    Cache entry too large.
-
-    A single cache entry is larger than 97% of one shard of its cache, so it was not
-    stored. E-mail data that does not fit moves to the large-account e-mail cache, and
-    calendar, contact, file and scheduling data to the large-account groupware cache;
-    entries of other caches are rebuilt from the database on every access. Increase the
-    corresponding cache size to resolve the repeated rebuilds.
-    """
-    CACHE_INVALIDATE = "cache.invalidate"
-    """
-    Cache invalidation.
-
-    A batch of cache invalidation items was applied to the local caches, either from a
-    local registry change or from a cluster broadcast; the total is the number of items
-    processed.
-    """
-    CACHE_SWAP_HIT = "cache.swap-hit"
-    """
-    Cache snapshot loaded.
-
-    A persisted cache snapshot was loaded from the swap tier and caught up from the
-    change log, avoiding a full rebuild from the data store.
-    """
-    CACHE_SWAP_MISS = "cache.swap-miss"
-    """
-    Cache snapshot unavailable.
-
-    No usable cache snapshot was found in the swap tier, so the cache was rebuilt from
-    the data store.
-    """
-    CACHE_SWAP_WRITE = "cache.swap-write"
-    """
-    Cache snapshot written.
-
-    A cache snapshot was persisted to the swap tier by the background writer.
-    """
-    CACHE_SWAP_ERROR = "cache.swap-error"
-    """
-    Cache swap tier error.
-
-    The swap tier failed to read or write a cache snapshot. The cache falls back to
-    rebuilding from the data store, so this degrades performance without affecting
-    correctness.
-    """
-    CACHE_SWAP_SKIP = "cache.swap-skip"
-    """
-    Cache snapshot skipped.
-
-    The swap store has no room for a cache snapshot, so it was not written. The
-    account's cache is rebuilt from the data store if it is needed before a later write
-    succeeds.
-    """
-    CACHE_SWAP_METRICS = "cache.swap-metrics"
-    """
-    Cache swap metrics.
-
-    Summary from the cache swap writer, emitted every 5 minutes. The totals are the
-    snapshots written in the window and the targets the writer tracks, both those with
-    unsaved changes and those written recently; the size is the bytes written per hour;
-    the details are the median, 95th percentile and maximum time since the last snapshot
-    of targets with unsaved changes.
-    """
-    CACHE_SWAP_FLUSH = "cache.swap-flush"
-    """
-    Cache swap flushed.
-
-    The swap writer flushed every pending cache snapshot in response to an explicit
-    flush or a shutdown; the total is the number of snapshots written and the details
-    hold the number of targets whose changes could not be persisted.
-    """
     CALENDAR_RULE_EXPANSION_ERROR = "calendar.rule-expansion-error"
     """
     Calendar rule expansion error.
@@ -641,7 +453,7 @@ class EventType(StrEnum):
     Clustering enabled.
 
     The clustering subsystem has been initialized; inter-node communication via the
-    configured PubSub backend (Stalwart Keep, Kafka, NATS, or Redis) is now active.
+    configured PubSub backend (Kafka, NATS, or Redis) is now active.
     """
     CLUSTER_SUBSCRIBER_START = "cluster.subscriber-start"
     """
@@ -1100,34 +912,82 @@ class EventType(StrEnum):
 
     The message carries no DKIM signature; authentication relies on SPF and DMARC alone.
     """
-    DKIM_SIGNATURE_INVALID = "dkim.signature-invalid"
+    DKIM_UNSUPPORTED_VERSION = "dkim.unsupported-version"
     """
-    DKIM signature invalid.
+    Unsupported DKIM version.
 
-    The DKIM signature uses an unsupported version, algorithm or canonicalization, has
-    expired, has an AUID outside the signing domain or an insecure body length tag; the
-    details hold the exact error.
+    The DKIM signature specifies a version tag that is not supported; the signature is
+    ignored.
     """
-    DKIM_PUBLIC_KEY_ERROR = "dkim.public-key-error"
+    DKIM_UNSUPPORTED_ALGORITHM = "dkim.unsupported-algorithm"
     """
-    DKIM public key error.
+    Unsupported DKIM algorithm.
 
-    The DKIM public key published in DNS has an unsupported key type, has been revoked
-    or does not match the signature algorithm; the details hold the exact error.
+    The signing algorithm specified in the DKIM signature (e.g. an obsolete or unknown
+    algorithm) is not supported.
     """
-    DKIM_VERIFICATION_FAILED = "dkim.verification-failed"
+    DKIM_UNSUPPORTED_CANONICALIZATION = "dkim.unsupported-canonicalization"
     """
-    DKIM signature verification failed.
+    Unsupported DKIM canonicalization.
 
-    Cryptographic verification of the DKIM or ARC signature failed; the signature or the
-    message has been altered.
+    The canonicalization method in the DKIM signature is not recognized; the signature
+    cannot be verified.
     """
-    DKIM_HASH_MISMATCH = "dkim.hash-mismatch"
+    DKIM_UNSUPPORTED_KEY_TYPE = "dkim.unsupported-key-type"
+    """
+    Unsupported DKIM key type.
+
+    The public key type published in DNS for this DKIM selector is not supported by this
+    server.
+    """
+    DKIM_FAILED_BODY_HASH_MATCH = "dkim.failed-body-hash-match"
     """
     DKIM body hash mismatch.
 
     The hash of the message body does not match the body hash in the DKIM signature; the
     message body was likely modified in transit.
+    """
+    DKIM_FAILED_VERIFICATION = "dkim.failed-verification"
+    """
+    DKIM verification failed.
+
+    Cryptographic verification of the DKIM signature failed; the signature or the
+    message has been altered.
+    """
+    DKIM_FAILED_AUID_MATCH = "dkim.failed-auid-match"
+    """
+    DKIM AUID mismatch.
+
+    The agent or user identifier (i=) in the DKIM signature does not belong to the
+    signing domain (d=).
+    """
+    DKIM_REVOKED_PUBLIC_KEY = "dkim.revoked-public-key"
+    """
+    DKIM public key revoked.
+
+    The DNS TXT record for the DKIM selector has an empty or revoked key; all signatures
+    from this selector are invalid.
+    """
+    DKIM_INCOMPATIBLE_ALGORITHMS = "dkim.incompatible-algorithms"
+    """
+    Incompatible DKIM algorithms.
+
+    The signature algorithm and the public key type are incompatible with each other;
+    verification cannot proceed.
+    """
+    DKIM_SIGNATURE_EXPIRED = "dkim.signature-expired"
+    """
+    DKIM signature expired.
+
+    The DKIM signature's expiry time (x= tag) has passed; the signature is no longer
+    valid.
+    """
+    DKIM_SIGNATURE_LENGTH = "dkim.signature-length"
+    """
+    DKIM signature length issue.
+
+    The DKIM signature's body length limit (l= tag) does not match the actual message
+    body length.
     """
     DKIM_SIGNER_NOT_FOUND = "dkim.signer-not-found"
     """
@@ -1177,105 +1037,174 @@ class EventType(StrEnum):
     The DKIM signing key has been permanently deleted from the system and its DNS record
     removed.
     """
-    DKIM2_INSTANCE_INVALID = "dkim2.instance-invalid"
+    DKIM_INSTANCE_MISSING = "dkim.instance-missing"
     """
-    DKIM2 Message-Instance invalid.
+    DKIM2 message-instance missing.
 
-    A DKIM2 Message-Instance header field is missing, malformed, lacks a required tag,
-    is not covered by any signature, repeats a hash algorithm or has no supported hash;
-    the details hold the exact error.
+    A referenced DKIM2 Message-Instance header is missing, so the signature chain cannot
+    be reconstructed.
     """
-    DKIM2_SIGNATURE_INVALID = "dkim2.signature-invalid"
+    DKIM_INSTANCE_SYNTAX = "dkim.instance-syntax"
     """
-    DKIM2 signature invalid.
+    DKIM2 message-instance syntax error.
 
-    A DKIM2-Signature header field is missing, malformed, lacks a required tag, has an
-    unexpected tag, repeats a selector, lists too many selectors or no supported
-    algorithm; the details hold the exact error.
+    A DKIM2 Message-Instance header is malformed and could not be parsed.
     """
-    DKIM2_CHAIN_INVALID = "dkim2.chain-invalid"
+    DKIM_INSTANCE_TAG_MISSING = "dkim.instance-tag-missing"
     """
-    DKIM2 chain invalid.
+    DKIM2 message-instance tag missing.
 
-    The DKIM2 chain has a gap in its numbering, would overflow it, has too many header
-    fields, or the message to sign is not a Validly Signed DKIM2 Message; the details
-    hold the exact error.
+    A DKIM2 Message-Instance header is missing a required tag, so it cannot be
+    evaluated.
     """
-    DKIM2_TIMESTAMP_INVALID = "dkim2.timestamp-invalid"
+    DKIM_INSTANCE_NOT_SIGNED = "dkim.instance-not-signed"
     """
-    DKIM2 timestamp invalid.
+    DKIM2 message-instance not signed.
 
-    A DKIM2-Signature timestamp is more than 14 days old or more than one day in the
-    future; the details hold the exact error.
+    A DKIM2 Message-Instance is not covered by any signature, leaving part of the chain
+    unprotected.
     """
-    DKIM2_ENVELOPE_MISMATCH = "dkim2.envelope-mismatch"
+    DKIM_INSTANCE_ABOVE_SIGNATURE = "dkim.instance-above-signature"
     """
-    DKIM2 envelope mismatch.
+    DKIM2 message-instance above signature.
 
-    The SMTP MAIL FROM or a RCPT TO does not match the mf= or rt= tags of the most
-    recent DKIM2-Signature; the details hold the exact error.
+    A DKIM2 Message-Instance has a higher instance number than any DKIM2-Signature,
+    breaking the chain ordering.
     """
-    DKIM2_CUSTODY_BROKEN = "dkim2.custody-broken"
+    DKIM_SIGNATURE_MISSING = "dkim.signature-missing"
     """
-    DKIM2 chain of custody broken.
+    DKIM2 signature missing.
 
-    The DKIM2 chain of custody is broken (a domain does not match mf=, nd= or the rt= of
-    the previous hop) or a From header field is not Authentic; the details hold the
-    exact error.
+    A DKIM2-Signature referenced by the chain is missing, so verification cannot
+    continue.
     """
-    DKIM2_PUBLIC_KEY_ERROR = "dkim2.public-key-error"
+    DKIM_SIGNATURE_SYNTAX = "dkim.signature-syntax"
     """
-    DKIM2 public key error.
+    DKIM2 signature syntax error.
 
-    The DKIM2 public key could not be fetched, does not exist, has multiple records, is
-    malformed, does not match the signature algorithm or has been revoked; the details
-    hold the exact error.
+    A DKIM2-Signature header is malformed and could not be parsed.
     """
-    DKIM2_VERIFICATION_FAILED = "dkim2.verification-failed"
+    DKIM_SIGNATURE_TAG_MISSING = "dkim.signature-tag-missing"
     """
-    DKIM2 signature verification failed.
+    DKIM2 signature tag missing.
 
-    One or more DKIM2-Signature selectors failed cryptographic verification; the details
-    hold the exact error.
+    A DKIM2-Signature is missing a required tag, so it cannot be evaluated.
     """
-    DKIM2_HASH_MISMATCH = "dkim2.hash-mismatch"
+    DKIM_SIGNATURE_TAG_UNEXPECTED = "dkim.signature-tag-unexpected"
     """
-    DKIM2 hash mismatch.
+    DKIM2 signature unexpected tag.
 
-    The header or body hash of the message does not match the DKIM2 Message-Instance;
-    the message was modified without a new instance. The details hold the exact error.
+    A DKIM2-Signature contains a tag that is not permitted in this context.
     """
-    DKIM2_RECIPE_ERROR = "dkim2.recipe-error"
+    DKIM_SEQUENCE_GAP = "dkim.sequence-gap"
     """
-    DKIM2 recipe error.
+    DKIM2 sequence gap.
 
-    A DKIM2 Message-Instance recipe is invalid JSON, does not follow the recipe schema,
-    cannot record a changed header field or declares the previous body
-    unreconstructable; the details hold the exact error.
+    The DKIM2 instance sequence numbering has a gap, indicating a missing hop in the
+    chain.
     """
-    DKIM2_SIGNING_FAILED = "dkim2.signing-failed"
+    DKIM_SEQUENCE_OVERFLOW = "dkim.sequence-overflow"
     """
-    DKIM2 signing failed.
+    DKIM2 sequence overflow.
 
-    A configured DKIM2 signer could not sign an outgoing message, for example because of
-    an invalid selector, signing domain or key; the message is sent without a DKIM2
-    signature and the cause holds the exact error.
+    The DKIM2 instance sequence numbering would overflow the permitted range.
     """
-    DKIM2_DSN_NOT_ALIGNED = "dkim2.dsn-not-aligned"
+    DKIM_CHAIN_TOO_LONG = "dkim.chain-too-long"
     """
-    DKIM2 DSN signer not aligned.
+    DKIM2 chain too long.
 
-    No local domain with a DKIM2 key matches a recipient in the rt= tag of the reported
-    message, so the delivery status notification is sent with DKIM1 signatures only; the
-    domain holds the configured DSN signing domain.
+    The message carries more DKIM2 header fields than the server is willing to evaluate,
+    so the chain was rejected without full verification.
     """
-    DKIM2_DSN_PROPAGATED = "dkim2.dsn-propagated"
+    DKIM_MAIL_FROM_MISMATCH = "dkim.mail-from-mismatch"
     """
-    DKIM2 DSN propagated.
+    DKIM2 MAIL FROM mismatch.
 
-    A delivery status notification about a message this server forwarded was rewritten
-    without the forwarding destination and sent to the previous hop named in the DKIM2
-    chain, instead of to the forwarding address.
+    The DKIM2-Signature MAIL FROM address does not match the envelope sender.
+    """
+    DKIM_RCPT_TO_MISMATCH = "dkim.rcpt-to-mismatch"
+    """
+    DKIM2 RCPT TO mismatch.
+
+    The DKIM2-Signature RCPT TO address does not match the envelope recipient.
+    """
+    DKIM_MAIL_FROM_DOMAIN_MISMATCH = "dkim.mail-from-domain-mismatch"
+    """
+    DKIM2 MAIL FROM domain mismatch.
+
+    The DKIM2-Signature MAIL FROM domain does not match the signing domain (d=).
+    """
+    DKIM_NEXT_DOMAIN_MISMATCH = "dkim.next-domain-mismatch"
+    """
+    DKIM2 next domain mismatch.
+
+    The DKIM2-Signature next-domain (nd=) tag does not match the expected forwarding
+    domain.
+    """
+    DKIM_CUSTODY_BREAK = "dkim.custody-break"
+    """
+    DKIM2 custody break.
+
+    The DKIM2-Signature signing domain (d=) does not match the previous hop's RCPT TO,
+    so the chain of custody between hops is broken.
+    """
+    DKIM_PUBLIC_KEY_FETCH = "dkim.public-key-fetch"
+    """
+    DKIM2 public key fetch error.
+
+    The public key for the DKIM2-Signature could not be fetched from DNS.
+    """
+    DKIM_PUBLIC_KEY_MISSING = "dkim.public-key-missing"
+    """
+    DKIM2 public key missing.
+
+    No public key record exists in DNS for the DKIM2-Signature selector.
+    """
+    DKIM_PUBLIC_KEY_MULTIPLE = "dkim.public-key-multiple"
+    """
+    DKIM2 multiple public keys.
+
+    Multiple public key records were published for the DKIM2-Signature selector; the key
+    is ambiguous.
+    """
+    DKIM_PUBLIC_KEY_SYNTAX = "dkim.public-key-syntax"
+    """
+    DKIM2 public key syntax error.
+
+    The DKIM2 public key record published in DNS is malformed and could not be parsed.
+    """
+    DKIM_PUBLIC_KEY_ALGORITHM_MISMATCH = "dkim.public-key-algorithm-mismatch"
+    """
+    DKIM2 public key algorithm mismatch.
+
+    The DKIM2-Signature algorithm and the published public key algorithm are
+    incompatible.
+    """
+    DKIM_NO_VALID_ALGORITHM = "dkim.no-valid-algorithm"
+    """
+    DKIM2 no valid algorithm.
+
+    The DKIM2-Signature lists no signature algorithm acceptable to this server.
+    """
+    DKIM_HEADER_HASH_MISMATCH = "dkim.header-hash-mismatch"
+    """
+    DKIM2 header hash mismatch.
+
+    The hash of the signed headers does not match the DKIM2 Message-Instance header
+    hash.
+    """
+    DKIM_MODIFIED = "dkim.modified"
+    """
+    DKIM2 message modified.
+
+    The message was modified despite a donotmodify request in the DKIM2 signature.
+    """
+    DKIM_EXPLODED = "dkim.exploded"
+    """
+    DKIM2 message exploded.
+
+    The message was exploded to multiple recipients despite a donotexplode request in
+    the DKIM2 signature.
     """
     DMARC_PASS = "dmarc.pass"
     """
@@ -1361,85 +1290,12 @@ class EventType(StrEnum):
     The configured propagation timeout elapsed before the record became visible; the
     dependent operation (e.g. ACME challenge) may fail.
     """
-    ENCRYPTION_ENCRYPTION_SKIPPED = "encryption.encryption-skipped"
+    DNS_BUILD_ERROR = "dns.build-error"
     """
-    Encryption skipped.
+    DNS updater build error.
 
-    A message that would have been encrypted at rest was stored unencrypted because the
-    account's key could not be used; the details hold the reason.
-    """
-    ENCRYPTION_AT_REST_ENCRYPTED = "encryption.at-rest-encrypted"
-    """
-    Message encrypted at rest.
-
-    A message was encrypted with the account's public key before it was stored.
-    """
-    ENCRYPTION_GATEWAY_ENCRYPTED = "encryption.gateway-encrypted"
-    """
-    Gateway encrypted message.
-
-    The encryption gateway encrypted a message copy for a recipient using a stored,
-    discovered or harvested key.
-    """
-    ENCRYPTION_GATEWAY_PLAINTEXT = "encryption.gateway-plaintext"
-    """
-    Gateway sent plaintext.
-
-    The encryption gateway delivered a message in plaintext in opportunistic mode; the
-    details hold the reason.
-    """
-    ENCRYPTION_GATEWAY_BOUNCED = "encryption.gateway-bounced"
-    """
-    Gateway bounced message.
-
-    The encryption gateway rejected a recipient, for example because required mode found
-    no usable key or the policy could not be evaluated; the recipient bounces on the
-    first queue run and the details hold the reason.
-    """
-    ENCRYPTION_KEY_LOOKUP = "encryption.key-lookup"
-    """
-    Key lookup.
-
-    A recipient key lookup against a discovery source completed; the details hold the
-    source, result and latency.
-    """
-    ENCRYPTION_KEY_HARVESTED = "encryption.key-harvested"
-    """
-    Key harvested.
-
-    A recipient key was learned from a signed message or an Autocrypt header from an
-    authenticated sender.
-    """
-    ENCRYPTION_KEY_CHANGE = "encryption.key-change"
-    """
-    Key change pending approval.
-
-    A newly discovered or harvested key differs from the active key for an address and
-    is held as its replacement key; the active key stays in use until the replacement is
-    approved or, for an address that is not pinned, the active key expires.
-    """
-    ENCRYPTION_CRL_FETCH_FAILED = "encryption.crl-fetch-failed"
-    """
-    CRL download failed.
-
-    A certificate revocation list could not be downloaded; a verified certificate keeps
-    its trust for up to 11 days after its last successful check, then drops to
-    unverified.
-    """
-    ENCRYPTION_DNSSEC_BOGUS = "encryption.dnssec-bogus"
-    """
-    DNSSEC validation failed.
-
-    A key lookup over DNS returned a bogus or indeterminate DNSSEC answer; the lookup is
-    treated as a temporary failure.
-    """
-    ENCRYPTION_KEY_UNUSABLE = "encryption.key-unusable"
-    """
-    Encryption key unusable.
-
-    An account's stored encryption-at-rest key could not be used when its settings were
-    loaded, for example because it expired or no longer passes validation; new messages
-    are stored unencrypted. The details hold the reason.
+    Failed to initialize the DNS provider client from configuration; automatic DNS
+    record management will not function.
     """
     EVAL_RESULT = "eval.result"
     """
@@ -1514,14 +1370,6 @@ class EventType(StrEnum):
 
     The server is configured to trust a reverse proxy but the X-Forwarded-For header was
     absent; the client IP cannot be determined accurately.
-    """
-    HTTP_X_FORWARDED_INVALID = "http.x-forwarded-invalid"
-    """
-    Invalid forwarding header.
-
-    The server is configured to obtain the client IP from a forwarding header, but the
-    header is present and its trusted entry is missing, unparsable or claims a loopback
-    address; the request was rejected.
     """
     IMAP_CONNECTION_START = "imap.connection-start"
     """
@@ -1620,12 +1468,6 @@ class EventType(StrEnum):
     IMAP ENABLE command.
 
     Client enabled an extension.
-    """
-    IMAP_COMPRESS = "imap.compress"
-    """
-    IMAP COMPRESS command.
-
-    Client enabled DEFLATE compression.
     """
     IMAP_EXPUNGE = "imap.expunge"
     """
@@ -1741,18 +1583,6 @@ class EventType(StrEnum):
     IMAP GETQUOTA command.
 
     Client requested mailbox quota.
-    """
-    IMAP_GET_METADATA = "imap.get-metadata"
-    """
-    IMAP GETMETADATA command.
-
-    Client requested server or mailbox annotations.
-    """
-    IMAP_SET_METADATA = "imap.set-metadata"
-    """
-    IMAP SETMETADATA command.
-
-    Client set or removed server or mailbox annotations.
     """
     IMAP_ERROR = "imap.error"
     """
@@ -2006,22 +1836,6 @@ class EventType(StrEnum):
 
     The client attempted a write operation on an account that only allows read access.
     """
-    JMAP_FROM_ACCOUNT_NOT_FOUND = "jmap.from-account-not-found"
-    """
-    JMAP source account not found.
-
-    The fromAccountId supplied in a JMAP copy request does not exist or is not
-    accessible to the authenticated user.
-    """
-    JMAP_FROM_ACCOUNT_NOT_SUPPORTED_BY_METHOD = (
-        "jmap.from-account-not-supported-by-method"
-    )
-    """
-    JMAP source account not supported by method.
-
-    The fromAccountId supplied in a JMAP copy request is accessible, but the data type
-    being copied is not shared with the authenticated user.
-    """
     JMAP_NOT_FOUND = "jmap.not-found"
     """
     JMAP resource not found.
@@ -2080,41 +1894,6 @@ class EventType(StrEnum):
     An error occurred on a JMAP WebSocket connection; the connection may have been
     terminated.
     """
-    JMAP_EXPAND_DURATION_TOO_LARGE = "jmap.expand-duration-too-large"
-    """
-    JMAP expansion duration too large.
-
-    The requested expansion time span of a CalendarEvent/query exceeds the server limit;
-    the call is rejected.
-    """
-    JMAP_CANNOT_CALCULATE_OCCURRENCES = "jmap.cannot-calculate-occurrences"
-    """
-    Cannot calculate JMAP occurrences.
-
-    The server could not expand the recurrence occurrences of a CalendarEvent/query; the
-    call is rejected.
-    """
-    JMAP_TOO_LARGE = "jmap.too-large"
-    """
-    JMAP time span too large.
-
-    The requested time span exceeds the server limit (Principal/getAvailability); the
-    call is rejected.
-    """
-    JMAP_RATE_LIMIT = "jmap.rate-limit"
-    """
-    JMAP rate limit exceeded.
-
-    The client exceeded a rate limit for this method; the call is rejected until the
-    rate window allows further requests.
-    """
-    JMAP_OBJECT_NOT_FOUND = "jmap.object-not-found"
-    """
-    JMAP object not found.
-
-    A method-level not found error, for example an unknown or invisible principal in
-    Principal/getAvailability.
-    """
     LIMIT_SIZE_REQUEST = "limit.size-request"
     """
     Request size limit reached.
@@ -2154,8 +1933,8 @@ class EventType(StrEnum):
     """
     Concurrent connection limit reached.
 
-    The number of simultaneous connections to this listener has reached its configured
-    limit; new connections are refused.
+    The number of simultaneous connections from this IP or account has reached the
+    configured limit; new connections are refused.
     """
     LIMIT_QUOTA = "limit.quota"
     """
@@ -2184,16 +1963,6 @@ class EventType(StrEnum):
 
     The client has exceeded the configured request rate limit; requests are being
     throttled until the window resets.
-    """
-    LIMIT_MEMORY_BUDGET = "limit.memory-budget"
-    """
-    Memory budget exceeded.
-
-    The memory reserved for buffering messages and blobs in transit has reached the
-    configured maximum; the operation is rejected with a temporary error and the client
-    is expected to retry later. Persistent occurrences indicate that the maximum
-    buffered memory setting is too low for the load, or that the server is being flooded
-    with large transfers.
     """
     MAIL_AUTH_PARSE_ERROR = "mail-auth.parse-error"
     """
@@ -2421,6 +2190,13 @@ class EventType(StrEnum):
 
     An error occurred while storing an inbound message; the message may not have been
     delivered to the recipient.
+    """
+    MESSAGE_INGEST_SEARCH_INDEX = "message-ingest.search-index"
+    """
+    Search index updated.
+
+    The full-text search index was updated after a new message was ingested or an
+    existing message was modified.
     """
     MILTER_READ = "milter.read"
     """
@@ -3132,238 +2908,6 @@ class EventType(StrEnum):
     An external web application resource has been unpacked to a local directory and is
     ready to be served.
     """
-    SCHEDULING_BOOKING_CREATED = "scheduling.booking-created"
-    """
-    Booking created.
-
-    A visitor or host created a booking; it may still wait for email confirmation or
-    approval.
-    """
-    SCHEDULING_BOOKING_CONFIRMED = "scheduling.booking-confirmed"
-    """
-    Booking confirmed.
-
-    A booking was confirmed and its calendar event and invitation were created.
-    """
-    SCHEDULING_BOOKING_CHANGED = "scheduling.booking-changed"
-    """
-    Booking changed.
-
-    A booking was rescheduled, reassigned, declined or cancelled, or the host asked for
-    a new time; updated invitations were sent.
-    """
-    SCHEDULING_BOOKING_EXPIRED = "scheduling.booking-expired"
-    """
-    Booking released.
-
-    A booking was released because it was not verified, approved or rescheduled in time.
-    """
-    SCHEDULING_POLL_CREATED = "scheduling.poll-created"
-    """
-    Poll created.
-
-    An organizer created a group scheduling poll.
-    """
-    SCHEDULING_POLL_FINALIZED = "scheduling.poll-finalized"
-    """
-    Poll finalized.
-
-    A poll time was chosen, manually or on consensus, and invitations were sent.
-    """
-    SCHEDULING_POLL_CHANGED = "scheduling.poll-changed"
-    """
-    Poll status changed.
-
-    A poll was closed, reopened, cancelled, archived or deleted.
-    """
-    SCHEDULING_POLL_RESPONSE = "scheduling.poll-response"
-    """
-    Poll response saved.
-
-    A participant voted, changed a vote or declined.
-    """
-    SCHEDULING_MESSAGE_FAILED = "scheduling.message-failed"
-    """
-    Scheduling email failed.
-
-    A booking or poll email (invitation, reminder, follow-up) could not be queued.
-    """
-    SCHEDULING_REQUEST_REFUSED = "scheduling.request-refused"
-    """
-    Public page request refused.
-
-    A public page request was refused by a rate limit, a failed proof-of-work or
-    verification check, an email rule, a block list or a per-booker limit; the visitor
-    saw a generic message.
-    """
-    SCHEDULING_VIDEO_PROVIDER_ERROR = "scheduling.video-provider-error"
-    """
-    Video provider error.
-
-    A video provider API call failed; meeting links of new bookings or polls may not
-    work. Check the provider URL and secret.
-    """
-    SCIM_REQUEST = "scim.request"
-    """
-    SCIM request handled.
-
-    A request to the SCIM endpoint was processed and answered; records the HTTP method,
-    path, response status and processing time, which is the first thing to check when an
-    identity provider reports a failed synchronization.
-    """
-    SCIM_FORBIDDEN = "scim.forbidden"
-    """
-    SCIM operation forbidden.
-
-    A SCIM request was answered with 403 because the service principal lacks the
-    permission to get, create, update or delete accounts, tried to deactivate or delete
-    itself, hit a tenant or account limit, or the server has no active Enterprise
-    license; the detail names the cause, and the fix is usually a role change or a
-    license.
-    """
-    SCIM_CONFLICT = "scim.conflict"
-    """
-    SCIM resource conflict.
-
-    A SCIM request was answered with 409 or 412 because it conflicts with existing data,
-    such as a duplicate userName, externalId or Group displayName, a mailbox name that
-    cannot be derived uniquely, a resource other objects still depend on, or a stale
-    ETag or concurrent change; the identity provider should reconcile the resource
-    instead of retrying the same request.
-    """
-    SCIM_ERROR = "scim.error"
-    """
-    SCIM request failed.
-
-    A SCIM request was answered with an error that has no dedicated event, such as
-    malformed JSON, an invalid filter, path or value, an unknown resource, an
-    unsupported attribute or method, or an oversized payload; records the HTTP status,
-    SCIM error type and detail message returned to the client. Internal failures are
-    reported by the subsystem that caused them instead.
-    """
-    SCIM_RESOURCE_CREATED = "scim.resource-created"
-    """
-    SCIM resource created.
-
-    A User or Group account was created through SCIM provisioning, by a POST or by an
-    operation of a Bulk request.
-    """
-    SCIM_RESOURCE_UPDATED = "scim.resource-updated"
-    """
-    SCIM resource updated.
-
-    A User or Group account was changed through SCIM, by a PUT, a PATCH or a Bulk
-    operation; for a Group this includes changes to the member list. Requests that leave
-    the resource unchanged do not produce this event.
-    """
-    SCIM_RESOURCE_DELETED = "scim.resource-deleted"
-    """
-    SCIM resource deleted.
-
-    A User or Group account was deleted through SCIM; its data is destroyed by a
-    background task, after the retention period if one is configured.
-    """
-    SCIM_QUERY = "scim.query"
-    """
-    SCIM query executed.
-
-    A list or search request was evaluated; records the resource type, the filter, how
-    many resources matched and the page size. Filters on attributes that cannot use an
-    index are evaluated one resource at a time and are rejected when too many resources
-    match.
-    """
-    SCIM_BULK_PROCESSED = "scim.bulk-processed"
-    """
-    SCIM bulk request processed.
-
-    A Bulk request was processed; records how many operations it contained and how many
-    of them succeeded and failed.
-    """
-    SCIM_BULK_ABORTED = "scim.bulk-aborted"
-    """
-    SCIM bulk request aborted.
-
-    Processing of a Bulk request stopped because the number of failed operations reached
-    the failOnErrors value set by the client; the remaining operations were not
-    attempted and must be submitted again.
-    """
-    SCIM_ROLLBACK_FAILED = "scim.rollback-failed"
-    """
-    SCIM rollback failed.
-
-    A SCIM change that failed part-way could not be fully undone, for example removing a
-    Group that was just created or restoring its previous member list; the Group or its
-    memberships may be left in an inconsistent state and should be checked and corrected
-    manually.
-    """
-    SCIM_ATTRIBUTE_IGNORED = "scim.attribute-ignored"
-    """
-    SCIM attribute ignored.
-
-    A PATCH operation targeted an attribute that Stalwart accepts but does not store,
-    such as password, title or phoneNumbers on a User, or description on a Group; the
-    operation was skipped without error, so the value will not appear on the account.
-    """
-    SEARCH_INDEX_MANAGER_STARTED = "search-index.manager-started"
-    """
-    Search index manager started.
-
-    The search index manager has started and is now processing the full-text indexing
-    queue.
-    """
-    SEARCH_INDEX_PARTITIONS_ACQUIRED = "search-index.partitions-acquired"
-    """
-    Index partitions acquired from queue.
-
-    A set of index queue partitions with pending documents was dequeued and assigned to
-    this node for indexing.
-    """
-    SEARCH_INDEX_PARTITION_LOCKED = "search-index.partition-locked"
-    """
-    Index partition is locked by another process.
-
-    Another cluster node is already indexing this partition; this node will skip it to
-    avoid duplicate indexing.
-    """
-    SEARCH_INDEX_PARTITION_RETRY = "search-index.partition-retry"
-    """
-    Index partition will be retried.
-
-    Indexing a partition failed but is eligible for retry; it has been rescheduled
-    according to the retry strategy.
-    """
-    SEARCH_INDEX_BATCH_INDEXED = "search-index.batch-indexed"
-    """
-    Search index batch written.
-
-    A batch of documents from one index queue partition was built and written to the
-    full-text search index; the total is the number of documents in the batch and the
-    elapsed time covers building and writing all of them.
-    """
-    SEARCH_INDEX_DOCUMENT_IGNORED = "search-index.document-ignored"
-    """
-    Document ignored by the indexer.
-
-    A queued document had nothing to index, for example because it was deleted before
-    the indexer reached it or has no searchable content; it is removed from the queue
-    without being indexed.
-    """
-    SEARCH_INDEX_DOCUMENT_TRUNCATED = "search-index.document-truncated"
-    """
-    Search document truncated.
-
-    A document reached the per-document limit of the internal full-text index; the
-    remaining terms were not indexed, so searches for words that only appear past the
-    limit will not find it.
-    """
-    SEARCH_INDEX_METADATA_NOT_FOUND = "search-index.metadata-not-found"
-    """
-    Metadata not found for indexed document.
-
-    The stored metadata of a document being removed from the full-text index was not
-    found; the document is removed from the index, but any metadata entries that
-    depended on it are left untouched.
-    """
     SECURITY_AUTHENTICATION_BAN = "security.authentication-ban"
     """
     Banned due to authentication errors.
@@ -3593,6 +3137,12 @@ class EventType(StrEnum):
 
     The remote host kept the SMTP session open too long.
     """
+    SMTP_MISSING_AUTH_DIRECTORY = "smtp.missing-auth-directory"
+    """
+    Missing auth directory.
+
+    The auth directory was missing.
+    """
     SMTP_MESSAGE_PARSE_FAILED = "smtp.message-parse-failed"
     """
     Message parsing failed.
@@ -3610,13 +3160,6 @@ class EventType(StrEnum):
     Mail loop detected.
 
     A mail loop was detected, the message contains too many Received headers.
-    """
-    SMTP_MULTIPLE_FROM_DOMAINS = "smtp.multiple-from-domains"
-    """
-    Multiple From domains.
-
-    The message was rejected because its From header lists mailboxes from more than one
-    domain, which would bypass DMARC.
     """
     SMTP_DKIM_PASS = "smtp.dkim-pass"
     """
@@ -3642,13 +3185,12 @@ class EventType(StrEnum):
 
     The DKIM2 signature chain on the incoming message failed to verify.
     """
-    SMTP_DKIM2_DSN_REJECTED = "smtp.dkim2-dsn-rejected"
+    SMTP_DKIM2_DSN_DISCARDED = "smtp.dkim2-dsn-discarded"
     """
-    DKIM2 DSN rejected.
+    DKIM2 DSN discarded.
 
-    An inbound delivery status notification was rejected because its DKIM2 verification
-    failed: permanently for a forged or unauthenticated bounce, or temporarily when a
-    DNS error prevented verification; the details hold the reason.
+    An inbound delivery status notification was discarded because its DKIM2 signature
+    chain failed validation, indicating a forged or unauthenticated bounce.
     """
     SMTP_ARC_PASS = "smtp.arc-pass"
     """
@@ -4092,23 +3634,22 @@ class EventType(StrEnum):
     """
     Spam classifier training started.
 
-    The FTRL-Proximal logistic regression spam classifier has begun a training run on
-    accumulated samples.
+    The SGD logistic regression spam classifier has begun a training run on accumulated
+    samples.
     """
     SPAM_TRAIN_COMPLETED = "spam.train-completed"
     """
     Spam classifier training completed.
 
-    The FTRL-Proximal logistic regression spam classifier training run finished, was
-    stopped, or had no samples to train on; when the run trained on new samples, the
-    updated model is now active.
+    The SGD logistic regression spam classifier training run finished; the updated model
+    is now active.
     """
     SPAM_TRAIN_SAMPLE_ADDED = "spam.train-sample-added"
     """
     New training sample added.
 
-    A message classified as spam or ham, either by a user or automatically, was added to
-    the training corpus for the next classifier training run.
+    A user-classified message (spam or ham) was added to the training corpus for the
+    next classifier training run.
     """
     SPAM_TRAIN_SAMPLE_NOT_FOUND = "spam.train-sample-not-found"
     """
@@ -4214,13 +3755,6 @@ class EventType(StrEnum):
     An error was returned by the FoundationDB backend; check FoundationDB cluster health
     and connectivity.
     """
-    STORE_FOUNDATIONDB_CLUSTER_OPENED = "store.foundationdb-cluster-opened"
-    """
-    FoundationDB cluster opened.
-
-    A FoundationDB store opened its cluster; check the cluster file path and the cluster
-    description and ID to confirm it is the intended cluster.
-    """
     STORE_MYSQL_ERROR = "store.mysql-error"
     """
     MySQL error.
@@ -4277,13 +3811,6 @@ class EventType(StrEnum):
     An error was returned by the Redis backend; check connectivity and Redis server
     health.
     """
-    STORE_KEEP_ERROR = "store.keep-error"
-    """
-    Stalwart Keep error.
-
-    An error was returned by the Stalwart Keep backend; check connectivity and the
-    health of the Stalwart Keep servers.
-    """
     STORE_S3_ERROR = "store.s3-error"
     """
     S3 error.
@@ -4296,7 +3823,7 @@ class EventType(StrEnum):
     Azure error.
 
     An error was returned by the Azure Blob Storage backend; check container permissions
-    and the configured credentials.
+    and connection string.
     """
     STORE_FILESYSTEM_ERROR = "store.filesystem-error"
     """
@@ -4324,13 +3851,6 @@ class EventType(StrEnum):
     Decompression error.
 
     A stored blob or record could not be decompressed; the data may be corrupt.
-    """
-    STORE_DECRYPT_ERROR = "store.decrypt-error"
-    """
-    Decryption error.
-
-    A stored blob could not be decrypted; its encryption key may be missing or changed,
-    or the data may be corrupt.
     """
     STORE_DESERIALIZE_ERROR = "store.deserialize-error"
     """
@@ -4379,6 +3899,41 @@ class EventType(StrEnum):
 
     A download of an HTTP lookup list (e.g. a blocklist or allowlist) failed; the list
     will not be updated until the next retry.
+    """
+    STORE_CACHE_MISS = "store.cache-miss"
+    """
+    Cache miss.
+
+    No cached account data was found; the data will be loaded from the database and
+    cached for subsequent requests.
+    """
+    STORE_CACHE_HIT = "store.cache-hit"
+    """
+    Cache hit.
+
+    Valid cached account data was found; the database lookup is skipped for this
+    request.
+    """
+    STORE_CACHE_STALE = "store.cache-stale"
+    """
+    Cache is stale.
+
+    The cached account data has expired or been invalidated; it is being rebuilt from
+    the database.
+    """
+    STORE_CACHE_UPDATE = "store.cache-update"
+    """
+    Cache update.
+
+    The account data cache was refreshed with the latest changes from the database.
+    """
+    STORE_CACHE_ENTRY_TOO_LARGE = "store.cache-entry-too-large"
+    """
+    Cache entry too large.
+
+    A single cache entry is larger than the configured cache capacity, so it could not
+    be stored and will be rebuilt from the database on every access; increase the
+    corresponding cache size to resolve the repeated rebuilds.
     """
     STORE_BLOB_MISSING_MARKER = "store.blob-missing-marker"
     """
@@ -4461,64 +4016,12 @@ class EventType(StrEnum):
     The scheduled blob store purge finished, removing orphaned or expired blobs to
     reclaim storage space.
     """
-    STORE_BLOB_STORE_RECODED = "store.blob-store-recoded"
-    """
-    Blob store shard recoded.
-
-    A blob recode task finished one shard, rewriting blobs with the requested
-    compression and encryption.
-    """
     STORE_DATA_STORE_PURGED = "store.data-store-purged"
     """
     Data store purge completed.
 
     The scheduled data store purge finished, removing expired records and compacting the
     database.
-    """
-    STORE_DATA_STORE_BACKED_UP = "store.data-store-backed-up"
-    """
-    Data store backup completed.
-
-    A data store backup finished and, when verification is enabled, passed its integrity
-    check. The server never deletes old backups, so check the destination has enough
-    free space for the next one.
-    """
-    STORE_BLOB_MIRROR_DOWN = "store.blob-mirror-down"
-    """
-    Mirrored blob store side down.
-
-    One side of the mirrored blob store reached the failure threshold and is skipped for
-    the configured down duration; writes go to the other side and are recorded for
-    repair. Check the health of the store named in the event.
-    """
-    STORE_BLOB_MIRROR_UP = "store.blob-mirror-up"
-    """
-    Mirrored blob store side recovered.
-
-    A side of the mirrored blob store that was down answered successfully again; blobs
-    it missed are copied to it by the next repair run.
-    """
-    STORE_BLOB_MIRROR_TIMEOUT = "store.blob-mirror-timeout"
-    """
-    Mirrored blob store side timed out.
-
-    A read, write or delete on one side of the mirrored blob store did not complete
-    within the configured timeout; the operation was served by or recorded for the other
-    side.
-    """
-    STORE_BLOB_MIRROR_REPAIR = "store.blob-mirror-repair"
-    """
-    Mirrored blob store repaired.
-
-    A repair batch copied blobs to, or removed blobs from, the side of the mirrored blob
-    store that missed them.
-    """
-    STORE_BLOB_MIRROR_LOST = "store.blob-mirror-lost"
-    """
-    Blob missing from both mirror sides.
-
-    A blob still referenced by the data store was found on neither side of the mirrored
-    blob store during repair; restore it from a backup.
     """
     TASK_MANAGER_TASK_ACQUIRED = "task-manager.task-acquired"
     """
@@ -4549,39 +4052,24 @@ class EventType(StrEnum):
     """
     TASK_MANAGER_TASK_IGNORED = "task-manager.task-ignored"
     """
-    Task ignored.
+    Task ignored based on current server roles.
 
-    A background task was skipped or removed without running, for example because it was
-    rescheduled, deleted, or its target no longer exists.
+    This task type is not assigned to the current node's cluster role; the task is
+    skipped without processing.
     """
     TASK_MANAGER_TASK_FAILED = "task-manager.task-failed"
     """
-    Task failed permanently.
+    Task failed during processing.
 
-    A background task failed with an error that cannot be resolved by retrying; it is
-    kept as failed until an operator retries or deletes it.
+    A background task encountered an error during execution; it may be retried depending
+    on the retry policy.
     """
     TASK_MANAGER_TASK_RETRY = "task-manager.task-retry"
     """
     Task will be retried.
 
-    A background task failed with a transient error and has been rescheduled according
-    to the retry strategy.
-    """
-    TASK_MANAGER_TASK_STALLED = "task-manager.task-stalled"
-    """
-    Task stalled.
-
-    A background task has failed with transient errors more times than the configured
-    alert threshold; it keeps retrying with the configured retry strategy until it
-    succeeds.
-    """
-    TASK_MANAGER_TASK_EXPIRED = "task-manager.task-expired"
-    """
-    Task expired.
-
-    A background task kept failing until the information it carries was no longer
-    useful, so it was removed without completing.
+    A background task failed but is eligible for retry; it has been rescheduled
+    according to the retry strategy.
     """
     TASK_MANAGER_BLOB_NOT_FOUND = "task-manager.blob-not-found"
     """
@@ -4621,16 +4109,8 @@ class EventType(StrEnum):
     """
     Alert message sent.
 
-    An alert notification was sent to the configured channel for a triggered metric
-    alert.
-    """
-    TELEMETRY_ALERT_ERROR = "telemetry.alert-error"
-    """
-    Alert notification failed.
-
-    An alert notification could not be delivered to its channel (messaging gateway,
-    webhook, ntfy, Gotify or PagerDuty) or was held back by the gateway rate limit;
-    check the channel settings and credentials. The details hold the reason.
+    An alert notification email was dispatched to the configured recipients for a
+    triggered metric alert.
     """
     TELEMETRY_LOG_ERROR = "telemetry.log-error"
     """
@@ -4673,14 +4153,6 @@ class EventType(StrEnum):
 
     An error occurred while writing events to the system journal (e.g. journald); log
     entries may be lost.
-    """
-    TELEMETRY_EVENTS_DROPPED = "telemetry.events-dropped"
-    """
-    Telemetry events dropped.
-
-    Events were discarded because producers or tracers could not keep up with the event
-    rate; logs and traces for this period are incomplete. The total key holds the number
-    of events dropped since the last report.
     """
     TELEMETRY_METRICS_COLLECTED = "telemetry.metrics-collected"
     """
@@ -4899,30 +4371,6 @@ class FailureReportingOption(StrEnum):
     """Generate report if SPF authentication fails."""
 
 
-class FoundationDbProtocol(StrEnum):
-    NEGOTIATE = "negotiate"
-    """Negotiate with the cluster."""
-    V71 = "v71"
-    """FoundationDB 7.1."""
-    V72 = "v72"
-    """FoundationDB 7.2."""
-    V73 = "v73"
-    """FoundationDB 7.3."""
-    V74 = "v74"
-    """FoundationDB 7.4."""
-    V80 = "v80"
-    """FoundationDB 8.0."""
-
-
-class HeaderProtection(StrEnum):
-    NONE = "none"
-    """None."""
-    NO_CONFIDENTIALITY = "noConfidentiality"
-    """Protected, headers visible."""
-    BASELINE = "baseline"
-    """Protected, Subject hidden."""
-
-
 class IpProtocol(StrEnum):
     UDP = "udp"
     """UDP."""
@@ -4930,658 +4378,651 @@ class IpProtocol(StrEnum):
     """TCP."""
 
 
-class KeepStreamMode(StrEnum):
-    EVERYWHERE = "everywhere"
-    """Subscribe on every server and publish on one."""
-    OWNER = "owner"
-    """Subscribe and publish on one server chosen per cluster."""
-
-
 class Locale(StrEnum):
     EN_US = "en-US"
-    """English (USA)."""
+    """English locale for the USA."""
     AA_DJ = "aa-DJ"
-    """Afar (Djibouti, Cadu/Laaqo Dialects)."""
+    """Afar language locale for Djibouti (Cadu/Laaqo Dialects)."""
     AA_ER = "aa-ER"
-    """Afar (Eritrea, Cadu/Laaqo Dialects)."""
+    """Afar language locale for Eritrea (Cadu/Laaqo Dialects)."""
     SSY_ER = "ssy-ER"
-    """Afar (Eritrea, Saaho Dialect)."""
+    """Afar language locale for Eritrea (Saaho Dialect)."""
     AA_ET = "aa-ET"
-    """Afar (Ethiopia, Cadu/Carra Dialects)."""
+    """Afar language locale for Ethiopia (Cadu/Carra Dialects)."""
     AF_ZA = "af-ZA"
-    """Afrikaans (South Africa)."""
+    """Afrikaans locale for South Africa."""
     AGR_PE = "agr-PE"
-    """Awajún (agr) (Peru)."""
+    """Awajún (agr) locale for Peru."""
     AK_GH = "ak-GH"
-    """Akan (Ghana)."""
+    """Akan locale for Ghana."""
     AM_ET = "am-ET"
-    """Amharic (Ethiopia)."""
+    """Amharic language locale for Ethiopia."""
     AN_ES = "an-ES"
-    """Aragonese (Spain)."""
+    """Aragonese locale for Spain."""
     ANP_IN = "anp-IN"
-    """Angika (India)."""
+    """Angika language locale for India."""
     AR_AE = "ar-AE"
-    """Arabic (United Arab Emirates)."""
+    """Arabic language locale for United Arab Emirates."""
     AR_BH = "ar-BH"
-    """Arabic (Bahrain)."""
+    """Arabic language locale for Bahrain."""
     AR_DZ = "ar-DZ"
-    """Arabic (Algeria)."""
+    """Arabic language locale for Algeria."""
     AR_EG = "ar-EG"
-    """Arabic (Egypt)."""
+    """Arabic language locale for Egypt."""
     AR_IN = "ar-IN"
-    """Arabic (India)."""
+    """Arabic language locale for India."""
     AR_IQ = "ar-IQ"
-    """Arabic (Iraq)."""
+    """Arabic language locale for Iraq."""
     AR_JO = "ar-JO"
-    """Arabic (Jordan)."""
+    """Arabic language locale for Jordan."""
     AR_KW = "ar-KW"
-    """Arabic (Kuwait)."""
+    """Arabic language locale for Kuwait."""
     AR_LB = "ar-LB"
-    """Arabic (Lebanon)."""
+    """Arabic language locale for Lebanon."""
     AR_LY = "ar-LY"
-    """Arabic (Libyan Arab Jamahiriya)."""
+    """Arabic language locale for Libyan Arab Jamahiriya."""
     AR_MA = "ar-MA"
-    """Arabic (Morocco)."""
+    """Arabic language locale for Morocco."""
     AR_OM = "ar-OM"
-    """Arabic (Oman)."""
+    """Arabic language locale for Oman."""
     AR_QA = "ar-QA"
-    """Arabic (Qatar)."""
+    """Arabic language locale for Qatar."""
     AR_SA = "ar-SA"
-    """Arabic (Saudi Arabia)."""
+    """Arabic locale for Saudi Arabia."""
     AR_SD = "ar-SD"
-    """Arabic (Sudan)."""
+    """Arabic language locale for Sudan."""
     AR_SS = "ar-SS"
-    """Arabic (South Sudan)."""
+    """Arabic language locale for South Sudan."""
     AR_SY = "ar-SY"
-    """Arabic (Syrian Arab Republic)."""
+    """Arabic language locale for Syrian Arab Republic."""
     AR_TN = "ar-TN"
-    """Arabic (Tunisia)."""
+    """Arabic language locale for Tunisia."""
     AR_YE = "ar-YE"
-    """Arabic (Yemen)."""
+    """Arabic language locale for Yemen."""
     AS_IN = "as-IN"
-    """Assamese (India)."""
+    """Assamese language locale for India."""
     AST_ES = "ast-ES"
-    """Asturian (Spain)."""
+    """Asturian locale for Spain."""
     AYC_PE = "ayc-PE"
-    """Aymara (ayc) (Peru)."""
+    """Aymara (ayc) locale for Peru."""
     AZ_AZ = "az-AZ"
-    """Azeri (Azerbaijan, latin)."""
+    """Azeri language locale for Azerbaijan (latin)."""
     AZ_IR = "az-IR"
-    """South Azerbaijani (Iran)."""
+    """South Azerbaijani language locale for Iran."""
     BE_BY = "be-BY"
-    """Belarusian (Belarus)."""
+    """Belarusian locale for Belarus."""
     BE_LATN_BY = "be-Latn-BY"
-    """Belarusian Latin-Script (Belarus)."""
+    """Belarusian Latin-Script locale for Belarus."""
     BEM_ZM = "bem-ZM"
-    """Bemba (Zambia)."""
+    """Bemba locale for Zambia."""
     BER_DZ = "ber-DZ"
-    """Berber (Algeria, latin)."""
+    """Berber language locale for Algeria (latin)."""
     BER_MA = "ber-MA"
-    """Berber (Morocco, tifinagh)."""
+    """Berber language locale for Morocco (tifinagh)."""
     BG_BG = "bg-BG"
-    """Bulgarian (Bulgaria)."""
+    """Bulgarian locale for Bulgaria."""
     BHB_IN = "bhb-IN"
-    """Bhili(devanagari) (India)."""
+    """Bhili(devanagari) language locale for India."""
     BHO_IN = "bho-IN"
-    """Bhojpuri (India)."""
+    """Bhojpuri language locale for India."""
     BHO_NP = "bho-NP"
-    """Bhojpuri (Nepal)."""
+    """Bhojpuri language locale for Nepal."""
     BI_VU = "bi-VU"
-    """Bislama (Vanuatu)."""
+    """Bislama language locale for Vanuatu."""
     BN_BD = "bn-BD"
-    """Bangla (Bangladesh)."""
+    """Bangla language locale for Bangladesh."""
     BN_IN = "bn-IN"
-    """Bangla (India)."""
+    """Bangla language locale for India."""
     BO_CN = "bo-CN"
-    """Tibetan (P.R. of China)."""
+    """Tibetan language locale for P.R. of China."""
     BO_IN = "bo-IN"
-    """Tibetan (India)."""
+    """Tibetan language locale for India."""
     BR_FR = "br-FR"
-    """Breton (France)."""
+    """Breton language locale for France."""
     ES_419 = "es-419"
-    """Spanish (Latin America)."""
+    """Spanish locale for Latin America."""
     BRX_IN = "brx-IN"
-    """Bodo (India)."""
+    """Bodo language locale for India."""
     BS_BA = "bs-BA"
-    """Bosnian (Bosnia and Herzegowina)."""
+    """Bosnian language locale for Bosnia and Herzegowina."""
     BYN_ER = "byn-ER"
-    """Blin (Eritrea)."""
+    """Blin language locale for Eritrea."""
     CA_AD = "ca-AD"
-    """Catalan (Andorra)."""
+    """Catalan locale for Andorra ."""
     CA_ES = "ca-ES"
-    """Catalan (Spain)."""
+    """Catalan locale for Spain."""
     EN_150 = "en-150"
-    """English (Europe)."""
+    """English locale for Europe."""
     CA_ES_VALENCIA = "ca-ES-valencia"
-    """Valencian (southern Catalan) (Spain with Euro)."""
+    """Valencian (southern Catalan) locale for Spain with Euro."""
     CA_FR = "ca-FR"
-    """Catalan (France)."""
+    """Catalan locale for France ."""
     CA_IT = "ca-IT"
-    """Catalan (Italy, L'Alguer)."""
+    """Catalan locale for Italy (L'Alguer) ."""
     CE_RU = "ce-RU"
-    """Chechen (Russian Federation)."""
+    """Chechen locale for RUSSIAN FEDERATION."""
     CHR_US = "chr-US"
-    """Cherokee (United States)."""
+    """Cherokee language locale for United States."""
     CMN_TW = "cmn-TW"
-    """Mandarin Chinese (Republic of China)."""
+    """Mandarin Chinese locale for the Republic of China."""
     CRH_UA = "crh-UA"
-    """Crimean Tatar (Crimean Turkish) (Ukraine)."""
+    """Crimean Tatar (Crimean Turkish) language locale for Ukraine."""
     CS_CZ = "cs-CZ"
-    """Czech (Czech Republic)."""
+    """Czech locale for the Czech Republic."""
     CSB_PL = "csb-PL"
-    """Kashubian (Poland)."""
+    """Kashubian locale for Poland."""
     CV_RU = "cv-RU"
-    """Chuvash (Russia)."""
+    """Chuvash locale for Russia."""
     CY_GB = "cy-GB"
-    """Welsh (Great Britain)."""
+    """Welsh language locale for Great Britain."""
     DA_DK = "da-DK"
-    """Danish (Denmark)."""
+    """Danish locale for Denmark."""
     DE_AT = "de-AT"
-    """German (Austria)."""
+    """German locale for Austria."""
     DE_BE = "de-BE"
-    """German (Belgium)."""
+    """German locale for Belgium."""
     EN_001 = "en-001"
-    """English (world)."""
+    """English locale for the world."""
     DE_CH = "de-CH"
-    """German (Switzerland)."""
+    """German locale for Switzerland."""
     DE_DE = "de-DE"
-    """German (Germany)."""
+    """German locale for Germany."""
     DE_IT = "de-IT"
-    """German (Italy)."""
+    """German language locale for Italy."""
     DE_LI = "de-LI"
-    """German (Liechtenstein)."""
+    """German locale for Liechtenstein."""
     DE_LU = "de-LU"
-    """German (Luxemburg)."""
+    """German locale for Luxemburg."""
     AR_001 = "ar-001"
-    """Arabic (world)."""
+    """Arabic locale for the world."""
     DOI_IN = "doi-IN"
-    """Dogri (India)."""
+    """Dogri language locale for India."""
     DSB_DE = "dsb-DE"
-    """Lower Sorbian (Germany)."""
+    """Lower Sorbian locale for Germany."""
     DV_MV = "dv-MV"
-    """Dhivehi (Maldives)."""
+    """Dhivehi Language Locale for Maldives."""
     DZ_BT = "dz-BT"
-    """Dzongkha (Bhutan)."""
+    """Dzongkha language locale for Bhutan."""
     EL_CY = "el-CY"
-    """Greek (Cyprus)."""
+    """Greek locale for Cyprus."""
     EL_GR = "el-GR"
-    """Greek (Greece)."""
+    """Greek locale for Greece."""
     EN_AG = "en-AG"
-    """English (Antigua and Barbuda)."""
+    """English language locale for Antigua and Barbuda."""
     EN_AU = "en-AU"
-    """English (Australia)."""
+    """English locale for Australia."""
     EN_BW = "en-BW"
-    """English (Botswana)."""
+    """English locale for Botswana."""
     EN_CA = "en-CA"
-    """English (Canada)."""
+    """English locale for Canada."""
     EN_DK = "en-DK"
-    """English (Denmark)."""
+    """English locale for Denmark."""
     EN_GB = "en-GB"
-    """English (Britain)."""
+    """English locale for Britain."""
     EN_HK = "en-HK"
-    """English (Hong Kong)."""
+    """English locale for Hong Kong."""
     EN_IE = "en-IE"
-    """English (Ireland)."""
+    """English locale for Ireland."""
     EN_IL = "en-IL"
-    """English (Israel)."""
+    """English locale for Israel."""
     EN_IN = "en-IN"
-    """English (India)."""
+    """English language locale for India."""
     EN_NG = "en-NG"
-    """English (Nigeria)."""
+    """English locale for Nigeria."""
     EN_NZ = "en-NZ"
-    """English (New Zealand)."""
+    """English locale for New Zealand."""
     EN_PH = "en-PH"
-    """English (Philippines)."""
+    """English language locale for Philippines."""
     EN_SC = "en-SC"
-    """English (Seychelles)."""
+    """English locale for the Seychelles."""
     EN_SG = "en-SG"
-    """English (Singapore)."""
+    """English language locale for Singapore."""
     EN_ZA = "en-ZA"
-    """English (South Africa)."""
+    """English locale for South Africa."""
     EN_ZM = "en-ZM"
-    """English (Zambia)."""
+    """English locale for Zambia."""
     EN_ZW = "en-ZW"
-    """English (Zimbabwe)."""
+    """English locale for Zimbabwe."""
     EO = "eo"
-    """Esperanto."""
+    """Esperanto language locale."""
     ES_AR = "es-AR"
-    """Spanish (Argentina)."""
+    """Spanish locale for Argentina."""
     ES_BO = "es-BO"
-    """Spanish (Bolivia)."""
+    """Spanish locale for Bolivia."""
     ES_CL = "es-CL"
-    """Spanish (Chile)."""
+    """Spanish locale for Chile."""
     ES_CO = "es-CO"
-    """Spanish (Colombia)."""
+    """Spanish locale for Colombia."""
     ES_CR = "es-CR"
-    """Spanish (Costa Rica)."""
+    """Spanish locale for Costa Rica."""
     ES_CU = "es-CU"
-    """Spanish (Cuba)."""
+    """Spanish locale for Cuba."""
     ES_DO = "es-DO"
-    """Spanish (Dominican Republic)."""
+    """Spanish locale for Dominican Republic."""
     ES_EC = "es-EC"
-    """Spanish (Ecuador)."""
+    """Spanish locale for Ecuador."""
     ES_ES = "es-ES"
-    """Spanish (Spain)."""
+    """Spanish locale for Spain."""
     ES_GT = "es-GT"
-    """Spanish (Guatemala)."""
+    """Spanish locale for Guatemala."""
     ES_HN = "es-HN"
-    """Spanish (Honduras)."""
+    """Spanish locale for Honduras."""
     ES_MX = "es-MX"
-    """Spanish (Mexico)."""
+    """Spanish locale for Mexico."""
     ES_NI = "es-NI"
-    """Spanish (Nicaragua)."""
+    """Spanish locale for Nicaragua."""
     ES_PA = "es-PA"
-    """Spanish (Panama)."""
+    """Spanish locale for Panama."""
     ES_PE = "es-PE"
-    """Spanish (Peru)."""
+    """Spanish locale for Peru."""
     ES_PR = "es-PR"
-    """Spanish (Puerto Rico)."""
+    """Spanish locale for Puerto Rico."""
     ES_PY = "es-PY"
-    """Spanish (Paraguay)."""
+    """Spanish locale for Paraguay."""
     ES_SV = "es-SV"
-    """Spanish (El Salvador)."""
+    """Spanish locale for El Salvador."""
     ES_US = "es-US"
-    """Spanish (USA)."""
+    """Spanish locale for the USA."""
     ES_UY = "es-UY"
-    """Spanish (Uruguay)."""
+    """Spanish locale for Uruguay."""
     ES_VE = "es-VE"
-    """Spanish (Venezuela)."""
+    """Spanish locale for Venezuela."""
     ET_EE = "et-EE"
-    """Estonian (Estonia)."""
+    """Estonian locale for Estonia."""
     EU_ES = "eu-ES"
-    """Basque (Spain)."""
+    """Basque locale for Spain."""
     ZH_HANS = "zh-Hans"
-    """Chinese (Simplified)."""
+    """Chinese locale in Simplified script."""
     FA_IR = "fa-IR"
-    """Persian (Iran)."""
+    """Persian locale for Iran."""
     FF_SN = "ff-SN"
-    """Fulah (Senegal)."""
+    """Fulah locale for Senegal."""
     FI_FI = "fi-FI"
-    """Finnish (Finland)."""
+    """Finnish locale for Finland."""
     FIL_PH = "fil-PH"
-    """Filipino (Philippines)."""
+    """Filipino language locale for Philippines."""
     FO_FO = "fo-FO"
-    """Faroese (Faroe Islands)."""
+    """Faroese locale for Faroe Islands."""
     FR_BE = "fr-BE"
-    """French (Belgium)."""
+    """French locale for Belgium."""
     FR_CA = "fr-CA"
-    """French (Canada)."""
+    """French locale for Canada."""
     FR_CH = "fr-CH"
-    """French (Switzerland)."""
+    """French locale for Switzerland."""
     FR_FR = "fr-FR"
-    """French (France)."""
+    """French locale for France."""
     FR_LU = "fr-LU"
-    """French (Luxemburg)."""
+    """French locale for Luxemburg."""
     ZH_HANT = "zh-Hant"
-    """Chinese (Traditional)."""
+    """Chinese locale in Traditional script."""
     FUR_IT = "fur-IT"
-    """Furlan (Italy)."""
+    """Furlan locale for Italy."""
     FY_DE = "fy-DE"
-    """Sater Frisian and North Frisian (Germany)."""
+    """Sater Frisian and North Frisian Locale for Germany."""
     FY_NL = "fy-NL"
-    """Frisian (Netherlands)."""
+    """Frisian locale for the Netherlands."""
     GA_IE = "ga-IE"
-    """Irish (Ireland)."""
+    """Irish locale for Ireland."""
     ZH_HANT_HK = "zh-Hant-HK"
-    """Chinese (Hong Kong, Traditional)."""
+    """Chinese locale in Traditional script for Hong Kong."""
     GD_GB = "gd-GB"
-    """Scots Gaelic (Great Britain)."""
+    """Scots Gaelic language locale for Great Britain."""
     GEZ_ER = "gez-ER"
-    """Ge'ez (Eritrea)."""
+    """Ge'ez language locale for Eritrea."""
     SR_LATN_BA = "sr-Latn-BA"
-    """Serbian Latin-script (Bosnia and Herzegovina)."""
+    """Serbian Latin-script locale for Bosnia and Herzegovina."""
     GEZ_ET = "gez-ET"
-    """Ge'ez (Ethiopia)."""
+    """Ge'ez language locale for Ethiopia."""
     SR_LATN_ME = "sr-Latn-ME"
-    """Serbian Latin-script (Montenegro)."""
+    """Serbian Latin-script locale for Montenegro."""
     GL_ES = "gl-ES"
-    """Galician (Spain)."""
+    """Galician locale for Spain."""
     AZ_LATN_AZ = "az-Latn-AZ"
-    """Azerbaijani Latin-script (Azerbaijan)."""
+    """Azerbaijani Latin-script locale for Azerbaijan."""
     GU_IN = "gu-IN"
-    """Gujarati (India)."""
+    """Gujarati Language Locale For India."""
     GV_GB = "gv-GB"
-    """Manx Gaelic (Britain)."""
+    """Manx Gaelic locale for Britain."""
     HA_NG = "ha-NG"
-    """Hausa (Nigeria)."""
+    """Hausa locale for Nigeria."""
     HAK_TW = "hak-TW"
-    """Hakka Chinese (Republic of China)."""
+    """Hakka Chinese locale for the Republic of China."""
     HE_IL = "he-IL"
-    """Hebrew (Israel)."""
+    """Hebrew locale for Israel."""
     HI_IN = "hi-IN"
-    """Hindi (India)."""
+    """Hindi language locale for India."""
     HIF_FJ = "hif-FJ"
-    """Fiji Hindi (Latin) (Fiji)."""
+    """Fiji Hindi (Latin) language locale for Fiji."""
     HNE_IN = "hne-IN"
-    """Chhattisgarhi (India)."""
+    """Chhattisgarhi language locale for India."""
     HR_HR = "hr-HR"
-    """Croatian (Croatia)."""
+    """Croatian locale for Croatia."""
     HSB_DE = "hsb-DE"
-    """Upper Sorbian (Germany)."""
+    """Upper Sorbian locale for Germany."""
     HT_HT = "ht-HT"
-    """Kreyol (Haiti)."""
+    """Kreyol locale for Haiti."""
     HU_HU = "hu-HU"
-    """Hungarian (Hungary)."""
+    """Hungarian locale for Hungary."""
     HY_AM = "hy-AM"
-    """Armenian (Armenia)."""
+    """Armenian language locale for Armenia."""
     IA_FR = "ia-FR"
-    """Interlingua (France)."""
+    """Interlingua locale for France."""
     ID_ID = "id-ID"
-    """Indonesian (Indonesia)."""
+    """Indonesian locale for Indonesia."""
     IG_NG = "ig-NG"
-    """Igbo (Nigeria)."""
+    """Igbo locale for Nigeria."""
     IK_CA = "ik-CA"
-    """Inupiaq (Canada)."""
+    """Inupiaq locale for Canada."""
     IS_IS = "is-IS"
-    """Icelandic (Iceland)."""
+    """Icelandic locale for Iceland."""
     IT_CH = "it-CH"
-    """Italian (Switzerland)."""
+    """Italian locale for Switzerland."""
     IT_IT = "it-IT"
-    """Italian (Italy)."""
+    """Italian locale for Italy."""
     IU_CA = "iu-CA"
-    """Inuktitut (Nunavut, Canada)."""
+    """Inuktitut language locale for Nunavut, Canada."""
     JA_JP = "ja-JP"
-    """Japanese (Japan)."""
+    """Japanese language locale for Japan."""
     KA_GE = "ka-GE"
-    """Georgian (Georgia)."""
+    """Georgian language locale for Georgia."""
     KAB_DZ = "kab-DZ"
-    """Kabyle (Algeria)."""
+    """Kabyle language locale for Algeria."""
     KK_KZ = "kk-KZ"
-    """Kazakh (Kazakhstan)."""
+    """Kazakh locale for Kazakhstan."""
     KL_GL = "kl-GL"
-    """Greenlandic (Greenland)."""
+    """Greenlandic locale for Greenland."""
     KM_KH = "km-KH"
-    """Khmer (Cambodia)."""
+    """Khmer locale for Cambodia."""
     KN_IN = "kn-IN"
-    """Kannada (India)."""
+    """Kannada language locale for India."""
     KO_KR = "ko-KR"
-    """Korean (Republic of Korea)."""
+    """Korean locale for Republic of Korea."""
     KOK_IN = "kok-IN"
-    """Konkani (India)."""
+    """Konkani language locale for India."""
     KS_IN = "ks-IN"
-    """Kashmiri (India)."""
+    """Kashmiri language locale for India."""
     KS_DEVA_IN = "ks-Deva-IN"
-    """Kashmiri(devanagari) (India)."""
+    """Kashmiri(devanagari) language locale for India."""
     KU_TR = "ku-TR"
-    """Kurdish (latin) (Turkey)."""
+    """Kurdish (latin) locale for Turkey."""
     KW_GB = "kw-GB"
-    """Cornish (Britain)."""
+    """Cornish locale for Britain."""
     KY_KG = "ky-KG"
-    """Kyrgyz (Kyrgyzstan)."""
+    """Kyrgyz Language Locale for Kyrgyzstan."""
     LB_LU = "lb-LU"
-    """Luxembourgish (Luxembourg)."""
+    """Luxembourgish locale for Luxembourg."""
     LG_UG = "lg-UG"
-    """Luganda (Uganda)."""
+    """Luganda locale for Uganda."""
     LI_BE = "li-BE"
-    """Limburgish (Belgium)."""
+    """Limburgish Language Locale for Belgium."""
     LI_NL = "li-NL"
-    """Limburgish (Netherlands)."""
+    """Limburgish Language Locale for the Netherlands."""
     LIJ_IT = "lij-IT"
-    """Ligurian (Italy)."""
+    """Ligurian locale for Italy."""
     LN_CD = "ln-CD"
-    """Lingala (Democratic Republic of the Congo)."""
+    """Lingala locale for Democratic Republic of the Congo."""
     LO_LA = "lo-LA"
-    """Lao (Laos)."""
+    """Lao locale for Laos."""
     LT_LT = "lt-LT"
-    """Lithuanian (Lithuania)."""
+    """Lithuanian locale for Lithuania."""
     LV_LV = "lv-LV"
-    """Latvian (Latvia)."""
+    """Latvian locale for Latvia."""
     LZH_TW = "lzh-TW"
-    """Literary Chinese (Republic of China)."""
+    """Literary Chinese locale for the Republic of China."""
     MAG_IN = "mag-IN"
-    """Magahi (India)."""
+    """Magahi language locale for India."""
     MAI_IN = "mai-IN"
-    """Maithili (India)."""
+    """Maithili language locale for India."""
     MAI_NP = "mai-NP"
-    """Maithili (Nepal)."""
+    """Maithili language locale for Nepal."""
     MFE_MU = "mfe-MU"
-    """Morisyen (Mauritius)."""
+    """Morisyen locale for Mauritius."""
     MG_MG = "mg-MG"
-    """Malagasy (Madagascar)."""
+    """Malagasy locale for Madagascar."""
     MHR_RU = "mhr-RU"
-    """Mari (Russia)."""
+    """Mari locale for Russia."""
     MI_NZ = "mi-NZ"
-    """Maori (New Zealand)."""
+    """Maori language locale for New Zealand."""
     MIQ_NI = "miq-NI"
-    """Miskito (Nicaragua)."""
+    """Miskito language locale for Nicaragua."""
     MJW_IN = "mjw-IN"
-    """Karbi (India)."""
+    """Karbi language locale for India."""
     MK_MK = "mk-MK"
-    """Macedonian (Macedonia)."""
+    """Macedonian locale for Macedonia."""
     ML_IN = "ml-IN"
-    """Malayalam (India)."""
+    """Malayalam language locale for India."""
     MN_MN = "mn-MN"
-    """Mongolian (Mongolia)."""
+    """Mongolian locale for Mongolia."""
     MNI_IN = "mni-IN"
-    """Manipuri (India)."""
+    """Manipuri language locale for India."""
     MNW_MM = "mnw-MM"
-    """Mon (Myanmar)."""
+    """Mon language locale for Myanmar."""
     MR_IN = "mr-IN"
-    """Marathi (India)."""
+    """Marathi language locale for India."""
     MS_MY = "ms-MY"
-    """Malay (Malaysia)."""
+    """Malay language locale for Malaysia."""
     MT_MT = "mt-MT"
-    """Maltese (Malta)."""
+    """Maltese language locale for Malta."""
     MY_MM = "my-MM"
-    """Burmese (Myanmar)."""
+    """Burmese language locale for Myanmar."""
     NAN_TW = "nan-TW"
-    """Min Nan Chinese (Republic of China)."""
+    """Min Nan Chinese locale for the Republic of China."""
     NAN_LATN_TW = "nan-Latn-TW"
-    """Minnan (Taiwan)."""
+    """Minnan language locale for Taiwan."""
     NB_NO = "nb-NO"
-    """Norwegian (Bokmål) (Norway)."""
+    """Norwegian (Bokmål) locale for Norway."""
     NDS_DE = "nds-DE"
-    """Low(lands) Saxon (Germany)."""
+    """Low(lands) Saxon Language Locale for Germany."""
     NDS_NL = "nds-NL"
-    """Low(lands) Saxon (Netherlands)."""
+    """Low(lands) Saxon Language Locale for the Netherlands."""
     NE_NP = "ne-NP"
-    """Nepali (Nepal)."""
+    """Nepali language locale for Nepal."""
     NHN_MX = "nhn-MX"
-    """Central Nahuatl (Mexico)."""
+    """Central Nahuatl for Mexico."""
     NIU_NU = "niu-NU"
-    """Niuean (Vagahau Niue) (Niue)."""
+    """Niuean (Vagahau Niue) locale for Niue."""
     NIU_NZ = "niu-NZ"
-    """Niuean (Vagahau Niue) (New Zealand)."""
+    """Niuean (Vagahau Niue) locale for New Zealand."""
     NL_AW = "nl-AW"
-    """Dutch (Aruba)."""
+    """Dutch language locale for Aruba."""
     NL_BE = "nl-BE"
-    """Dutch (Belgium)."""
+    """Dutch locale for Belgium."""
     NL_NL = "nl-NL"
-    """Dutch (Netherlands)."""
+    """Dutch locale for the Netherlands."""
     NN_NO = "nn-NO"
-    """Nynorsk (Norway)."""
+    """Nynorsk language locale for Norway."""
     NR_ZA = "nr-ZA"
-    """Southern Ndebele (South Africa)."""
+    """Southern Ndebele locale for South Africa."""
     NSO_ZA = "nso-ZA"
-    """Northern Sotho (South Africa)."""
+    """Northern Sotho locale for South Africa."""
     OC_FR = "oc-FR"
-    """Occitan (France)."""
+    """Occitan Language Locale for France."""
     OM_ET = "om-ET"
-    """Oromo (Ethiopia)."""
+    """Oromo language locale for Ethiopia."""
     OM_KE = "om-KE"
-    """Oromo (Kenya)."""
+    """Oromo language locale for Kenya."""
     OR_IN = "or-IN"
-    """Odia (India)."""
+    """Odia language locale for India."""
     OS_RU = "os-RU"
-    """Ossetian (Russia)."""
+    """Ossetian locale for Russia."""
     PA_IN = "pa-IN"
-    """Punjabi (Indian Punjabi, Gurmukhi)."""
+    """Punjabi language locale for Indian Punjabi(Gurmukhi)."""
     PA_PK = "pa-PK"
-    """Punjabi (Shahmukhi) (Pakistan)."""
+    """Punjabi (Shahmukhi) Language Locale for Pakistan."""
     PAP_AW = "pap-AW"
-    """Papiamento (Aruba)."""
+    """Papiamento Language for Aruba."""
     PAP_CW = "pap-CW"
-    """Papiamento (Curaçao)."""
+    """Papiamento language for Curaçao."""
     PL_PL = "pl-PL"
-    """Polish (Poland)."""
+    """Polish locale for Poland."""
     PS_AF = "ps-AF"
-    """Pashto (Afghanistan)."""
+    """Pashto locale for Afghanistan."""
     PT_BR = "pt-BR"
-    """Portuguese (Brasil)."""
+    """Portuguese locale for Brasil."""
     PT_PT = "pt-PT"
-    """Portuguese (Portugal)."""
+    """Portuguese locale for Portugal."""
     QUZ_PE = "quz-PE"
-    """Cusco Quechua (Peru)."""
+    """Cusco Quechua locale for Peru."""
     RAJ_IN = "raj-IN"
-    """Rajasthani (India)."""
+    """Rajasthani language locale for India."""
     RO_RO = "ro-RO"
-    """Romanian (Romania)."""
+    """Romanian locale for Romania."""
     RU_RU = "ru-RU"
-    """Russian (Russia)."""
+    """Russian locale for Russia."""
     RU_UA = "ru-UA"
-    """Russian (Ukraine)."""
+    """Russian locale for Ukraine."""
     RW_RW = "rw-RW"
-    """Kinyarwanda (Rwanda)."""
+    """Kinyarwanda language locale for Rwanda."""
     SA_IN = "sa-IN"
-    """Sanskrit (India)."""
+    """Sanskrit language locale for India."""
     SAH_RU = "sah-RU"
-    """Sakha (Yakut) (Russian Federation)."""
+    """Sakha (Yakut) locale for Russian Federation."""
     SAT_IN = "sat-IN"
-    """Santali (India)."""
+    """Santali language locale for India."""
     SC_IT = "sc-IT"
-    """Sardinian (Italy)."""
+    """Sardinian locale for Italy."""
     SD_IN = "sd-IN"
-    """Sindhi (India)."""
+    """Sindhi language locale for India."""
     SD_DEVA_IN = "sd-Deva-IN"
-    """Sindhi (India)."""
+    """Sindhi language locale for India."""
     SE_NO = "se-NO"
-    """Northern Saami (Norway)."""
+    """Northern Saami language locale for Norway."""
     SGS_LT = "sgs-LT"
-    """Samogitian (Lithuania)."""
+    """Samogitian language locale for Lithuania."""
     SHN_MM = "shn-MM"
-    """Shan (Myanmar)."""
+    """Shan language locale for Myanmar."""
     SHS_CA = "shs-CA"
-    """Shuswap (Canada)."""
+    """Shuswap locale for Canada."""
     SI_LK = "si-LK"
-    """Sinhala (Sri Lanka)."""
+    """Sinhala language locale for Sri Lanka."""
     SID_ET = "sid-ET"
-    """Sidama (Ethiopia)."""
+    """Sidama language locale for Ethiopia."""
     SK_SK = "sk-SK"
-    """Slovak (Slovak)."""
+    """Slovak locale for Slovak."""
     SL_SI = "sl-SI"
-    """Slovenian (Slovenia)."""
+    """Slovenian locale for Slovenia."""
     SM_WS = "sm-WS"
-    """Samoan (Samoa)."""
+    """Samoan language locale for Samoa."""
     SO_DJ = "so-DJ"
-    """Somali (Djibouti)."""
+    """Somali language locale for Djibouti."""
     SO_ET = "so-ET"
-    """Somali (Ethiopia)."""
+    """Somali language locale for Ethiopia."""
     SO_KE = "so-KE"
-    """Somali (Kenya)."""
+    """Somali language locale for Kenya."""
     SO_SO = "so-SO"
-    """Somali (Somalia)."""
+    """Somali language locale for Somalia."""
     SQ_AL = "sq-AL"
-    """Albanian (Albania)."""
+    """Albanian language locale for Albania."""
     SQ_MK = "sq-MK"
-    """Albanian (Macedonia)."""
+    """Albanian language locale for Macedonia."""
     SR_ME = "sr-ME"
-    """Serbian (Montenegro)."""
+    """Serbian locale for Montenegro."""
     SR_RS = "sr-RS"
-    """Serbian (Serbia)."""
+    """Serbian locale for Serbia."""
     SR_LATN_RS = "sr-Latn-RS"
-    """Serbian Latin (Serbia)."""
+    """Serbian Latin locale for Serbia."""
     SS_ZA = "ss-ZA"
-    """Swati (South Africa)."""
+    """Swati locale for South Africa."""
     ST_ZA = "st-ZA"
-    """Sotho (South Africa)."""
+    """Sotho locale for South Africa."""
     SV_FI = "sv-FI"
-    """Swedish (Finland)."""
+    """Swedish locale for Finland."""
     SV_SE = "sv-SE"
-    """Swedish (Sweden)."""
+    """Swedish locale for Sweden."""
     SW_KE = "sw-KE"
-    """Swahili (Kenya)."""
+    """Swahili locale for Kenya."""
     SW_TZ = "sw-TZ"
-    """Swahili (Tanzania)."""
+    """Swahili locale for Tanzania."""
     SZL_PL = "szl-PL"
-    """Silesian (Poland)."""
+    """Silesian locale for Poland."""
     TA_IN = "ta-IN"
-    """Tamil (India)."""
+    """Tamil language locale for India."""
     TA_LK = "ta-LK"
-    """Tamil (Sri Lanka)."""
+    """Tamil language locale for Sri Lanka."""
     TCY_IN = "tcy-IN"
-    """Tulu (India)."""
+    """Tulu language locale for India."""
     TE_IN = "te-IN"
-    """Telugu (India)."""
+    """Telugu language locale for India."""
     TG_TJ = "tg-TJ"
-    """Tajik (Tajikistan)."""
+    """Tajik language locale for Tajikistan."""
     TH_TH = "th-TH"
-    """Thai (Thailand)."""
+    """Thai locale for Thailand."""
     THE_NP = "the-NP"
-    """Tharu (Nepal)."""
+    """Tharu language locale for Nepal."""
     TI_ER = "ti-ER"
-    """Tigrigna (Eritrea)."""
+    """Tigrigna language locale for Eritrea."""
     TI_ET = "ti-ET"
-    """Tigrigna (Ethiopia)."""
+    """Tigrigna language locale for Ethiopia."""
     TIG_ER = "tig-ER"
-    """Tigre (Eritrea)."""
+    """Tigre language locale for Eritrea."""
     TK_TM = "tk-TM"
-    """Turkmen (Turkmenistan)."""
+    """Turkmen locale for Turkmenistan."""
     TL_PH = "tl-PH"
-    """Tagalog (Philippines)."""
+    """Tagalog language locale for Philippines."""
     TN_ZA = "tn-ZA"
-    """Tswana (South Africa)."""
+    """Tswana locale for South Africa."""
     TO_TO = "to-TO"
-    """Tongan (Tonga)."""
+    """Tongan language locale for Tonga."""
     TPI_PG = "tpi-PG"
-    """Tok Pisin (Papua New Guinea)."""
+    """Tok Pisin language locale for Papua New Guinea."""
     TR_CY = "tr-CY"
-    """Turkish (Cyprus)."""
+    """Turkish language locale for Cyprus."""
     TR_TR = "tr-TR"
-    """Turkish (Turkey)."""
+    """Turkish locale for Turkey."""
     TS_ZA = "ts-ZA"
-    """Tsonga (South Africa)."""
+    """Tsonga locale for South Africa."""
     TT_RU = "tt-RU"
-    """Tatar (Russia)."""
+    """Tatar language locale for Russia."""
     TT_LATN_RU = "tt-Latn-RU"
-    """Tatar (Russia, IQTElif)."""
+    """Tatar language locale using IQTElif alphabet for Russia."""
     UG_CN = "ug-CN"
-    """Uyghur (China)."""
+    """Uyghur locale for China."""
     UK_UA = "uk-UA"
-    """Ukrainian (Ukraine)."""
+    """Ukrainian Language Locale for Ukraine."""
     UNM_US = "unm-US"
-    """Unami Delaware (USA)."""
+    """Unami Delaware locale for the USA."""
     UR_IN = "ur-IN"
-    """Urdu (India)."""
+    """Urdu language locale for India."""
     UR_PK = "ur-PK"
-    """Urdu (Pakistan)."""
+    """Urdu Language Locale for Pakistan."""
     UZ_UZ = "uz-UZ"
-    """Uzbek (latin) (Uzbekistan)."""
+    """Uzbek (latin) locale for Uzbekistan."""
     UZ_CYRL_UZ = "uz-Cyrl-UZ"
-    """Uzbek (cyrillic) (Uzbekistan)."""
+    """Uzbek (cyrillic) locale for Uzbekistan."""
     VE_ZA = "ve-ZA"
-    """Venda (South Africa)."""
+    """Venda locale for South Africa."""
     VI_VN = "vi-VN"
-    """Vietnamese (Vietnam)."""
+    """Vietnamese language locale for Vietnam."""
     WA_BE = "wa-BE"
-    """Walloon (Belgium)."""
+    """Walloon Language Locale for Belgium."""
     UZ_LATN_UZ = "uz-Latn-UZ"
-    """Uzbek Latin-script (Uzbekistan)."""
+    """Uzbek Latin-script locale for Uzbekistan."""
     WAE_CH = "wae-CH"
-    """Walser (Switzerland)."""
+    """Walser locale for Switzerland."""
     WAL_ET = "wal-ET"
-    """Walaita (Ethiopia)."""
+    """Walaita language locale for Ethiopia."""
     WO_SN = "wo-SN"
-    """Wolof (Senegal)."""
+    """Wolof locale for Senegal."""
     XH_ZA = "xh-ZA"
-    """Xhosa (South Africa)."""
+    """Xhosa locale for South Africa."""
     YI_US = "yi-US"
-    """Yiddish (USA)."""
+    """Yiddish Language locale for the USA."""
     YO_NG = "yo-NG"
-    """Yoruba (Nigeria)."""
+    """Yoruba locale for Nigeria."""
     YUE_HK = "yue-HK"
-    """Yue Chinese (Cantonese) (Hong Kong)."""
+    """Yue Chinese (Cantonese) language locale for Hong Kong."""
     YUW_PG = "yuw-PG"
-    """YauNungon (Papua New Guinea)."""
+    """YauNungon locale for Papua New Guinea."""
     ZH_CN = "zh-CN"
-    """Chinese (Peoples Republic of China)."""
+    """Chinese locale for Peoples Republic of China."""
     ZH_HK = "zh-HK"
-    """Chinese (Hong Kong)."""
+    """Chinese language locale for Hong Kong."""
     ZH_SG = "zh-SG"
-    """Chinese (Singapore)."""
+    """Chinese language locale for Singapore."""
     ZH_TW = "zh-TW"
-    """Chinese (Taiwan R.O.C)."""
+    """Chinese locale for Taiwan R.O.C."""
     ZU_ZA = "zu-ZA"
-    """Zulu (South Africa)."""
+    """Zulu locale for South Africa."""
 
 
 class MetricType(StrEnum):
@@ -5601,28 +5042,16 @@ class MetricType(StrEnum):
     """ACME token not found."""
     ACME_ERROR = "acme.error"
     """ACME error."""
-    AI_REQUEST_TIME = "ai.request-time"
-    """AI request duration."""
-    AI_INPUT_TOKENS = "ai.input-tokens"
-    """AI input tokens per request."""
-    AI_OUTPUT_TOKENS = "ai.output-tokens"
-    """AI output tokens per request."""
-    AI_API_ERROR = "ai.api-error"
-    """AI API error."""
-    AI_REQUEST = "ai.request"
-    """AI request completed."""
-    AI_SPAM_VERDICT = "ai.spam-verdict"
-    """AI spam verdict."""
-    AI_SPAM_SKIPPED = "ai.spam-skipped"
-    """AI spam classifier skipped."""
-    AI_BREAKER_OPEN = "ai.breaker-open"
-    """AI model circuit breaker open."""
-    ARC_CHAIN_INVALID = "arc.chain-invalid"
-    """ARC chain invalid."""
-    ARC_SIGNATURE_INVALID = "arc.signature-invalid"
-    """ARC signature invalid."""
-    ARC_HASH_MISMATCH = "arc.hash-mismatch"
-    """ARC body hash mismatch."""
+    ARC_CHAIN_TOO_LONG = "arc.chain-too-long"
+    """ARC chain too long."""
+    ARC_INVALID_INSTANCE = "arc.invalid-instance"
+    """Invalid ARC instance."""
+    ARC_INVALID_CV = "arc.invalid-cv"
+    """Invalid ARC CV."""
+    ARC_HAS_HEADER_TAG = "arc.has-header-tag"
+    """ARC has header tag."""
+    ARC_BROKEN_CHAIN = "arc.broken-chain"
+    """Broken ARC chain."""
     AUTH_SUCCESS = "auth.success"
     """Authentication successful."""
     AUTH_FAILED = "auth.failed"
@@ -5631,33 +5060,6 @@ class MetricType(StrEnum):
     """Too many authentication attempts."""
     AUTH_ERROR = "auth.error"
     """Authentication error."""
-    CACHE_MESSAGES_SIZE = "cache.messages-size"
-    """Memory used by the e-mail data cache."""
-    CACHE_MESSAGES_LARGE_SIZE = "cache.messages-large-size"
-    """
-    Total size of the large-account e-mail data caches held in memory, both those
-    retained by the large tier and those still referenced by in-flight requests.
-    """
-    CACHE_SIZE = "cache.size"
-    """Memory used by all other caches."""
-    CACHE_SWAP_PENDING = "cache.swap-pending"
-    """Cache snapshots with changes not yet written to the swap tier."""
-    CACHE_MISS = "cache.miss"
-    """Cache miss."""
-    CACHE_HIT = "cache.hit"
-    """Cache hit."""
-    CACHE_STALE = "cache.stale"
-    """Cache is stale."""
-    CACHE_ENTRY_TOO_LARGE = "cache.entry-too-large"
-    """Cache entry too large."""
-    CACHE_SWAP_HIT = "cache.swap-hit"
-    """Cache snapshot loaded."""
-    CACHE_SWAP_MISS = "cache.swap-miss"
-    """Cache snapshot unavailable."""
-    CACHE_SWAP_WRITE = "cache.swap-write"
-    """Cache snapshot written."""
-    CACHE_SWAP_ERROR = "cache.swap-error"
-    """Cache swap tier error."""
     CALENDAR_ALARM_SENT = "calendar.alarm-sent"
     """Calendar alarm sent."""
     CALENDAR_ALARM_FAILED = "calendar.alarm-failed"
@@ -5758,42 +5160,82 @@ class MetricType(StrEnum):
     """DKIM temporary error."""
     DKIM_NONE = "dkim.none"
     """No DKIM signature."""
-    DKIM_SIGNATURE_INVALID = "dkim.signature-invalid"
-    """DKIM signature invalid."""
-    DKIM_PUBLIC_KEY_ERROR = "dkim.public-key-error"
-    """DKIM public key error."""
-    DKIM_VERIFICATION_FAILED = "dkim.verification-failed"
-    """DKIM signature verification failed."""
-    DKIM_HASH_MISMATCH = "dkim.hash-mismatch"
+    DKIM_UNSUPPORTED_VERSION = "dkim.unsupported-version"
+    """Unsupported DKIM version."""
+    DKIM_UNSUPPORTED_ALGORITHM = "dkim.unsupported-algorithm"
+    """Unsupported DKIM algorithm."""
+    DKIM_UNSUPPORTED_CANONICALIZATION = "dkim.unsupported-canonicalization"
+    """Unsupported DKIM canonicalization."""
+    DKIM_UNSUPPORTED_KEY_TYPE = "dkim.unsupported-key-type"
+    """Unsupported DKIM key type."""
+    DKIM_FAILED_BODY_HASH_MATCH = "dkim.failed-body-hash-match"
     """DKIM body hash mismatch."""
+    DKIM_FAILED_VERIFICATION = "dkim.failed-verification"
+    """DKIM verification failed."""
+    DKIM_FAILED_AUID_MATCH = "dkim.failed-auid-match"
+    """DKIM AUID mismatch."""
+    DKIM_REVOKED_PUBLIC_KEY = "dkim.revoked-public-key"
+    """DKIM public key revoked."""
+    DKIM_INCOMPATIBLE_ALGORITHMS = "dkim.incompatible-algorithms"
+    """Incompatible DKIM algorithms."""
+    DKIM_SIGNATURE_EXPIRED = "dkim.signature-expired"
+    """DKIM signature expired."""
+    DKIM_SIGNATURE_LENGTH = "dkim.signature-length"
+    """DKIM signature length issue."""
     DKIM_SIGNER_NOT_FOUND = "dkim.signer-not-found"
     """DKIM signer not found."""
-    DKIM2_INSTANCE_INVALID = "dkim2.instance-invalid"
-    """DKIM2 Message-Instance invalid."""
-    DKIM2_SIGNATURE_INVALID = "dkim2.signature-invalid"
-    """DKIM2 signature invalid."""
-    DKIM2_CHAIN_INVALID = "dkim2.chain-invalid"
-    """DKIM2 chain invalid."""
-    DKIM2_TIMESTAMP_INVALID = "dkim2.timestamp-invalid"
-    """DKIM2 timestamp invalid."""
-    DKIM2_ENVELOPE_MISMATCH = "dkim2.envelope-mismatch"
-    """DKIM2 envelope mismatch."""
-    DKIM2_CUSTODY_BROKEN = "dkim2.custody-broken"
-    """DKIM2 chain of custody broken."""
-    DKIM2_PUBLIC_KEY_ERROR = "dkim2.public-key-error"
-    """DKIM2 public key error."""
-    DKIM2_VERIFICATION_FAILED = "dkim2.verification-failed"
-    """DKIM2 signature verification failed."""
-    DKIM2_HASH_MISMATCH = "dkim2.hash-mismatch"
-    """DKIM2 hash mismatch."""
-    DKIM2_RECIPE_ERROR = "dkim2.recipe-error"
-    """DKIM2 recipe error."""
-    DKIM2_SIGNING_FAILED = "dkim2.signing-failed"
-    """DKIM2 signing failed."""
-    DKIM2_DSN_NOT_ALIGNED = "dkim2.dsn-not-aligned"
-    """DKIM2 DSN signer not aligned."""
-    DKIM2_DSN_PROPAGATED = "dkim2.dsn-propagated"
-    """DKIM2 DSN propagated."""
+    DKIM_INSTANCE_MISSING = "dkim.instance-missing"
+    """DKIM2 message-instance missing."""
+    DKIM_INSTANCE_SYNTAX = "dkim.instance-syntax"
+    """DKIM2 message-instance syntax error."""
+    DKIM_INSTANCE_TAG_MISSING = "dkim.instance-tag-missing"
+    """DKIM2 message-instance tag missing."""
+    DKIM_INSTANCE_NOT_SIGNED = "dkim.instance-not-signed"
+    """DKIM2 message-instance not signed."""
+    DKIM_INSTANCE_ABOVE_SIGNATURE = "dkim.instance-above-signature"
+    """DKIM2 message-instance above signature."""
+    DKIM_SIGNATURE_MISSING = "dkim.signature-missing"
+    """DKIM2 signature missing."""
+    DKIM_SIGNATURE_SYNTAX = "dkim.signature-syntax"
+    """DKIM2 signature syntax error."""
+    DKIM_SIGNATURE_TAG_MISSING = "dkim.signature-tag-missing"
+    """DKIM2 signature tag missing."""
+    DKIM_SIGNATURE_TAG_UNEXPECTED = "dkim.signature-tag-unexpected"
+    """DKIM2 signature unexpected tag."""
+    DKIM_SEQUENCE_GAP = "dkim.sequence-gap"
+    """DKIM2 sequence gap."""
+    DKIM_SEQUENCE_OVERFLOW = "dkim.sequence-overflow"
+    """DKIM2 sequence overflow."""
+    DKIM_CHAIN_TOO_LONG = "dkim.chain-too-long"
+    """DKIM2 chain too long."""
+    DKIM_MAIL_FROM_MISMATCH = "dkim.mail-from-mismatch"
+    """DKIM2 MAIL FROM mismatch."""
+    DKIM_RCPT_TO_MISMATCH = "dkim.rcpt-to-mismatch"
+    """DKIM2 RCPT TO mismatch."""
+    DKIM_MAIL_FROM_DOMAIN_MISMATCH = "dkim.mail-from-domain-mismatch"
+    """DKIM2 MAIL FROM domain mismatch."""
+    DKIM_NEXT_DOMAIN_MISMATCH = "dkim.next-domain-mismatch"
+    """DKIM2 next domain mismatch."""
+    DKIM_CUSTODY_BREAK = "dkim.custody-break"
+    """DKIM2 custody break."""
+    DKIM_PUBLIC_KEY_FETCH = "dkim.public-key-fetch"
+    """DKIM2 public key fetch error."""
+    DKIM_PUBLIC_KEY_MISSING = "dkim.public-key-missing"
+    """DKIM2 public key missing."""
+    DKIM_PUBLIC_KEY_MULTIPLE = "dkim.public-key-multiple"
+    """DKIM2 multiple public keys."""
+    DKIM_PUBLIC_KEY_SYNTAX = "dkim.public-key-syntax"
+    """DKIM2 public key syntax error."""
+    DKIM_PUBLIC_KEY_ALGORITHM_MISMATCH = "dkim.public-key-algorithm-mismatch"
+    """DKIM2 public key algorithm mismatch."""
+    DKIM_NO_VALID_ALGORITHM = "dkim.no-valid-algorithm"
+    """DKIM2 no valid algorithm."""
+    DKIM_HEADER_HASH_MISMATCH = "dkim.header-hash-mismatch"
+    """DKIM2 header hash mismatch."""
+    DKIM_MODIFIED = "dkim.modified"
+    """DKIM2 message modified."""
+    DKIM_EXPLODED = "dkim.exploded"
+    """DKIM2 message exploded."""
     DMARC_PASS = "dmarc.pass"
     """DMARC check passed."""
     DMARC_FAIL = "dmarc.fail"
@@ -5816,28 +5258,6 @@ class MetricType(StrEnum):
     """DNS record propagation timeout."""
     DOMAIN_COUNT = "domain.count"
     """Total number of domains."""
-    ENCRYPTION_KEY_LOOKUP_TIME = "encryption.key-lookup-time"
-    """Recipient key discovery lookup time."""
-    ENCRYPTION_ENCRYPTION_SKIPPED = "encryption.encryption-skipped"
-    """Encryption skipped."""
-    ENCRYPTION_AT_REST_ENCRYPTED = "encryption.at-rest-encrypted"
-    """Message encrypted at rest."""
-    ENCRYPTION_GATEWAY_ENCRYPTED = "encryption.gateway-encrypted"
-    """Gateway encrypted message."""
-    ENCRYPTION_GATEWAY_PLAINTEXT = "encryption.gateway-plaintext"
-    """Gateway sent plaintext."""
-    ENCRYPTION_GATEWAY_BOUNCED = "encryption.gateway-bounced"
-    """Gateway bounced message."""
-    ENCRYPTION_KEY_LOOKUP = "encryption.key-lookup"
-    """Key lookup."""
-    ENCRYPTION_KEY_HARVESTED = "encryption.key-harvested"
-    """Key harvested."""
-    ENCRYPTION_KEY_CHANGE = "encryption.key-change"
-    """Key change pending approval."""
-    ENCRYPTION_CRL_FETCH_FAILED = "encryption.crl-fetch-failed"
-    """CRL download failed."""
-    ENCRYPTION_DNSSEC_BOGUS = "encryption.dnssec-bogus"
-    """DNSSEC validation failed."""
     EVAL_ERROR = "eval.error"
     """Expression evaluation error."""
     EVAL_DIRECTORY_NOT_FOUND = "eval.directory-not-found"
@@ -5845,7 +5265,7 @@ class MetricType(StrEnum):
     EVAL_STORE_NOT_FOUND = "eval.store-not-found"
     """Store not found while evaluating expression."""
     HTTP_REQUEST_TIME = "http.request-time"
-    """HTTP connection duration."""
+    """HTTP request duration."""
     HTTP_ACTIVE_CONNECTIONS = "http.active-connections"
     """Active HTTP connections."""
     HTTP_CONNECTION_START = "http.connection-start"
@@ -5858,10 +5278,8 @@ class MetricType(StrEnum):
     """HTTP response body."""
     HTTP_X_FORWARDED_MISSING = "http.x-forwarded-missing"
     """X-Forwarded-For header is missing."""
-    HTTP_X_FORWARDED_INVALID = "http.x-forwarded-invalid"
-    """Invalid forwarding header."""
     IMAP_REQUEST_TIME = "imap.request-time"
-    """IMAP connection duration."""
+    """IMAP request duration."""
     IMAP_ACTIVE_CONNECTIONS = "imap.active-connections"
     """Active IMAP connections."""
     IMAP_CONNECTION_START = "imap.connection-start"
@@ -5954,8 +5372,6 @@ class MetricType(StrEnum):
     """Tenant quota limit reached."""
     LIMIT_TOO_MANY_REQUESTS = "limit.too-many-requests"
     """Too many requests."""
-    LIMIT_MEMORY_BUDGET = "limit.memory-budget"
-    """Memory budget exceeded."""
     MAIL_AUTH_PARSE_ERROR = "mail-auth.parse-error"
     """Mail authentication parse error."""
     MAIL_AUTH_MISSING_PARAMETERS = "mail-auth.missing-parameters"
@@ -5986,6 +5402,8 @@ class MetricType(StrEnum):
     """Received message size from authenticated users."""
     MESSAGE_INGEST_TIME = "message-ingest.time"
     """Message ingestion time."""
+    MESSAGE_INGEST_INDEX_TIME = "message-ingest.index-time"
+    """Message full-text indexing time."""
     MESSAGE_INGEST_HAM = "message-ingest.ham"
     """Message ingested."""
     MESSAGE_INGEST_SPAM = "message-ingest.spam"
@@ -5998,6 +5416,8 @@ class MetricType(StrEnum):
     """Skipping duplicate message."""
     MESSAGE_INGEST_ERROR = "message-ingest.error"
     """Message ingestion error."""
+    MESSAGE_INGEST_SEARCH_INDEX = "message-ingest.search-index"
+    """Search index updated."""
     MILTER_ACTION_ACCEPT = "milter.action-accept"
     """Milter action: Accept."""
     MILTER_ACTION_DISCARD = "milter.action-discard"
@@ -6065,7 +5485,7 @@ class MetricType(StrEnum):
     OUTGOING_REPORT_NO_RECIPIENTS_FOUND = "outgoing-report.no-recipients-found"
     """No recipients found for report."""
     POP3_REQUEST_TIME = "pop3.request-time"
-    """POP3 connection duration."""
+    """POP3 request duration."""
     POP3_ACTIVE_CONNECTIONS = "pop3.active-connections"
     """Active POP3 connections."""
     POP3_CONNECTION_START = "pop3.connection-start"
@@ -6100,32 +5520,12 @@ class MetricType(StrEnum):
     """Concurrency limit exceeded."""
     QUEUE_QUOTA_EXCEEDED = "queue.quota-exceeded"
     """Quota exceeded."""
-    QUEUE_BACK_PRESSURE = "queue.back-pressure"
-    """Queue backpressure detected."""
     RESOURCE_NOT_FOUND = "resource.not-found"
     """Resource not found."""
     RESOURCE_BAD_PARAMETERS = "resource.bad-parameters"
     """Bad resource parameters."""
     RESOURCE_ERROR = "resource.error"
     """Resource error."""
-    SEARCH_INDEX_INDEX_TIME = "search-index.index-time"
-    """Time to build and write one batch of documents to the full-text index."""
-    SEARCH_INDEX_PENDING_EMAIL = "search-index.pending-email"
-    """E-mail messages waiting to be indexed."""
-    SEARCH_INDEX_PENDING_CALENDAR = "search-index.pending-calendar"
-    """Calendar events waiting to be indexed."""
-    SEARCH_INDEX_PENDING_CONTACTS = "search-index.pending-contacts"
-    """Contacts waiting to be indexed."""
-    SEARCH_INDEX_PENDING_FILE = "search-index.pending-file"
-    """Files waiting to be indexed."""
-    SEARCH_INDEX_PENDING_TRACING = "search-index.pending-tracing"
-    """Traces waiting to be indexed."""
-    SEARCH_INDEX_PARTITION_RETRY = "search-index.partition-retry"
-    """Index partition will be retried."""
-    SEARCH_INDEX_BATCH_INDEXED = "search-index.batch-indexed"
-    """Search index batch written."""
-    SEARCH_INDEX_DOCUMENT_TRUNCATED = "search-index.document-truncated"
-    """Search document truncated."""
     SECURITY_AUTHENTICATION_BAN = "security.authentication-ban"
     """Banned due to authentication errors."""
     SECURITY_ABUSE_BAN = "security.abuse-ban"
@@ -6140,14 +5540,10 @@ class MetricType(StrEnum):
     """Unauthorized access."""
     SERVER_MEMORY = "server.memory"
     """Server memory usage."""
-    SERVER_BUFFERED_MEMORY_SMTP = "server.buffered-memory-smtp"
-    """Memory reserved for buffering inbound SMTP messages."""
-    SERVER_BUFFERED_MEMORY_READ = "server.buffered-memory-read"
-    """Memory reserved for blobs read from the blob store."""
     SERVER_THREAD_ERROR = "server.thread-error"
     """Server thread error."""
     SIEVE_REQUEST_TIME = "sieve.request-time"
-    """ManageSieve connection duration."""
+    """ManageSieve request duration."""
     SIEVE_ACTIVE_CONNECTIONS = "sieve.active-connections"
     """Active ManageSieve connections."""
     SIEVE_ACTION_ACCEPT = "sieve.action-accept"
@@ -6171,7 +5567,7 @@ class MetricType(StrEnum):
     SIEVE_QUOTA_EXCEEDED = "sieve.quota-exceeded"
     """Sieve quota exceeded."""
     SMTP_REQUEST_TIME = "smtp.request-time"
-    """SMTP connection duration."""
+    """SMTP request duration."""
     SMTP_ACTIVE_CONNECTIONS = "smtp.active-connections"
     """Active SMTP connections."""
     SMTP_CONNECTION_START = "smtp.connection-start"
@@ -6194,8 +5590,6 @@ class MetricType(StrEnum):
     """Message too large."""
     SMTP_LOOP_DETECTED = "smtp.loop-detected"
     """Mail loop detected."""
-    SMTP_MULTIPLE_FROM_DOMAINS = "smtp.multiple-from-domains"
-    """Multiple From domains."""
     SMTP_DKIM_PASS = "smtp.dkim-pass"
     """DKIM verification passed."""
     SMTP_DKIM_FAIL = "smtp.dkim-fail"
@@ -6204,8 +5598,8 @@ class MetricType(StrEnum):
     """DKIM2 verification passed."""
     SMTP_DKIM2_FAIL = "smtp.dkim2-fail"
     """DKIM2 verification failed."""
-    SMTP_DKIM2_DSN_REJECTED = "smtp.dkim2-dsn-rejected"
-    """DKIM2 DSN rejected."""
+    SMTP_DKIM2_DSN_DISCARDED = "smtp.dkim2-dsn-discarded"
+    """DKIM2 DSN discarded."""
     SMTP_ARC_PASS = "smtp.arc-pass"
     """ARC verification passed."""
     SMTP_ARC_FAIL = "smtp.arc-fail"
@@ -6328,8 +5722,6 @@ class MetricType(StrEnum):
     """Data corruption detected."""
     STORE_DECOMPRESS_ERROR = "store.decompress-error"
     """Decompression error."""
-    STORE_DECRYPT_ERROR = "store.decrypt-error"
-    """Decryption error."""
     STORE_DESERIALIZE_ERROR = "store.deserialize-error"
     """Deserialization error."""
     STORE_NOT_FOUND = "store.not-found"
@@ -6356,24 +5748,6 @@ class MetricType(StrEnum):
     """Blob write operation."""
     STORE_BLOB_DELETE = "store.blob-delete"
     """Blob delete operation."""
-    STORE_BLOB_MIRROR_DOWN = "store.blob-mirror-down"
-    """Mirrored blob store side down."""
-    STORE_BLOB_MIRROR_TIMEOUT = "store.blob-mirror-timeout"
-    """Mirrored blob store side timed out."""
-    STORE_BLOB_MIRROR_LOST = "store.blob-mirror-lost"
-    """Blob missing from both mirror sides."""
-    TASK_MANAGER_PENDING = "task-manager.pending"
-    """Tasks queued in the task manager."""
-    TASK_MANAGER_DUE = "task-manager.due"
-    """Tasks due for execution that have not run yet."""
-    TASK_MANAGER_TASK_FAILED = "task-manager.task-failed"
-    """Task failed permanently."""
-    TASK_MANAGER_TASK_RETRY = "task-manager.task-retry"
-    """Task will be retried."""
-    TASK_MANAGER_TASK_STALLED = "task-manager.task-stalled"
-    """Task stalled."""
-    TASK_MANAGER_TASK_EXPIRED = "task-manager.task-expired"
-    """Task expired."""
     TASK_MANAGER_BLOB_NOT_FOUND = "task-manager.blob-not-found"
     """Blob not found for task."""
     TASK_MANAGER_METADATA_NOT_FOUND = "task-manager.metadata-not-found"
@@ -6394,8 +5768,6 @@ class MetricType(StrEnum):
     """Prometheus exporter error."""
     TELEMETRY_JOURNAL_ERROR = "telemetry.journal-error"
     """Journal collector error."""
-    TELEMETRY_EVENTS_DROPPED = "telemetry.events-dropped"
-    """Telemetry events dropped."""
     TLS_HANDSHAKE_ERROR = "tls.handshake-error"
     """TLS handshake error."""
     USER_COUNT = "user.count"
@@ -6415,55 +5787,6 @@ class MtaStage(StrEnum):
     """RCPT TO."""
     DATA = "data"
     """DATA."""
-
-
-class OAuthScope(StrEnum):
-    MAIL = "mail"
-    """Mail (IMAP, POP3, SMTP submission, ManageSieve, JMAP Mail)."""
-    CONTACTS = "contacts"
-    """Contacts (CardDAV, JMAP Contacts)."""
-    CALENDARS = "calendars"
-    """Calendars (CalDAV, JMAP Calendars)."""
-    FILES = "files"
-    """Files (WebDAV, JMAP File Storage)."""
-    FULL = "full"
-    """
-    Full access (everything the account is allowed to do, including administration).
-    """
-    SECURITY = "security"
-    """
-    Security (password, two-factor authentication, app passwords, API keys, connected
-    applications).
-    """
-    SETTINGS = "settings"
-    """Settings (account settings, encryption, public keys, masked addresses)."""
-
-
-class OidcIntrospectionAuth(StrEnum):
-    CLIENT_SECRET_BASIC = "clientSecretBasic"
-    """HTTP Basic (client_secret_basic)."""
-    CLIENT_SECRET_POST = "clientSecretPost"
-    """Form parameters (client_secret_post)."""
-    NONE = "none"
-    """No authentication."""
-
-
-class OidcOpaqueTokenValidation(StrEnum):
-    NONE = "none"
-    """Disabled."""
-    USER_INFO = "userInfo"
-    """UserInfo endpoint (no audience or scope checks)."""
-    INTROSPECTION = "introspection"
-    """Token introspection (RFC 7662)."""
-
-
-class OidcUnscopedTokenPolicy(StrEnum):
-    REJECT = "reject"
-    """Reject."""
-    INTEROPERABLE = "interoperable"
-    """Interoperable services only."""
-    FULL = "full"
-    """Full access (unsafe)."""
 
 
 class OvhEndpoint(StrEnum):
@@ -6506,19 +5829,6 @@ class Permission(StrEnum):
     """Calendar: Send calendar invitations and updates via email."""
     CALENDAR_SCHEDULING_RECEIVE = "calendarSchedulingReceive"
     """Calendar: Process incoming calendar invitations and replies."""
-    CALENDAR_BOOKING_PUBLISH = "calendarBookingPublish"
-    """
-    Calendar: Serve the booking profile and booking pages; without it, no page of the
-    account is reachable.
-    """
-    CALENDAR_BOOKING_MANAGE_TEMPLATES = "calendarBookingManageTemplates"
-    """
-    Calendar: Create managed booking page templates for other accounts of the tenant.
-    """
-    CALENDAR_POLL_PUBLIC_LINK = "calendarPollPublicLink"
-    """Calendar: Create polls anyone with the link can vote in."""
-    CALENDAR_POLL_INVITE = "calendarPollInvite"
-    """Calendar: Invite poll participants by email."""
     JMAP_PUSH_SUBSCRIPTION_GET = "jmapPushSubscriptionGet"
     """JMAP: Retrieve push subscription details."""
     JMAP_PUSH_SUBSCRIPTION_CREATE = "jmapPushSubscriptionCreate"
@@ -6621,6 +5931,12 @@ class Permission(StrEnum):
     """JMAP: Track changes to principal query results."""
     JMAP_PRINCIPAL_GET_AVAILABILITY = "jmapPrincipalGetAvailability"
     """JMAP: Query availability information for principals."""
+    JMAP_PRINCIPAL_CREATE = "jmapPrincipalCreate"
+    """JMAP: Create new principals."""
+    JMAP_PRINCIPAL_UPDATE = "jmapPrincipalUpdate"
+    """JMAP: Modify existing principals."""
+    JMAP_PRINCIPAL_DESTROY = "jmapPrincipalDestroy"
+    """JMAP: Remove principals."""
     JMAP_QUOTA_GET = "jmapQuotaGet"
     """JMAP: Retrieve quota usage and limits."""
     JMAP_QUOTA_CHANGES = "jmapQuotaChanges"
@@ -6751,12 +6067,6 @@ class Permission(StrEnum):
     """JMAP: Remove participant identities."""
     JMAP_CORE_ECHO = "jmapCoreEcho"
     """JMAP: Echo back input data for testing."""
-    JMAP_METADATA_GET = "jmapMetadataGet"
-    """JMAP: Read shared object metadata."""
-    JMAP_METADATA_SET = "jmapMetadataSet"
-    """JMAP: Modify shared object metadata."""
-    JMAP_METADATA_PRIVATE = "jmapMetadataPrivate"
-    """JMAP: Read and modify private object metadata."""
     IMAP_AUTHENTICATE = "imapAuthenticate"
     """IMAP: Sign in to the IMAP server."""
     IMAP_ACL_GET = "imapAclGet"
@@ -6813,12 +6123,6 @@ class Permission(StrEnum):
     """IMAP: Subscribe or unsubscribe to mailboxes."""
     IMAP_THREAD = "imapThread"
     """IMAP: Group messages into conversation threads."""
-    IMAP_METADATA_GET = "imapMetadataGet"
-    """IMAP: Read shared mailbox and server annotations."""
-    IMAP_METADATA_SET = "imapMetadataSet"
-    """IMAP: Modify shared mailbox and server annotations."""
-    IMAP_METADATA_PRIVATE = "imapMetadataPrivate"
-    """IMAP: Read and modify private mailbox and server annotations."""
     POP3_AUTHENTICATE = "pop3Authenticate"
     """POP3: Sign in to the POP3 server."""
     POP3_LIST = "pop3List"
@@ -6933,6 +6237,10 @@ class Permission(StrEnum):
     """WebDAV: Retrieve multiple calendar entries in a single request."""
     DAV_CAL_FREE_BUSY_QUERY = "davCalFreeBusyQuery"
     """WebDAV: Query free/busy time information for scheduling."""
+    O_AUTH_CLIENT_REGISTRATION = "oAuthClientRegistration"
+    """Register new OAuth client applications."""
+    O_AUTH_CLIENT_OVERRIDE = "oAuthClientOverride"
+    """Bypass OAuth client registration requirements."""
     LIVE_TRACING = "liveTracing"
     """View real-time server event traces."""
     LIVE_METRICS = "liveMetrics"
@@ -6991,8 +6299,16 @@ class Permission(StrEnum):
     """Action: MTA: Pause queue processing."""
     ACTION_RESUME_MTA_QUEUE = "actionResumeMtaQueue"
     """Action: MTA: Resume queue processing."""
+    SYS_ACTION_GET = "sysActionGet"
+    """Actions Management: Get actions."""
     SYS_ACTION_CREATE = "sysActionCreate"
     """Actions Management: Create actions."""
+    SYS_ACTION_UPDATE = "sysActionUpdate"
+    """Actions Management: Update actions."""
+    SYS_ACTION_DESTROY = "sysActionDestroy"
+    """Actions Management: Destroy actions."""
+    SYS_ACTION_QUERY = "sysActionQuery"
+    """Actions Management: Query actions."""
     SYS_ADDRESS_BOOK_GET = "sysAddressBookGet"
     """Settings: Get address book settings."""
     SYS_ADDRESS_BOOK_UPDATE = "sysAddressBookUpdate"
@@ -7059,6 +6375,8 @@ class Permission(StrEnum):
     """Applications Management: Query applications."""
     SYS_ARCHIVED_ITEM_GET = "sysArchivedItemGet"
     """Archived items Management: Get archived items."""
+    SYS_ARCHIVED_ITEM_CREATE = "sysArchivedItemCreate"
+    """Archived items Management: Create archived items."""
     SYS_ARCHIVED_ITEM_UPDATE = "sysArchivedItemUpdate"
     """Archived items Management: Update archived items."""
     SYS_ARCHIVED_ITEM_DESTROY = "sysArchivedItemDestroy"
@@ -7067,6 +6385,10 @@ class Permission(StrEnum):
     """Archived items Management: Query archived items."""
     SYS_ARF_EXTERNAL_REPORT_GET = "sysArfExternalReportGet"
     """Reports Management: Get reports."""
+    SYS_ARF_EXTERNAL_REPORT_CREATE = "sysArfExternalReportCreate"
+    """Reports Management: Create reports."""
+    SYS_ARF_EXTERNAL_REPORT_UPDATE = "sysArfExternalReportUpdate"
+    """Reports Management: Update reports."""
     SYS_ARF_EXTERNAL_REPORT_DESTROY = "sysArfExternalReportDestroy"
     """Reports Management: Destroy reports."""
     SYS_ARF_EXTERNAL_REPORT_QUERY = "sysArfExternalReportQuery"
@@ -7093,50 +6415,10 @@ class Permission(StrEnum):
     """Addresses Management: Destroy addresses."""
     SYS_BLOCKED_IP_QUERY = "sysBlockedIpQuery"
     """Addresses Management: Query addresses."""
-    SYS_BLOCKED_SENDER_GET = "sysBlockedSenderGet"
-    """Blocked senders Management: Get blocked senders."""
-    SYS_BLOCKED_SENDER_CREATE = "sysBlockedSenderCreate"
-    """Blocked senders Management: Create blocked senders."""
-    SYS_BLOCKED_SENDER_DESTROY = "sysBlockedSenderDestroy"
-    """Blocked senders Management: Destroy blocked senders."""
-    SYS_BLOCKED_SENDER_QUERY = "sysBlockedSenderQuery"
-    """Blocked senders Management: Query blocked senders."""
-    SYS_BOOKING_GET = "sysBookingGet"
-    """Bookings Management: Get bookings."""
-    SYS_BOOKING_CREATE = "sysBookingCreate"
-    """Bookings Management: Create bookings."""
-    SYS_BOOKING_UPDATE = "sysBookingUpdate"
-    """Bookings Management: Update bookings."""
-    SYS_BOOKING_DESTROY = "sysBookingDestroy"
-    """Bookings Management: Destroy bookings."""
-    SYS_BOOKING_QUERY = "sysBookingQuery"
-    """Bookings Management: Query bookings."""
-    SYS_BOOKING_PAGE_GET = "sysBookingPageGet"
-    """Booking pages Management: Get booking pages."""
-    SYS_BOOKING_PAGE_CREATE = "sysBookingPageCreate"
-    """Booking pages Management: Create booking pages."""
-    SYS_BOOKING_PAGE_UPDATE = "sysBookingPageUpdate"
-    """Booking pages Management: Update booking pages."""
-    SYS_BOOKING_PAGE_DESTROY = "sysBookingPageDestroy"
-    """Booking pages Management: Destroy booking pages."""
-    SYS_BOOKING_PAGE_QUERY = "sysBookingPageQuery"
-    """Booking pages Management: Query booking pages."""
-    SYS_BOOKING_PROFILE_GET = "sysBookingProfileGet"
-    """Settings: Get booking profile settings."""
-    SYS_BOOKING_PROFILE_UPDATE = "sysBookingProfileUpdate"
-    """Settings: Update booking profile settings."""
-    SYS_BOOKING_SLOT_GET = "sysBookingSlotGet"
-    """Booking slots Management: Get booking slots."""
-    SYS_BOOKING_SLOT_QUERY = "sysBookingSlotQuery"
-    """Booking slots Management: Query booking slots."""
     SYS_BOOTSTRAP_GET = "sysBootstrapGet"
     """Settings: Get bootstrap settings."""
     SYS_BOOTSTRAP_UPDATE = "sysBootstrapUpdate"
     """Settings: Update bootstrap settings."""
-    SYS_BRANDING_GET = "sysBrandingGet"
-    """Settings: Get branding settings."""
-    SYS_BRANDING_UPDATE = "sysBrandingUpdate"
-    """Settings: Update branding settings."""
     SYS_CACHE_GET = "sysCacheGet"
     """Settings: Get cache settings."""
     SYS_CACHE_UPDATE = "sysCacheUpdate"
@@ -7153,10 +6435,6 @@ class Permission(StrEnum):
     """Settings: Get calendar scheduling settings."""
     SYS_CALENDAR_SCHEDULING_UPDATE = "sysCalendarSchedulingUpdate"
     """Settings: Update calendar scheduling settings."""
-    SYS_CALENDAR_SETTINGS_GET = "sysCalendarSettingsGet"
-    """Settings: Get calendar settings settings."""
-    SYS_CALENDAR_SETTINGS_UPDATE = "sysCalendarSettingsUpdate"
-    """Settings: Update calendar settings settings."""
     SYS_CERTIFICATE_GET = "sysCertificateGet"
     """Certificates Management: Get certificates."""
     SYS_CERTIFICATE_CREATE = "sysCertificateCreate"
@@ -7169,6 +6447,12 @@ class Permission(StrEnum):
     """Certificates Management: Query certificates."""
     SYS_CLUSTER_NODE_GET = "sysClusterNodeGet"
     """Cluster nodes Management: Get cluster nodes."""
+    SYS_CLUSTER_NODE_CREATE = "sysClusterNodeCreate"
+    """Cluster nodes Management: Create cluster nodes."""
+    SYS_CLUSTER_NODE_UPDATE = "sysClusterNodeUpdate"
+    """Cluster nodes Management: Update cluster nodes."""
+    SYS_CLUSTER_NODE_DESTROY = "sysClusterNodeDestroy"
+    """Cluster nodes Management: Destroy cluster nodes."""
     SYS_CLUSTER_NODE_QUERY = "sysClusterNodeQuery"
     """Cluster nodes Management: Query cluster nodes."""
     SYS_CLUSTER_ROLE_GET = "sysClusterRoleGet"
@@ -7219,12 +6503,18 @@ class Permission(StrEnum):
     """Signatures Management: Query signatures."""
     SYS_DMARC_EXTERNAL_REPORT_GET = "sysDmarcExternalReportGet"
     """Reports Management: Get reports."""
+    SYS_DMARC_EXTERNAL_REPORT_CREATE = "sysDmarcExternalReportCreate"
+    """Reports Management: Create reports."""
+    SYS_DMARC_EXTERNAL_REPORT_UPDATE = "sysDmarcExternalReportUpdate"
+    """Reports Management: Update reports."""
     SYS_DMARC_EXTERNAL_REPORT_DESTROY = "sysDmarcExternalReportDestroy"
     """Reports Management: Destroy reports."""
     SYS_DMARC_EXTERNAL_REPORT_QUERY = "sysDmarcExternalReportQuery"
     """Reports Management: Query reports."""
     SYS_DMARC_INTERNAL_REPORT_GET = "sysDmarcInternalReportGet"
     """Reports Management: Get reports."""
+    SYS_DMARC_INTERNAL_REPORT_CREATE = "sysDmarcInternalReportCreate"
+    """Reports Management: Create reports."""
     SYS_DMARC_INTERNAL_REPORT_UPDATE = "sysDmarcInternalReportUpdate"
     """Reports Management: Update reports."""
     SYS_DMARC_INTERNAL_REPORT_DESTROY = "sysDmarcInternalReportDestroy"
@@ -7267,10 +6557,6 @@ class Permission(StrEnum):
     """Settings: Get email settings."""
     SYS_EMAIL_UPDATE = "sysEmailUpdate"
     """Settings: Update email settings."""
-    SYS_ENCRYPTION_GET = "sysEncryptionGet"
-    """Settings: Get encryption settings."""
-    SYS_ENCRYPTION_UPDATE = "sysEncryptionUpdate"
-    """Settings: Update encryption settings."""
     SYS_ENTERPRISE_GET = "sysEnterpriseGet"
     """Settings: Get enterprise settings."""
     SYS_ENTERPRISE_UPDATE = "sysEnterpriseUpdate"
@@ -7285,20 +6571,6 @@ class Permission(StrEnum):
     """Events Management: Destroy events."""
     SYS_EVENT_TRACING_LEVEL_QUERY = "sysEventTracingLevelQuery"
     """Events Management: Query events."""
-    SYS_EXCHANGE_GET = "sysExchangeGet"
-    """Settings: Get exchange settings."""
-    SYS_EXCHANGE_UPDATE = "sysExchangeUpdate"
-    """Settings: Update exchange settings."""
-    SYS_EXTERNAL_PUBLIC_KEY_GET = "sysExternalPublicKeyGet"
-    """External public keys Management: Get external public keys."""
-    SYS_EXTERNAL_PUBLIC_KEY_CREATE = "sysExternalPublicKeyCreate"
-    """External public keys Management: Create external public keys."""
-    SYS_EXTERNAL_PUBLIC_KEY_UPDATE = "sysExternalPublicKeyUpdate"
-    """External public keys Management: Update external public keys."""
-    SYS_EXTERNAL_PUBLIC_KEY_DESTROY = "sysExternalPublicKeyDestroy"
-    """External public keys Management: Destroy external public keys."""
-    SYS_EXTERNAL_PUBLIC_KEY_QUERY = "sysExternalPublicKeyQuery"
-    """External public keys Management: Query external public keys."""
     SYS_FILE_STORAGE_GET = "sysFileStorageGet"
     """Settings: Get file storage settings."""
     SYS_FILE_STORAGE_UPDATE = "sysFileStorageUpdate"
@@ -7329,30 +6601,20 @@ class Permission(StrEnum):
     """Settings: Get in memory store settings."""
     SYS_IN_MEMORY_STORE_UPDATE = "sysInMemoryStoreUpdate"
     """Settings: Update in memory store settings."""
-    SYS_INDEX_QUEUE_STATUS_GET = "sysIndexQueueStatusGet"
-    """Index queues Management: Get index queues."""
-    SYS_INDEX_QUEUE_STATUS_UPDATE = "sysIndexQueueStatusUpdate"
-    """Index queues Management: Update index queues."""
-    SYS_INDEX_QUEUE_STATUS_QUERY = "sysIndexQueueStatusQuery"
-    """Index queues Management: Query index queues."""
     SYS_JMAP_GET = "sysJmapGet"
     """Settings: Get jmap settings."""
     SYS_JMAP_UPDATE = "sysJmapUpdate"
     """Settings: Update jmap settings."""
     SYS_LOG_GET = "sysLogGet"
     """Log entries Management: Get log entries."""
+    SYS_LOG_CREATE = "sysLogCreate"
+    """Log entries Management: Create log entries."""
+    SYS_LOG_UPDATE = "sysLogUpdate"
+    """Log entries Management: Update log entries."""
+    SYS_LOG_DESTROY = "sysLogDestroy"
+    """Log entries Management: Destroy log entries."""
     SYS_LOG_QUERY = "sysLogQuery"
     """Log entries Management: Query log entries."""
-    SYS_MAIL_RULE_GET = "sysMailRuleGet"
-    """Mail rules Management: Get mail rules."""
-    SYS_MAIL_RULE_CREATE = "sysMailRuleCreate"
-    """Mail rules Management: Create mail rules."""
-    SYS_MAIL_RULE_UPDATE = "sysMailRuleUpdate"
-    """Mail rules Management: Update mail rules."""
-    SYS_MAIL_RULE_DESTROY = "sysMailRuleDestroy"
-    """Mail rules Management: Destroy mail rules."""
-    SYS_MAIL_RULE_QUERY = "sysMailRuleQuery"
-    """Mail rules Management: Query mail rules."""
     SYS_MAILING_LIST_GET = "sysMailingListGet"
     """Mailing lists Management: Get mailing lists."""
     SYS_MAILING_LIST_CREATE = "sysMailingListCreate"
@@ -7393,22 +6655,14 @@ class Permission(StrEnum):
     """Keys Management: Destroy keys."""
     SYS_MEMORY_LOOKUP_KEY_VALUE_QUERY = "sysMemoryLookupKeyValueQuery"
     """Keys Management: Query keys."""
-    SYS_MESSAGING_GATEWAY_GET = "sysMessagingGatewayGet"
-    """Messaging gateways Management: Get messaging gateways."""
-    SYS_MESSAGING_GATEWAY_CREATE = "sysMessagingGatewayCreate"
-    """Messaging gateways Management: Create messaging gateways."""
-    SYS_MESSAGING_GATEWAY_UPDATE = "sysMessagingGatewayUpdate"
-    """Messaging gateways Management: Update messaging gateways."""
-    SYS_MESSAGING_GATEWAY_DESTROY = "sysMessagingGatewayDestroy"
-    """Messaging gateways Management: Destroy messaging gateways."""
-    SYS_MESSAGING_GATEWAY_QUERY = "sysMessagingGatewayQuery"
-    """Messaging gateways Management: Query messaging gateways."""
-    SYS_METADATA_GET = "sysMetadataGet"
-    """Settings: Get metadata settings."""
-    SYS_METADATA_UPDATE = "sysMetadataUpdate"
-    """Settings: Update metadata settings."""
     SYS_METRIC_GET = "sysMetricGet"
     """Metrics Management: Get metrics."""
+    SYS_METRIC_CREATE = "sysMetricCreate"
+    """Metrics Management: Create metrics."""
+    SYS_METRIC_UPDATE = "sysMetricUpdate"
+    """Metrics Management: Update metrics."""
+    SYS_METRIC_DESTROY = "sysMetricDestroy"
+    """Metrics Management: Destroy metrics."""
     SYS_METRIC_QUERY = "sysMetricQuery"
     """Metrics Management: Query metrics."""
     SYS_METRICS_GET = "sysMetricsGet"
@@ -7579,46 +6833,10 @@ class Permission(StrEnum):
     """OAuth clients Management: Destroy OAuth clients."""
     SYS_OAUTH_CLIENT_QUERY = "sysOAuthClientQuery"
     """OAuth clients Management: Query OAuth clients."""
-    SYS_OAUTH_GRANT_GET = "sysOAuthGrantGet"
-    """Connected applications Management: Get connected applications."""
-    SYS_OAUTH_GRANT_DESTROY = "sysOAuthGrantDestroy"
-    """Connected applications Management: Destroy connected applications."""
-    SYS_OAUTH_GRANT_QUERY = "sysOAuthGrantQuery"
-    """Connected applications Management: Query connected applications."""
     SYS_OIDC_PROVIDER_GET = "sysOidcProviderGet"
     """Settings: Get oidc provider settings."""
     SYS_OIDC_PROVIDER_UPDATE = "sysOidcProviderUpdate"
     """Settings: Update oidc provider settings."""
-    SYS_PASSKEY_GET = "sysPasskeyGet"
-    """Passkeys Management: Get passkeys."""
-    SYS_PASSKEY_CREATE = "sysPasskeyCreate"
-    """Passkeys Management: Create passkeys."""
-    SYS_PASSKEY_UPDATE = "sysPasskeyUpdate"
-    """Passkeys Management: Update passkeys."""
-    SYS_PASSKEY_DESTROY = "sysPasskeyDestroy"
-    """Passkeys Management: Destroy passkeys."""
-    SYS_PASSKEY_QUERY = "sysPasskeyQuery"
-    """Passkeys Management: Query passkeys."""
-    SYS_POLL_GET = "sysPollGet"
-    """Polls Management: Get polls."""
-    SYS_POLL_CREATE = "sysPollCreate"
-    """Polls Management: Create polls."""
-    SYS_POLL_UPDATE = "sysPollUpdate"
-    """Polls Management: Update polls."""
-    SYS_POLL_DESTROY = "sysPollDestroy"
-    """Polls Management: Destroy polls."""
-    SYS_POLL_QUERY = "sysPollQuery"
-    """Polls Management: Query polls."""
-    SYS_POLL_RESPONSE_GET = "sysPollResponseGet"
-    """Poll responses Management: Get poll responses."""
-    SYS_POLL_RESPONSE_CREATE = "sysPollResponseCreate"
-    """Poll responses Management: Create poll responses."""
-    SYS_POLL_RESPONSE_UPDATE = "sysPollResponseUpdate"
-    """Poll responses Management: Update poll responses."""
-    SYS_POLL_RESPONSE_DESTROY = "sysPollResponseDestroy"
-    """Poll responses Management: Destroy poll responses."""
-    SYS_POLL_RESPONSE_QUERY = "sysPollResponseQuery"
-    """Poll responses Management: Query poll responses."""
     SYS_PUBLIC_KEY_GET = "sysPublicKeyGet"
     """Public keys Management: Get public keys."""
     SYS_PUBLIC_KEY_CREATE = "sysPublicKeyCreate"
@@ -7629,18 +6847,10 @@ class Permission(StrEnum):
     """Public keys Management: Destroy public keys."""
     SYS_PUBLIC_KEY_QUERY = "sysPublicKeyQuery"
     """Public keys Management: Query public keys."""
-    SYS_PUBLIC_OPT_OUT_GET = "sysPublicOptOutGet"
-    """Email opt-outs Management: Get email opt-outs."""
-    SYS_PUBLIC_OPT_OUT_CREATE = "sysPublicOptOutCreate"
-    """Email opt-outs Management: Create email opt-outs."""
-    SYS_PUBLIC_OPT_OUT_UPDATE = "sysPublicOptOutUpdate"
-    """Email opt-outs Management: Update email opt-outs."""
-    SYS_PUBLIC_OPT_OUT_DESTROY = "sysPublicOptOutDestroy"
-    """Email opt-outs Management: Destroy email opt-outs."""
-    SYS_PUBLIC_OPT_OUT_QUERY = "sysPublicOptOutQuery"
-    """Email opt-outs Management: Query email opt-outs."""
     SYS_QUEUED_MESSAGE_GET = "sysQueuedMessageGet"
     """Messages Management: Get messages."""
+    SYS_QUEUED_MESSAGE_CREATE = "sysQueuedMessageCreate"
+    """Messages Management: Create messages."""
     SYS_QUEUED_MESSAGE_UPDATE = "sysQueuedMessageUpdate"
     """Messages Management: Update messages."""
     SYS_QUEUED_MESSAGE_DESTROY = "sysQueuedMessageDestroy"
@@ -7661,14 +6871,6 @@ class Permission(StrEnum):
     """Roles Management: Destroy roles."""
     SYS_ROLE_QUERY = "sysRoleQuery"
     """Roles Management: Query roles."""
-    SYS_SAFE_SENDER_GET = "sysSafeSenderGet"
-    """Safe senders Management: Get safe senders."""
-    SYS_SAFE_SENDER_CREATE = "sysSafeSenderCreate"
-    """Safe senders Management: Create safe senders."""
-    SYS_SAFE_SENDER_DESTROY = "sysSafeSenderDestroy"
-    """Safe senders Management: Destroy safe senders."""
-    SYS_SAFE_SENDER_QUERY = "sysSafeSenderQuery"
-    """Safe senders Management: Query safe senders."""
     SYS_SEARCH_GET = "sysSearchGet"
     """Settings: Get search settings."""
     SYS_SEARCH_UPDATE = "sysSearchUpdate"
@@ -7717,20 +6919,6 @@ class Permission(StrEnum):
     """Scripts Management: Destroy scripts."""
     SYS_SIEVE_USER_SCRIPT_QUERY = "sysSieveUserScriptQuery"
     """Scripts Management: Query scripts."""
-    SYS_SMIME_TRUST_ANCHOR_GET = "sysSmimeTrustAnchorGet"
-    """Trust anchors Management: Get trust anchors."""
-    SYS_SMIME_TRUST_ANCHOR_CREATE = "sysSmimeTrustAnchorCreate"
-    """Trust anchors Management: Create trust anchors."""
-    SYS_SMIME_TRUST_ANCHOR_UPDATE = "sysSmimeTrustAnchorUpdate"
-    """Trust anchors Management: Update trust anchors."""
-    SYS_SMIME_TRUST_ANCHOR_DESTROY = "sysSmimeTrustAnchorDestroy"
-    """Trust anchors Management: Destroy trust anchors."""
-    SYS_SMIME_TRUST_ANCHOR_QUERY = "sysSmimeTrustAnchorQuery"
-    """Trust anchors Management: Query trust anchors."""
-    SYS_SPAM_AI_GET = "sysSpamAiGet"
-    """Settings: Get spam ai settings."""
-    SYS_SPAM_AI_UPDATE = "sysSpamAiUpdate"
-    """Settings: Update spam ai settings."""
     SYS_SPAM_CLASSIFIER_GET = "sysSpamClassifierGet"
     """Settings: Get spam classifier settings."""
     SYS_SPAM_CLASSIFIER_UPDATE = "sysSpamClassifierUpdate"
@@ -7759,6 +6947,10 @@ class Permission(StrEnum):
     """Extensions Management: Destroy extensions."""
     SYS_SPAM_FILE_EXTENSION_QUERY = "sysSpamFileExtensionQuery"
     """Extensions Management: Query extensions."""
+    SYS_SPAM_LLM_GET = "sysSpamLlmGet"
+    """Settings: Get spam llm settings."""
+    SYS_SPAM_LLM_UPDATE = "sysSpamLlmUpdate"
+    """Settings: Update spam llm settings."""
     SYS_SPAM_PYZOR_GET = "sysSpamPyzorGet"
     """Settings: Get spam pyzor settings."""
     SYS_SPAM_PYZOR_UPDATE = "sysSpamPyzorUpdate"
@@ -7791,6 +6983,8 @@ class Permission(StrEnum):
     """Samples Management: Get samples."""
     SYS_SPAM_TRAINING_SAMPLE_CREATE = "sysSpamTrainingSampleCreate"
     """Samples Management: Create samples."""
+    SYS_SPAM_TRAINING_SAMPLE_UPDATE = "sysSpamTrainingSampleUpdate"
+    """Samples Management: Update samples."""
     SYS_SPAM_TRAINING_SAMPLE_DESTROY = "sysSpamTrainingSampleDestroy"
     """Samples Management: Destroy samples."""
     SYS_SPAM_TRAINING_SAMPLE_QUERY = "sysSpamTrainingSampleQuery"
@@ -7809,20 +7003,16 @@ class Permission(StrEnum):
     """Lookups Management: Destroy lookups."""
     SYS_STORE_LOOKUP_QUERY = "sysStoreLookupQuery"
     """Lookups Management: Query lookups."""
-    SYS_SYMMETRIC_KEY_GET = "sysSymmetricKeyGet"
-    """Keys Management: Get keys."""
-    SYS_SYMMETRIC_KEY_CREATE = "sysSymmetricKeyCreate"
-    """Keys Management: Create keys."""
-    SYS_SYMMETRIC_KEY_UPDATE = "sysSymmetricKeyUpdate"
-    """Keys Management: Update keys."""
-    SYS_SYMMETRIC_KEY_DESTROY = "sysSymmetricKeyDestroy"
-    """Keys Management: Destroy keys."""
-    SYS_SYMMETRIC_KEY_QUERY = "sysSymmetricKeyQuery"
-    """Keys Management: Query keys."""
     SYS_SYSTEM_SETTINGS_GET = "sysSystemSettingsGet"
     """Settings: Get system settings settings."""
     SYS_SYSTEM_SETTINGS_UPDATE = "sysSystemSettingsUpdate"
     """Settings: Update system settings settings."""
+    TASK_INDEX_DOCUMENT = "taskIndexDocument"
+    """Task: Index document."""
+    TASK_UNINDEX_DOCUMENT = "taskUnindexDocument"
+    """Task: Unindex document."""
+    TASK_INDEX_TRACE = "taskIndexTrace"
+    """Task: Index telemetry trace."""
     TASK_CALENDAR_ALARM_EMAIL = "taskCalendarAlarmEmail"
     """Task: Calendar alarm e-mail."""
     TASK_CALENDAR_ALARM_NOTIFICATION = "taskCalendarAlarmNotification"
@@ -7853,27 +7043,6 @@ class Permission(StrEnum):
     """Task: Perform DKIM key rotation for a domain."""
     TASK_DNS_MANAGEMENT = "taskDnsManagement"
     """Task: Perform DNS management for a domain."""
-    TASK_SHARE_REVOKE_CLEANUP = "taskShareRevokeCleanup"
-    """Task: Remove per-user data left behind by a revoked share."""
-    TASK_DMARC_REPORT_WINDOW = "taskDmarcReportWindow"
-    """Task: Create the DMARC aggregate reports of an ended window."""
-    TASK_TLS_REPORT_WINDOW = "taskTlsReportWindow"
-    """Task: Create the TLS aggregate reports of an ended window."""
-    TASK_EXTERNAL_PUBLIC_KEY_MAINTENANCE = "taskExternalPublicKeyMaintenance"
-    """Task: Fetch external public keys and recheck S/MIME certificates."""
-    TASK_BLOB_RECODE = "taskBlobRecode"
-    """Task: Rewrite stored blobs with new compression and encryption settings."""
-    TASK_BOOKING_MESSAGE = "taskBookingMessage"
-    """Task: Send a booking reminder."""
-    TASK_BOOKING_TIMEOUT = "taskBookingTimeout"
-    """
-    Task: Release a booking that was not verified, approved or rescheduled in time.
-    """
-    TASK_POLL_MESSAGE = "taskPollMessage"
-    """
-    Task: Send poll reminders and digests, close polls at their deadline and clean up
-    votes and holds.
-    """
     SYS_TASK_GET = "sysTaskGet"
     """Tasks Management: Get tasks."""
     SYS_TASK_CREATE = "sysTaskCreate"
@@ -7900,12 +7069,18 @@ class Permission(StrEnum):
     """Tenants Management: Query tenants."""
     SYS_TLS_EXTERNAL_REPORT_GET = "sysTlsExternalReportGet"
     """Reports Management: Get reports."""
+    SYS_TLS_EXTERNAL_REPORT_CREATE = "sysTlsExternalReportCreate"
+    """Reports Management: Create reports."""
+    SYS_TLS_EXTERNAL_REPORT_UPDATE = "sysTlsExternalReportUpdate"
+    """Reports Management: Update reports."""
     SYS_TLS_EXTERNAL_REPORT_DESTROY = "sysTlsExternalReportDestroy"
     """Reports Management: Destroy reports."""
     SYS_TLS_EXTERNAL_REPORT_QUERY = "sysTlsExternalReportQuery"
     """Reports Management: Query reports."""
     SYS_TLS_INTERNAL_REPORT_GET = "sysTlsInternalReportGet"
     """Reports Management: Get reports."""
+    SYS_TLS_INTERNAL_REPORT_CREATE = "sysTlsInternalReportCreate"
+    """Reports Management: Create reports."""
     SYS_TLS_INTERNAL_REPORT_UPDATE = "sysTlsInternalReportUpdate"
     """Reports Management: Update reports."""
     SYS_TLS_INTERNAL_REPORT_DESTROY = "sysTlsInternalReportDestroy"
@@ -7918,6 +7093,12 @@ class Permission(StrEnum):
     """Settings: Update tls report settings settings."""
     SYS_TRACE_GET = "sysTraceGet"
     """Traces Management: Get traces."""
+    SYS_TRACE_CREATE = "sysTraceCreate"
+    """Traces Management: Create traces."""
+    SYS_TRACE_UPDATE = "sysTraceUpdate"
+    """Traces Management: Update traces."""
+    SYS_TRACE_DESTROY = "sysTraceDestroy"
+    """Traces Management: Destroy traces."""
     SYS_TRACE_QUERY = "sysTraceQuery"
     """Traces Management: Query traces."""
     SYS_TRACER_GET = "sysTracerGet"
@@ -7934,16 +7115,6 @@ class Permission(StrEnum):
     """Settings: Get tracing store settings."""
     SYS_TRACING_STORE_UPDATE = "sysTracingStoreUpdate"
     """Settings: Update tracing store settings."""
-    SYS_VIDEO_PROVIDER_GET = "sysVideoProviderGet"
-    """Video providers Management: Get video providers."""
-    SYS_VIDEO_PROVIDER_CREATE = "sysVideoProviderCreate"
-    """Video providers Management: Create video providers."""
-    SYS_VIDEO_PROVIDER_UPDATE = "sysVideoProviderUpdate"
-    """Video providers Management: Update video providers."""
-    SYS_VIDEO_PROVIDER_DESTROY = "sysVideoProviderDestroy"
-    """Video providers Management: Destroy video providers."""
-    SYS_VIDEO_PROVIDER_QUERY = "sysVideoProviderQuery"
-    """Video providers Management: Query video providers."""
     SYS_WEB_DAV_GET = "sysWebDavGet"
     """Settings: Get web dav settings."""
     SYS_WEB_DAV_UPDATE = "sysWebDavUpdate"
@@ -7960,45 +7131,6 @@ class Permission(StrEnum):
     """Webhooks Management: Query webhooks."""
 
 
-class PollEditPolicy(StrEnum):
-    OWN = "own"
-    """Their own."""
-    NONE = "none"
-    """None; votes are final."""
-    ANY = "any"
-    """Any response, for shared devices."""
-
-
-class PollEmailMode(StrEnum):
-    REQUIRED = "required"
-    """Required."""
-    OPTIONAL = "optional"
-    """Optional."""
-    OFF = "off"
-    """
-    Not asked.
-
-    Voters are not asked for an email address, but their names are still shown to the
-    organizer and to other voters.
-    """
-
-
-class PollNotifyMode(StrEnum):
-    EACH = "each"
-    """Every new or changed vote."""
-    DIGEST = "digest"
-    """Digest."""
-    OFF = "off"
-    """Off."""
-
-
-class PollParticipation(StrEnum):
-    OPEN_LINK = "openLink"
-    """Anyone with the link."""
-    INVITED_ONLY = "invitedOnly"
-    """Invited participants only."""
-
-
 class PostgreSqlRecyclingMethod(StrEnum):
     FAST = "fast"
     """Fast recycling method."""
@@ -8006,41 +7138,6 @@ class PostgreSqlRecyclingMethod(StrEnum):
     """Verified recycling method."""
     CLEAN = "clean"
     """Clean recycling method."""
-
-
-class PublicKeyCapability(StrEnum):
-    AEAD = "aead"
-    """Authenticated encryption."""
-    POST_QUANTUM = "postQuantum"
-    """Post-quantum."""
-
-
-class PublicKeyKind(StrEnum):
-    OPEN_PGP = "openPgp"
-    """OpenPGP."""
-    SMIME = "smime"
-    """S/MIME."""
-
-
-class PublicLinkKind(StrEnum):
-    PRIVACY = "privacy"
-    """Privacy notice."""
-    IMPRINT = "imprint"
-    """Imprint."""
-    TERMS = "terms"
-    """Terms of service."""
-    ACCESSIBILITY = "accessibility"
-    """Accessibility statement."""
-    COOKIES = "cookies"
-    """Cookie policy."""
-    SUPPORT = "support"
-    """Support."""
-    CONTACT = "contact"
-    """Contact."""
-    ABUSE = "abuse"
-    """Abuse contact."""
-    OTHER = "other"
-    """Other."""
 
 
 class RedisProtocol(StrEnum):
@@ -9347,20 +8444,3 @@ class TsigAlgorithm(StrEnum):
     """HMAC-SHA512."""
     HMAC_SHA512_256 = "hmac-sha512-256"
     """HMAC-SHA512-256."""
-
-
-class Weekday(StrEnum):
-    MONDAY = "monday"
-    """Monday."""
-    TUESDAY = "tuesday"
-    """Tuesday."""
-    WEDNESDAY = "wednesday"
-    """Wednesday."""
-    THURSDAY = "thursday"
-    """Thursday."""
-    FRIDAY = "friday"
-    """Friday."""
-    SATURDAY = "saturday"
-    """Saturday."""
-    SUNDAY = "sunday"
-    """Sunday."""

@@ -15,7 +15,7 @@ OAuthClient
    * - Import
      - ``from jmapy.capability.stalwart import OAuthClient``
 
-.. automodule:: jmapy.capability.stalwart.oauth.oauth_client
+.. automodule:: jmapy.capability.stalwart.oauth_client
    :members:
    :exclude-members: OAuthClient
 

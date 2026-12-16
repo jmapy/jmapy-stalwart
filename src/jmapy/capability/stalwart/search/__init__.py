@@ -1,13 +1,14 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from jmapy.capability.stalwart.search.search import (
     Search,
     SearchCalendarField,
     SearchContactField,
     SearchEmailField,
+    SearchTracingField,
 )
 from jmapy.capability.stalwart.search.search_store import (
     ElasticSearchStore,
@@ -27,4 +28,5 @@ __all__ = [
     "SearchStore",
     "SearchStoreDefault",
     "SearchStoreVariant",
+    "SearchTracingField",
 ]

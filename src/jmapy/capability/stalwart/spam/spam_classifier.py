@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import Annotated, ClassVar, Literal, Self
@@ -128,9 +128,9 @@ class SpamClassifier(GettableData, SettableData, DataType):  # pyright: ignore[r
     """Minimum number of ham samples required for training."""
     min_spam_samples: Reference[Self, int] = Reference(int, default=100)
     """Minimum number of spam samples required for training."""
-    train_interval: NullReference[Self, int] = NullReference(int, default=43200000)
+    train_frequency: NullReference[Self, int] = NullReference(int, default=43200000)
     """
-    How often to train the spam classifier.
+    Frequency to train the spam classifier.
 
     In milliseconds.
     """
@@ -143,11 +143,7 @@ class SpamClassifier(GettableData, SettableData, DataType):  # pyright: ignore[r
     reservoir_capacity: Reference[Self, int] = Reference(int, default=1024)
     """The capacity of the training sample reservoir."""
     learn_spam_from_rbl_hits: Reference[Self, int] = Reference(int, default=2)
-    """
-    Minimum number of distinct DNSBL tags (named with the `RBL_` prefix and scoring
-    above 1.0) that a message classified as spam must receive to be auto-learned as
-    spam. Set to 0 to disable.
-    """
+    """Number of DNSBL servers that list the sender to auto-learn as spam."""
     learn_spam_from_traps: Reference[Self, bool] = Reference(bool, default=True)
     """Train as spam messages sent to spam trap addresses."""
     learn_ham_from_card: Reference[Self, bool] = Reference(bool, default=True)

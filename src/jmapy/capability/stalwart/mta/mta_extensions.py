@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -25,7 +25,7 @@ class MtaExtensions(GettableData, SettableData, DataType):  # pyright: ignore[re
     """
     chunking: Reference[Self, Expression] = Reference(Expression, default=...)
     """
-    Enables chunking (RFC 3030), an extension that allows large messages to be
+    Enables chunking (RFC 1830), an extension that allows large messages to be
     transferred in chunks which may reduce the load on the network and server.
     """
     require_tls: Reference[Self, Expression] = Reference(Expression, default=...)

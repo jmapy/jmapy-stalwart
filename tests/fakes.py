@@ -11,12 +11,13 @@ session and request code sends it what the bindings build, over HTTP, as it woul
 to a real server. Each test's server starts as the real one did for these tests,
 from tests/plan.json, which `seed` applies.
 
-It answers as Stalwart 1.3 does, as recorded from v1.3.0 (`IMITATES`):
+It answers as Stalwart 0.16 does, as recorded from v0.16.27 (`IMITATES`):
 
 - its session names urn:stalwart:jmap only among the account's capabilities;
 - a create gets the server's defaults for what it leaves out, objects included,
-  and is refused for a missing name or domain, a key the object doesn't have, a
-  name or an address that is taken, or a password that is too short;
+  and is answered with the new id alone; it is refused for a missing name or
+  domain, a key the object doesn't have, a name or an address that is taken, or
+  a password that is too short;
 - a /get sends only the properties it asks for (ignoring those it doesn't know),
   and `@type` then only when asked; secrets come back masked;
 - a singleton is read only by its id, "singleton";
@@ -45,14 +46,14 @@ from aiohttp.test_utils import TestServer
 
 type JSON = dict[str, Any]
 
-IMITATES = "1.3"
+IMITATES = "0.16"
 """
 The line of Stalwart releases whose answers these are.
 
 The shapes below, their defaults and `ECHOES_DEFAULTS` are what differs from one
 line to the next: bindings generated for another line need them recorded again.
 """
-ECHOES_DEFAULTS = True
+ECHOES_DEFAULTS = False
 """Whether a create is answered with what the server set, or with the id alone."""
 
 PLAN = Path(__file__).with_name("plan.json")
@@ -101,21 +102,20 @@ def _shape(properties: str, required: tuple[str, ...], defaults: JSON) -> Shape:
 
 
 DOMAIN = _shape(
-    "aliases allowRelaying allowScimProvisioning branding catchAllAddress "
+    "aliases allowRelaying allowScimProvisioning catchAllAddress "
     "certificateManagement createdAt description directoryId dkimManagement "
-    "dnsManagement dnsZoneFile enable memberTenantId name publicHostname "
+    "dnsManagement dnsZoneFile isEnabled logo memberTenantId name "
     "reportAddressUri subAddressing",
     ("name",),
     {
         "aliases": {},
-        "enable": True,
+        "isEnabled": True,
         "createdAt": CREATED_AT,
         "description": None,
         "certificateManagement": {"@type": "Manual"},
         "dkimManagement": {
             "algorithms": {"Dkim1Ed25519Sha256": True, "Dkim1RsaSha256": True},
             "selectorTemplate": "v{version}-{algorithm}-{date-%Y%m%d}",
-            "rsaKeySize": "rsa2048",
             "rotateAfter": 7_776_000_000,
             "retireAfter": 604_800_000,
             "deleteAfter": 2_592_000_000,
@@ -128,28 +128,8 @@ DOMAIN = _shape(
         "subAddressing": {"@type": "Enabled"},
         "allowRelaying": False,
         "reportAddressUri": "mailto:postmaster",
-        "publicHostname": None,
         "allowScimProvisioning": False,
-        "branding": {
-            **dict.fromkeys(
-                [
-                    "displayName",
-                    "logo",
-                    "logoDark",
-                    "icon",
-                    "accentColor",
-                    "accentColorDark",
-                    "font",
-                    "corners",
-                    "colorScheme",
-                    "footerText",
-                    "cookieNotice",
-                    "hidePoweredBy",
-                ]
-            ),
-            "links": {},
-            "translations": {},
-        },
+        "logo": None,
     },
 )
 ACCOUNT_DEFAULTS: JSON = {
@@ -235,9 +215,8 @@ SETTINGS: JSON = {
     "defaultDomainId": None,
     "defaultCertificateId": None,
     "maxConnections": 8192,
-    "maxBufferedMemory": None,
+    "threadPoolSize": None,
     "proxyTrustedNetworks": {},
-    "tenantTrustedDestinations": {},
     "mailExchangers": {"0": {"hostname": None, "priority": 10}},
     "services": {
         service: {"hostname": None, "cleartext": False}
@@ -255,7 +234,6 @@ SETTINGS: JSON = {
         )
     },
     "providerInfo": {},
-    "includeSecrets": False,
 }
 """The system settings, the one singleton the fake keeps."""
 
@@ -560,11 +538,6 @@ class FakeStalwart:
         }
 
     def _set(self, kind: str, args: JSON) -> JSON:
-        if args.get("create") and kind in SERVER_MADE:
-            raise MethodError(
-                kind="forbidden",
-                description="You are not authorized to create objects of this type",
-            )
         created: JSON = {}
         not_created: JSON = {}
         updated: JSON = {}
@@ -603,6 +576,11 @@ class FakeStalwart:
 
     def _create(self, kind: str, given: JSON) -> JSON:
         """Make an object of `given`; return what the server set, and its id."""
+        if kind in SERVER_MADE:
+            raise SetError(
+                kind="forbidden",
+                details={"description": "Queued messages cannot be created"},
+            )
         shapes = SHAPES[kind]
         tag = cast("str | None", given.get("@type"))
         shape = shapes.get(tag)

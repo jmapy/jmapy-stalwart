@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -17,15 +17,25 @@ from jmapy.orm import (
 
 
 class MaskedEmail(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
-    """Defines a masked email address for privacy protection."""
+    """
+    Defines a masked email address for privacy protection.
+
+    Enterprise feature.
+    """
 
     __data_type_name__: ClassVar[str] = "x:MaskedEmail"
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
+    account_id: Reference[Self, ID] = Reference(ID)
+    """
+    Identifier for the account this masked email address belongs to.
+
+    It can't be changed once the object is created.
+    """
     description: NullReference[Self, str] = NullReference(str, default=None)
     """Description of the masked email address."""
-    enable: Reference[Self, bool] = Reference(bool, default=True)
+    enabled: Reference[Self, bool] = Reference(bool, default=True)
     """Whether this masked email address is enabled."""
     expires_at: NullReference[Self, UTCDate] = NullReference(UTCDate, default=None)
     """
@@ -67,7 +77,5 @@ class MaskedEmail(GettableData, SettableData, QueryableData, DataType):  # pyrig
     """
     email: Reference[Self, str] = Reference(str, init=False)
     """The masked email address."""
-    account_id: Reference[Self, ID] = Reference(ID, init=False)
-    """Identifier for the account this masked email address belongs to."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """The date-time the email address was created."""

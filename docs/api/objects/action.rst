@@ -7,7 +7,7 @@ Action
    * - In the API
      - ``x:Action``
    * - Methods
-     - ``Action.set``
+     - ``Action.get``, ``Action.set``, ``Action.query``
    * - In the WebUI
      - Management › Actions
    * - Stalwart's reference
@@ -17,12 +17,12 @@ Action
 
 .. automodule:: jmapy.capability.stalwart.action
    :members:
-   :exclude-members: Action, ReloadSettingsResult, ActionReloadTlsCertificates, ActionReloadLookupStores, ActionReloadBlockedIps, ActionUpdateApps, DmarcTroubleshoot, SpamClassify, ActionInvalidateCaches, ActionInvalidateNegativeCaches, ActionPauseMtaQueue, ActionResumeMtaQueue
+   :exclude-members: Action, ActionReloadSettings, ActionReloadTlsCertificates, ActionReloadLookupStores, ActionReloadBlockedIps, ActionUpdateApps, DmarcTroubleshoot, SpamClassify, ActionInvalidateCaches, ActionInvalidateNegativeCaches, ActionPauseMtaQueue, ActionResumeMtaQueue
 
    .. autoclass:: Action
       :members:
 
-   .. autoclass:: ReloadSettingsResult
+   .. autoclass:: ActionReloadSettings
       :members:
 
    .. autoclass:: ActionReloadTlsCertificates

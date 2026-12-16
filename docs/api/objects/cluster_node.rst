@@ -7,7 +7,7 @@ ClusterNode
    * - In the API
      - ``x:ClusterNode``
    * - Methods
-     - ``ClusterNode.get``, ``ClusterNode.query``
+     - ``ClusterNode.get``, ``ClusterNode.set``, ``ClusterNode.query``
    * - In the WebUI
      - Management › Cluster
    * - Stalwart's reference

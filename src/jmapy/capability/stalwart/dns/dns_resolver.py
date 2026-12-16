@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -58,11 +58,8 @@ class DnsResolverCommon(DataType):
     """
     Number of times a resolution request will be retried before it is considered failed.
     """
-    max_concurrent_requests: Reference[Self, int] = Reference(int, default=2)
-    """
-    Maximum number of name servers queried in parallel for each lookup (0 or 1 queries
-    them one at a time).
-    """
+    concurrency: Reference[Self, int] = Reference(int, default=2)
+    """Number of concurrent resolution requests that can be made at the same time."""
     timeout: Reference[Self, int] = Reference(int, default=5000)
     """
     Time after which a resolution request will be timed out if no response is received.
@@ -97,11 +94,8 @@ class DnsResolverTls(DataType):
     """
     Number of times a resolution request will be retried before it is considered failed.
     """
-    max_concurrent_requests: Reference[Self, int] = Reference(int, default=2)
-    """
-    Maximum number of name servers queried in parallel for each lookup (0 or 1 queries
-    them one at a time).
-    """
+    concurrency: Reference[Self, int] = Reference(int, default=2)
+    """Number of concurrent resolution requests that can be made at the same time."""
     timeout: Reference[Self, int] = Reference(int, default=5000)
     """
     Time after which a resolution request will be timed out if no response is received.
@@ -149,11 +143,8 @@ class DnsResolverCustom(DataType):
     """
     Number of times a resolution request will be retried before it is considered failed.
     """
-    max_concurrent_requests: Reference[Self, int] = Reference(int, default=2)
-    """
-    Maximum number of name servers queried in parallel for each lookup (0 or 1 queries
-    them one at a time).
-    """
+    concurrency: Reference[Self, int] = Reference(int, default=2)
+    """Number of concurrent resolution requests that can be made at the same time."""
     timeout: Reference[Self, int] = Reference(int, default=5000)
     """
     Time after which a resolution request will be timed out if no response is received.
@@ -192,11 +183,8 @@ class DnsResolver(GettableData, SettableData, DataType):  # pyright: ignore[repo
     """
     Number of times a resolution request will be retried before it is considered failed.
     """
-    max_concurrent_requests: Reference[Self, int] = Reference(int, init=False)
-    """
-    Maximum number of name servers queried in parallel for each lookup (0 or 1 queries
-    them one at a time).
-    """
+    concurrency: Reference[Self, int] = Reference(int, init=False)
+    """Number of concurrent resolution requests that can be made at the same time."""
     timeout: Reference[Self, int] = Reference(int, init=False)
     """
     Time after which a resolution request will be timed out if no response is received.

@@ -1,23 +1,8 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
-from jmapy.capability.stalwart.spam.spam_ai import (
-    SpamAi,
-    SpamAiCategory,
-    SpamAiDisable,
-    SpamAiLearn,
-    SpamAiLearnDisable,
-    SpamAiLearnProperties,
-    SpamAiMode,
-    SpamAiProperties,
-    SpamAiSignal,
-    SpamAiTier,
-    SpamAiVariant,
-    SpamAiWebSearch,
-    SpamAiWebSearchDisable,
-)
 from jmapy.capability.stalwart.spam.spam_classifier import (
     FtrlParameters,
     ModelSize,
@@ -40,6 +25,12 @@ from jmapy.capability.stalwart.spam.spam_dnsbl_server import (
 )
 from jmapy.capability.stalwart.spam.spam_dnsbl_settings import SpamDnsblSettings
 from jmapy.capability.stalwart.spam.spam_file_extension import SpamFileExtension
+from jmapy.capability.stalwart.spam.spam_llm import (
+    SpamLlm,
+    SpamLlmDisable,
+    SpamLlmProperties,
+    SpamLlmVariant,
+)
 from jmapy.capability.stalwart.spam.spam_pyzor import SpamPyzor
 from jmapy.capability.stalwart.spam.spam_rule import (
     SpamRule,
@@ -64,19 +55,6 @@ from jmapy.capability.stalwart.spam.spam_training_sample import SpamTrainingSamp
 __all__ = [
     "FtrlParameters",
     "ModelSize",
-    "SpamAi",
-    "SpamAiCategory",
-    "SpamAiDisable",
-    "SpamAiLearn",
-    "SpamAiLearnDisable",
-    "SpamAiLearnProperties",
-    "SpamAiMode",
-    "SpamAiProperties",
-    "SpamAiSignal",
-    "SpamAiTier",
-    "SpamAiVariant",
-    "SpamAiWebSearch",
-    "SpamAiWebSearchDisable",
     "SpamClassifier",
     "SpamClassifierFtrlCcfh",
     "SpamClassifierFtrlFh",
@@ -93,6 +71,10 @@ __all__ = [
     "SpamDnsblServerVariant",
     "SpamDnsblSettings",
     "SpamFileExtension",
+    "SpamLlm",
+    "SpamLlmDisable",
+    "SpamLlmProperties",
+    "SpamLlmVariant",
     "SpamPyzor",
     "SpamRule",
     "SpamRuleAny",

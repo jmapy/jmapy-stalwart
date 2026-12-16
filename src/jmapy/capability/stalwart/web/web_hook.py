@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -33,13 +33,10 @@ class WebHook(GettableData, SettableData, QueryableData, DataType):  # pyright: 
     )
     """The HMAC key used to sign the webhook request body to prevent tampering."""
     allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether to allow invalid SSL certificates."""
-    enable: Reference[Self, bool] = Reference(bool, default=True)
-    """Enable or disable the webhook."""
-    level: Reference[Self, TracingLevel | str] = Reference(
-        TracingLevel | str, default=TracingLevel.INFO
-    )
-    """The minimum level of the events sent to the webhook."""
+    """
+    Whether Stalwart should connect to a webhook endpoint that has an invalid TLS
+    certificate.
+    """
     http_auth: Reference[Self, HttpAuth] = Reference(HttpAuth, default=...)
     """The type of HTTP authentication to use."""
     throttle: Reference[Self, int] = Reference(int, default=1000)
@@ -51,7 +48,7 @@ class WebHook(GettableData, SettableData, QueryableData, DataType):  # pyright: 
     """
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """
-    Timeout for HTTP requests.
+    Maximum amount of time that Stalwart will wait for a response from this webhook.
 
     In milliseconds.
     """
@@ -61,10 +58,16 @@ class WebHook(GettableData, SettableData, QueryableData, DataType):  # pyright: 
 
     In milliseconds.
     """
-    lossy: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether to drop events if there is backlog."""
     http_headers: DictReference[Self, str, str] = DictReference(str, str, default=...)
     """Additional headers to include in HTTP requests."""
+    enable: Reference[Self, bool] = Reference(bool, default=True)
+    """Enable or disable the tracer."""
+    level: Reference[Self, TracingLevel | str] = Reference(
+        TracingLevel | str, default=TracingLevel.INFO
+    )
+    """The logging level for this tracer."""
+    lossy: Reference[Self, bool] = Reference(bool, default=...)
+    """Whether to drop log entries if there is backlog."""
     events_policy: Reference[Self, EventPolicy | str] = Reference(
         EventPolicy | str, default=EventPolicy.EXCLUDE
     )

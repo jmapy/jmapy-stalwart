@@ -11,7 +11,7 @@ Email
    * - Kind
      - A singleton: one object, whose id is ``singleton``
    * - In the WebUI
-     - Settings › Email › Storage, Defaults, Limits
+     - Settings › Email › Storage, Defaults, Limits, Encryption
    * - Stalwart's reference
      - `Email <https://stalw.art/docs/ref/object/email/>`__
    * - Import

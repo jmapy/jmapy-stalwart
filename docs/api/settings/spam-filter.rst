@@ -15,8 +15,8 @@ The objects under Settings › Spam Filter in Stalwart's WebUI.
    * - :doc:`SpamClassifier <../objects/spam_classifier>`
      - Configures the spam classifier model, training parameters, and auto-learning settings.
      - ``get``, ``set``
-   * - :doc:`SpamAi <../objects/spam_ai>`
-     - Configures the AI spam classifier. Spam rules whose condition references an AI\_ tag, directly or through a tag emitted by another such rule, run after the classifier; all other rules run before it. Rules that build tag names dynamically are not detected. *Enterprise.*
+   * - :doc:`SpamLlm <../objects/spam_llm>`
+     - Configures the LLM-based spam classifier. *Enterprise.*
      - ``get``, ``set``
    * - :doc:`SpamPyzor <../objects/spam_pyzor>`
      - Configures the Pyzor collaborative spam detection service.
@@ -45,7 +45,7 @@ The objects under Settings › Spam Filter in Stalwart's WebUI.
 
    ../objects/spam_settings
    ../objects/spam_classifier
-   ../objects/spam_ai
+   ../objects/spam_llm
    ../objects/spam_pyzor
    ../objects/spam_rule
    ../objects/spam_tag

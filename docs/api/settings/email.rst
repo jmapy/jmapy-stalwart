@@ -10,7 +10,7 @@ The objects under Settings › Email in Stalwart's WebUI.
      - What it is
      - Methods
    * - :doc:`Email <../objects/email>`
-     - Configures email message limits, compression, and default folder settings.
+     - Configures email message limits, encryption, compression, and default folder settings.
      - ``get``, ``set``
 
 .. toctree::

@@ -11,7 +11,7 @@ CalendarScheduling
    * - Kind
      - A singleton: one object, whose id is ``singleton``
    * - In the WebUI
-     - Settings › Calendar & Contacts › Scheduling, Booking Pages, Group Polls, Public Pages
+     - Settings › Calendar & Contacts › Scheduling
    * - Stalwart's reference
      - `CalendarScheduling <https://stalw.art/docs/ref/object/calendar-scheduling/>`__
    * - Import

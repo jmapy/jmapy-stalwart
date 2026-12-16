@@ -1,13 +1,20 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import Annotated, ClassVar, Literal, Self
 
 from jmapy.models import ID, UTCDate
-from jmapy.orm import DataType, DictReference, GettableData, QueryableData, Reference
+from jmapy.orm import (
+    DataType,
+    DictReference,
+    GettableData,
+    QueryableData,
+    Reference,
+    SettableData,
+)
 from jmapy.orm.filtering import FilterCondition
 from pydantic import Tag
 
@@ -119,7 +126,7 @@ class Key(StrEnum):
     STRICT = "strict"
     """Strict mode."""
     TLS = "tls"
-    """TLS enabled."""
+    """TLS version."""
     TO = "to"
     """To address."""
     TOTAL = "total"
@@ -148,70 +155,6 @@ class Key(StrEnum):
     """Version."""
     QUEUE_NAME = "queueName"
     """Queue name."""
-    NAME = "name"
-    """Name."""
-    OBJECT_TYPE = "objectType"
-    """Object type."""
-    PROPERTY = "property"
-    """Property."""
-    NODE_ID = "nodeId"
-    """Node ID."""
-    REMOTE_NODE_ID = "remoteNodeId"
-    """Remote node ID."""
-    TASK_ID = "taskId"
-    """Task ID."""
-    PARTITION = "partition"
-    """Partition."""
-    INDEX = "index"
-    """Index."""
-    ATTEMPT = "attempt"
-    """Attempt."""
-    USED = "used"
-    """Used."""
-    PERIOD = "period"
-    """Period."""
-    RETRY_AFTER = "retryAfter"
-    """Retry after."""
-    COMMAND = "command"
-    """Command."""
-    TAG = "tag"
-    """Protocol tag."""
-    ADDRESS = "address"
-    """Address."""
-    IP = "ip"
-    """IP address."""
-    HEADERS = "headers"
-    """Headers."""
-    QUERY = "query"
-    """Query."""
-    CIPHER = "cipher"
-    """Cipher suite."""
-    RESOURCE_UID = "resourceUid"
-    """Resource UID."""
-    SCRIPT = "script"
-    """Script."""
-    MODEL = "model"
-    """Model."""
-    INPUT_TOKENS = "inputTokens"
-    """Input tokens."""
-    OUTPUT_TOKENS = "outputTokens"
-    """Output tokens."""
-    CACHED_TOKENS = "cachedTokens"
-    """Cached tokens."""
-    FINISH_REASON = "finishReason"
-    """Finish reason."""
-    CATEGORY = "category"
-    """Category."""
-    PROBABILITY = "probability"
-    """Probability."""
-    CONFIDENCE = "confidence"
-    """Confidence."""
-    TIER = "tier"
-    """Tier."""
-    FINGERPRINT = "fingerprint"
-    """Fingerprint."""
-    SUBJECT = "subject"
-    """Subject."""
 
 
 type TraceValue = Annotated[
@@ -297,14 +240,14 @@ class TraceValueUTCDateTime(DataType):
 
 
 class TraceValueDuration(DataType):
-    """Duration value in milliseconds."""
+    """Duration value in seconds."""
 
     data_type: Reference[Self, Literal["Duration"]] = Reference(
         Literal["Duration"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
     value: Reference[Self, int] = Reference(int, default=0)
-    """Duration value in milliseconds."""
+    """Duration value in seconds."""
 
 
 class TraceValueIpAddr(DataType):
@@ -345,7 +288,7 @@ class TraceEvent(DataType):
     """List of key-value pairs associated with the trace entry."""
 
 
-class Trace(GettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
+class Trace(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """
     Stores a message delivery trace with associated events.
 

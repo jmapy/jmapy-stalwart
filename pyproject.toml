@@ -2,7 +2,7 @@
 name = "jmapy-stalwart"
 # The version of Stalwart the bindings were generated for: `python -m build.main`
 # sets it. See "Versions" in the README.
-version = "1.3.0"
+version = "0.16.27"
 description = "Stalwart management API (urn:stalwart:jmap) capability for the jmapy client"
 readme = "README.md"
 license = "MIT"

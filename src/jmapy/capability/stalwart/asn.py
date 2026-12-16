@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Self, cast, override
@@ -58,9 +58,7 @@ class AsnResource(DataType):
     """URLs to fetch CSV file containing the IP to ASN mappings."""
     geo_urls: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
     """URLs to fetch CSV file containing the IP to country code mappings."""
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether to allow invalid SSL certificates."""
-    refresh_interval: Reference[Self, int] = Reference(int, default=86400000)
+    expires: Reference[Self, int] = Reference(int, default=86400000)
     """
     How often to refresh the ASN/Geo data.
 

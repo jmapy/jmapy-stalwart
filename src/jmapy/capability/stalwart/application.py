@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -28,7 +28,7 @@ class Application(GettableData, SettableData, QueryableData, DataType):  # pyrig
     """Override the URL to download application updates from."""
     description: Reference[Self, str] = Reference(str)
     """A short description of the web application."""
-    enable: Reference[Self, bool] = Reference(bool, default=True)
+    enabled: Reference[Self, bool] = Reference(bool, default=True)
     """Whether the application is enabled and should be served by the server."""
     url_prefix: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
     """
@@ -37,22 +37,13 @@ class Application(GettableData, SettableData, QueryableData, DataType):  # pyrig
     """
     oauth_client_id: NullReference[Self, str] = NullReference(str, default=None)
     """
-    Client identifier used when the domain is served by an external identity provider
-    that does not support OAuth Client ID Metadata Documents. It must match a client
-    registered with that provider. When the provider supports them, the application's
-    metadata document URL is used instead.
+    The OAuth client identifier that this application uses to start the authorization
+    flow. Only required when the domain is served by an external identity provider, in
+    which case it must match a client registered with that provider.
     """
-    oauth_scopes: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
+    auto_update_frequency: Reference[Self, int] = Reference(int, default=7776000000)
     """
-    Additional OAuth scopes the application requests when signing in, appended to the
-    ones it requests by default. Used with an external identity provider that releases a
-    claim, such as the one named in the OIDC directory's username claim, only with a
-    scope of its own.
-    """
-    auto_update_interval: Reference[Self, int] = Reference(int, default=7776000000)
-    """
-    How long a downloaded application bundle is kept in the blob store. Once it expires,
-    the bundle is downloaded again the next time the application is loaded.
+    Frequency to check for application updates.
 
     In milliseconds.
     """

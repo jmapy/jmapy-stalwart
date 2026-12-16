@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from jmapy.capability.stalwart.dns.dns_resolver import (
     DnsCustomResolver,
@@ -12,7 +12,11 @@ from jmapy.capability.stalwart.dns.dns_resolver import (
     DnsResolverTls,
     DnsResolverVariant,
 )
-from jmapy.capability.stalwart.dns.dns_server import DnsServer, DnsServerVariant
+from jmapy.capability.stalwart.dns.dns_server import (
+    DnsServer,
+    DnsServerDeprecated1,
+    DnsServerVariant,
+)
 
 __all__ = [
     "DnsCustomResolver",
@@ -23,5 +27,6 @@ __all__ = [
     "DnsResolverTls",
     "DnsResolverVariant",
     "DnsServer",
+    "DnsServerDeprecated1",
     "DnsServerVariant",
 ]

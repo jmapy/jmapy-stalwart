@@ -9,7 +9,7 @@ Account
    * - Methods
      - ``Account.get``, ``Account.set``, ``Account.query``
    * - In the WebUI
-     - Management › Directory › Accounts, Groups, Resources
+     - Management › Directory › Accounts, Groups
    * - Stalwart's reference
      - `Account <https://stalw.art/docs/ref/object/account/>`__
    * - Import
@@ -17,7 +17,7 @@ Account
 
 .. automodule:: jmapy.capability.stalwart.account.account
    :members:
-   :exclude-members: Account, UserAccount, GroupAccount, ResourceAccount
+   :exclude-members: Account, UserAccount, GroupAccount
 
    .. autoclass:: Account
       :members:
@@ -26,7 +26,4 @@ Account
       :members:
 
    .. autoclass:: GroupAccount
-      :members:
-
-   .. autoclass:: ResourceAccount
       :members:

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -23,7 +23,8 @@ class Role(GettableData, SettableData, QueryableData, DataType):  # pyright: ign
     """
     The `x:Role` object.
 
-    Defines a named set of permissions that can be assigned to accounts and groups.
+    Defines a named set of permissions that can be assigned to accounts, groups, or
+    tenants.
     """
 
     __data_type_name__: ClassVar[str] = "x:Role"
@@ -33,11 +34,7 @@ class Role(GettableData, SettableData, QueryableData, DataType):  # pyright: ign
     description: Reference[Self, str] = Reference(str)
     """Description of the role."""
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this role belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this role belongs to."""
     role_ids: DictReference[Self, ID, bool] = DictReference(ID, bool, default=...)
     """List of roles this role extends."""
     enabled_permissions: DictReference[Self, Permission | str, bool] = DictReference(

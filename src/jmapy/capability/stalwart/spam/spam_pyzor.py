@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -27,10 +27,10 @@ class SpamPyzor(GettableData, SettableData, DataType):  # pyright: ignore[report
 
     In milliseconds.
     """
-    enable: Reference[Self, bool] = Reference(bool, default=...)
+    enable: Reference[Self, bool] = Reference(bool, default=True)
     """
     Whether to enable the Pyzor classifier. Pyzor is a collaborative, networked system
-    to detect and report spam. Disabled by default.
+    to detect and report spam.
     """
     block_count: Reference[Self, int] = Reference(int, default=5)
     """The number of times the hash appears in the Pyzor blocklist."""

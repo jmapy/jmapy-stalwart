@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Self, cast, override
@@ -100,12 +100,12 @@ class MeilisearchStore(DataType):
 
     In milliseconds.
     """
-    max_polls: Reference[Self, int] = Reference(int, default=120)
-    """Maximum number of task status polls before giving up."""
+    max_retries: Reference[Self, int] = Reference(int, default=120)
+    """Number of times to poll for task status before giving up."""
     fail_on_timeout: Reference[Self, bool] = Reference(bool, default=True)
     """
-    Whether to fail the operation if the task does not complete within the maximum
-    number of polls.
+    Whether to fail the operation if the task does not complete within the polling
+    retries.
     """
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """

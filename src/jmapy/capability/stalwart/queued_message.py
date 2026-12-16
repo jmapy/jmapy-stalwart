@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import Annotated, ClassVar, Literal, Self
@@ -41,12 +41,6 @@ class DeliveryErrorType(StrEnum):
     """Delivery delayed due to connection limits."""
     IO = "io"
     """Network I/O error occurred."""
-    ENCRYPTION_ERROR = "encryptionError"
-    """
-    The encryption gateway rejected the recipient: no usable key where encryption is
-    required, a policy that could not be evaluated, or a message that could not be
-    encrypted.
-    """
 
 
 class MessageFlag(StrEnum):
@@ -202,10 +196,7 @@ class QueuedMessage(GettableData, SettableData, QueryableData, DataType):  # pyr
     next_retry: NullReference[Self, UTCDate] = NullReference(UTCDate, default=None)
     """When the next delivery attempt is scheduled."""
     priority: Reference[Self, int] = Reference(int, default=0)
-    """
-    Message priority from the MT-PRIORITY parameter (RFC 6710); higher values mean
-    higher priority.
-    """
+    """Message priority (lower values = higher priority)."""
     env_id: NullReference[Self, str] = NullReference(str, default=None)
     """SMTP ENVID parameter for delivery status notifications."""
     return_path: Reference[Self, str] = Reference(str, init=False)

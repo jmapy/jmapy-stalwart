@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import Annotated, Literal, Self
 
@@ -20,25 +20,16 @@ from jmapy.capability.stalwart.enums import (
     DmarcPolicyOverride,
     DmarcResult,
     FailureReportingOption,
-    FoundationDbProtocol,
-    HeaderProtection,
     IpProtocol,
-    KeepStreamMode,
-    Locale,
-    OidcIntrospectionAuth,
-    OidcOpaqueTokenValidation,
-    OidcUnscopedTokenPolicy,
     OvhEndpoint,
     Permission,
     PostgreSqlRecyclingMethod,
-    PublicLinkKind,
     RedisProtocol,
     SpfAuthResult,
     SpfDomainScope,
     TlsPolicyType,
     TlsResultType,
     TsigAlgorithm,
-    Weekday,
 )
 
 type Permissions = Annotated[
@@ -51,7 +42,10 @@ type Permissions = Annotated[
 
 type EncryptionAtRest = Annotated[
     Annotated[EncryptionAtRestDisabled, Tag("Disabled")]
-    | Annotated[EncryptionSettings, Tag("Enabled")],
+    | Annotated[EncryptionSettings, Tag("Aes128")]
+    | Annotated[EncryptionSettings, Tag("Aes256")]
+    | Annotated[EncryptionSettings, Tag("Aes256Gcm")]
+    | Annotated[EncryptionSettings, Tag("ChaCha20Poly1305")],
     BY_TYPE,
 ]
 
@@ -66,15 +60,6 @@ type CredentialPermissions = Annotated[
     Annotated[CredentialPermissionsInherit, Tag("Inherit")]
     | Annotated[CredentialPermissionsList, Tag("Disable")]
     | Annotated[CredentialPermissionsList, Tag("Replace")],
-    BY_TYPE,
-]
-
-
-type SecretKeyOptional = Annotated[
-    Annotated[SecretKeyOptionalNone, Tag("None")]
-    | Annotated[SecretKeyValue, Tag("Value")]
-    | Annotated[SecretKeyEnvironmentVariable, Tag("EnvironmentVariable")]
-    | Annotated[SecretKeyFile, Tag("File")],
     BY_TYPE,
 ]
 
@@ -95,116 +80,11 @@ type SecretKey = Annotated[
 ]
 
 
-type S3StoreRegion = Annotated[
-    Annotated[S3StoreRegionUsEast1, Tag("UsEast1")]
-    | Annotated[S3StoreRegionUsEast2, Tag("UsEast2")]
-    | Annotated[S3StoreRegionUsWest1, Tag("UsWest1")]
-    | Annotated[S3StoreRegionUsWest2, Tag("UsWest2")]
-    | Annotated[S3StoreRegionCaCentral1, Tag("CaCentral1")]
-    | Annotated[S3StoreRegionAfSouth1, Tag("AfSouth1")]
-    | Annotated[S3StoreRegionApEast1, Tag("ApEast1")]
-    | Annotated[S3StoreRegionApSouth1, Tag("ApSouth1")]
-    | Annotated[S3StoreRegionApNortheast1, Tag("ApNortheast1")]
-    | Annotated[S3StoreRegionApNortheast2, Tag("ApNortheast2")]
-    | Annotated[S3StoreRegionApNortheast3, Tag("ApNortheast3")]
-    | Annotated[S3StoreRegionApSoutheast1, Tag("ApSoutheast1")]
-    | Annotated[S3StoreRegionApSoutheast2, Tag("ApSoutheast2")]
-    | Annotated[S3StoreRegionCnNorth1, Tag("CnNorth1")]
-    | Annotated[S3StoreRegionCnNorthwest1, Tag("CnNorthwest1")]
-    | Annotated[S3StoreRegionEuNorth1, Tag("EuNorth1")]
-    | Annotated[S3StoreRegionEuCentral1, Tag("EuCentral1")]
-    | Annotated[S3StoreRegionEuCentral2, Tag("EuCentral2")]
-    | Annotated[S3StoreRegionEuWest1, Tag("EuWest1")]
-    | Annotated[S3StoreRegionEuWest2, Tag("EuWest2")]
-    | Annotated[S3StoreRegionEuWest3, Tag("EuWest3")]
-    | Annotated[S3StoreRegionIlCentral1, Tag("IlCentral1")]
-    | Annotated[S3StoreRegionMeSouth1, Tag("MeSouth1")]
-    | Annotated[S3StoreRegionSaEast1, Tag("SaEast1")]
-    | Annotated[S3StoreRegionDoNyc3, Tag("DoNyc3")]
-    | Annotated[S3StoreRegionDoAms3, Tag("DoAms3")]
-    | Annotated[S3StoreRegionDoSgp1, Tag("DoSgp1")]
-    | Annotated[S3StoreRegionDoFra1, Tag("DoFra1")]
-    | Annotated[S3StoreRegionYandex, Tag("Yandex")]
-    | Annotated[S3StoreRegionWaUsEast1, Tag("WaUsEast1")]
-    | Annotated[S3StoreRegionWaUsEast2, Tag("WaUsEast2")]
-    | Annotated[S3StoreRegionWaUsCentral1, Tag("WaUsCentral1")]
-    | Annotated[S3StoreRegionWaUsWest1, Tag("WaUsWest1")]
-    | Annotated[S3StoreRegionWaCaCentral1, Tag("WaCaCentral1")]
-    | Annotated[S3StoreRegionWaEuCentral1, Tag("WaEuCentral1")]
-    | Annotated[S3StoreRegionWaEuCentral2, Tag("WaEuCentral2")]
-    | Annotated[S3StoreRegionWaEuWest1, Tag("WaEuWest1")]
-    | Annotated[S3StoreRegionWaEuWest2, Tag("WaEuWest2")]
-    | Annotated[S3StoreRegionWaApNortheast1, Tag("WaApNortheast1")]
-    | Annotated[S3StoreRegionWaApNortheast2, Tag("WaApNortheast2")]
-    | Annotated[S3StoreRegionWaApSoutheast1, Tag("WaApSoutheast1")]
-    | Annotated[S3StoreRegionWaApSoutheast2, Tag("WaApSoutheast2")]
-    | Annotated[S3StoreCustomRegion, Tag("Custom")],
-    BY_TYPE,
-]
-
-
-type PublicStringOptional = Annotated[
-    Annotated[PublicStringOptionalNone, Tag("None")]
-    | Annotated[PublicStringValue, Tag("Value")]
+type SecretKeyOptional = Annotated[
+    Annotated[SecretKeyOptionalNone, Tag("None")]
+    | Annotated[SecretKeyValue, Tag("Value")]
     | Annotated[SecretKeyEnvironmentVariable, Tag("EnvironmentVariable")]
     | Annotated[SecretKeyFile, Tag("File")],
-    BY_TYPE,
-]
-
-
-type AzureAuth = Annotated[
-    Annotated[AzureAuthSharedKey, Tag("SharedKey")]
-    | Annotated[AzureAuthSasToken, Tag("SasToken")]
-    | Annotated[AzureAuthClientSecret, Tag("ClientSecret")]
-    | Annotated[AzureAuthManagedIdentity, Tag("ManagedIdentity")]
-    | Annotated[AzureAuthWorkloadIdentity, Tag("WorkloadIdentity")],
-    BY_TYPE,
-]
-
-
-type FoundationDbCluster = Annotated[
-    Annotated[FoundationDbClusterFile, Tag("File")]
-    | Annotated[FoundationDbClusterManual, Tag("Manual")],
-    BY_TYPE,
-]
-
-
-type FoundationDbTls = Annotated[
-    Annotated[FoundationDbTlsDefault, Tag("Default")]
-    | Annotated[FoundationDbTlsManual, Tag("Manual")],
-    BY_TYPE,
-]
-
-
-type TlsClientSettings = Annotated[
-    Annotated[TlsClientSettingsDefault, Tag("Default")]
-    | Annotated[TlsClientSettingsCustom, Tag("Custom")],
-    BY_TYPE,
-]
-
-
-type PublicTextOptional = Annotated[
-    Annotated[PublicTextOptionalNone, Tag("None")]
-    | Annotated[PublicTextValue, Tag("Text")]
-    | Annotated[SecretKeyEnvironmentVariable, Tag("EnvironmentVariable")]
-    | Annotated[SecretKeyFile, Tag("File")],
-    BY_TYPE,
-]
-
-
-type SecretTextOptional = Annotated[
-    Annotated[SecretTextOptionalNone, Tag("None")]
-    | Annotated[SecretTextValue, Tag("Text")]
-    | Annotated[SecretKeyEnvironmentVariable, Tag("EnvironmentVariable")]
-    | Annotated[SecretKeyFile, Tag("File")],
-    BY_TYPE,
-]
-
-
-type ConferenceSetting = Annotated[
-    Annotated[ConferenceSettingDefault, Tag("Default")]
-    | Annotated[ConferenceProvider, Tag("Provider")]
-    | Annotated[ConferenceLink, Tag("Link")],
     BY_TYPE,
 ]
 
@@ -233,16 +113,9 @@ type JokerAuth = Annotated[
 ]
 
 
-type KeepTls = Annotated[
-    Annotated[KeepTlsDisabled, Tag("Disabled")]
-    | Annotated[KeepTlsRawPublicKeys, Tag("RawPublicKeys")]
-    | Annotated[KeepTlsAuthority, Tag("Authority")],
-    BY_TYPE,
-]
-
-
-type PublicText = Annotated[
-    Annotated[PublicTextValue, Tag("Text")]
+type SecretTextOptional = Annotated[
+    Annotated[SecretTextOptionalNone, Tag("None")]
+    | Annotated[SecretTextValue, Tag("Text")]
     | Annotated[SecretKeyEnvironmentVariable, Tag("EnvironmentVariable")]
     | Annotated[SecretKeyFile, Tag("File")],
     BY_TYPE,
@@ -309,7 +182,7 @@ class EmailAlias(DataType):
     """Identifier for the domain of the email alias (the part after the @ symbol)."""
     description: NullReference[Self, str] = NullReference(str, default=None)
     """Description of the email alias."""
-    enable: Reference[Self, bool] = Reference(bool, default=True)
+    enabled: Reference[Self, bool] = Reference(bool, default=True)
     """Whether this email alias is enabled."""
 
 
@@ -323,21 +196,20 @@ class EncryptionAtRestDisabled(DataType):
 
 
 class EncryptionSettings(DataType):
-    """Enabled."""
+    """
+    A `EncryptionSettings`.
 
-    data_type: Reference[Self, Literal["Enabled"]] = Reference(
-        Literal["Enabled"], attr_name="@type", init=False
+    AES-128, AES-256, AES-256-GCM (S/MIME only) or ChaCha20-Poly1305 (S/MIME only).
+    """
+
+    data_type: Reference[
+        Self, Literal["Aes128", "Aes256", "Aes256Gcm", "ChaCha20Poly1305"]
+    ] = Reference(
+        Literal["Aes128", "Aes256", "Aes256Gcm", "ChaCha20Poly1305"], attr_name="@type"
     )
     """The variant this is, its `@type`."""
     public_key: Reference[Self, ID] = Reference(ID)
     """Public key used for encrypting emails."""
-    header_protection: Reference[Self, HeaderProtection | str] = Reference(
-        HeaderProtection | str, default=HeaderProtection.NO_CONFIDENTIALITY
-    )
-    """
-    Whether message headers are also protected inside the encrypted part (Subject hiding
-    is not available at rest).
-    """
     encrypt_on_append: Reference[Self, bool] = Reference(bool, default=...)
     """Whether to encrypt emails when they are appended to mailboxes."""
     allow_spam_training: Reference[Self, bool] = Reference(bool, default=...)
@@ -378,11 +250,11 @@ class CredentialPermissionsList(DataType):
     """List of permissions to assign."""
 
 
-class SecretKeyOptionalNone(DataType):
-    """No secret."""
+class HttpAuthUnauthenticated(DataType):
+    """Anonymous."""
 
-    data_type: Reference[Self, Literal["None"]] = Reference(
-        Literal["None"], attr_name="@type", init=False
+    data_type: Reference[Self, Literal["Unauthenticated"]] = Reference(
+        Literal["Unauthenticated"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
 
@@ -420,42 +292,6 @@ class SecretKeyFile(DataType):
     """File path to read the secret from."""
 
 
-class Rate(DataType):
-    count: Reference[Self, int] = Reference(int, default=0)
-    """Count."""
-    period: Reference[Self, int] = Reference(int, default=0)
-    """
-    Period.
-
-    In milliseconds.
-    """
-
-
-class ExpressionMatch(DataType):
-    if_: Reference[Self, str] = Reference(str)
-    """If condition."""
-    then: Reference[Self, str] = Reference(str)
-    """Then clause."""
-
-
-class Expression(DataType):
-    else_: Reference[Self, str] = Reference(str)
-    """Else condition."""
-    match_: DictReference[Self, str, ExpressionMatch] = DictReference(
-        str, ExpressionMatch, default=...
-    )
-    """List of conditions and their corresponding results."""
-
-
-class HttpAuthUnauthenticated(DataType):
-    """Anonymous."""
-
-    data_type: Reference[Self, Literal["Unauthenticated"]] = Reference(
-        Literal["Unauthenticated"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
 class HttpAuthBasic(DataType):
     """Basic Authentication."""
 
@@ -480,653 +316,58 @@ class HttpAuthBearer(DataType):
     """Bearer token for HTTP Bearer Authentication."""
 
 
-class S3StoreRegionUsEast1(DataType):
-    """us-east-1."""
+class ExpressionMatch(DataType):
+    if_: Reference[Self, str] = Reference(str)
+    """If condition."""
+    then: Reference[Self, str] = Reference(str)
+    """Then clause."""
 
-    data_type: Reference[Self, Literal["UsEast1"]] = Reference(
-        Literal["UsEast1"], attr_name="@type", init=False
+
+class Expression(DataType):
+    else_: Reference[Self, str] = Reference(str)
+    """Else condition."""
+    match_: DictReference[Self, str, ExpressionMatch] = DictReference(
+        str, ExpressionMatch, default=...
+    )
+    """List of conditions and their corresponding results."""
+
+
+class FoundationDbStore(DataType):
+    """FoundationDB."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["FoundationDb"]] = Reference(
+        Literal["FoundationDb"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-
-
-class S3StoreRegionUsEast2(DataType):
-    """us-east-2."""
-
-    data_type: Reference[Self, Literal["UsEast2"]] = Reference(
-        Literal["UsEast2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionUsWest1(DataType):
-    """us-west-1."""
-
-    data_type: Reference[Self, Literal["UsWest1"]] = Reference(
-        Literal["UsWest1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionUsWest2(DataType):
-    """us-west-2."""
-
-    data_type: Reference[Self, Literal["UsWest2"]] = Reference(
-        Literal["UsWest2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionCaCentral1(DataType):
-    """ca-central-1."""
-
-    data_type: Reference[Self, Literal["CaCentral1"]] = Reference(
-        Literal["CaCentral1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionAfSouth1(DataType):
-    """af-south-1."""
-
-    data_type: Reference[Self, Literal["AfSouth1"]] = Reference(
-        Literal["AfSouth1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionApEast1(DataType):
-    """ap-east-1."""
-
-    data_type: Reference[Self, Literal["ApEast1"]] = Reference(
-        Literal["ApEast1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionApSouth1(DataType):
-    """ap-south-1."""
-
-    data_type: Reference[Self, Literal["ApSouth1"]] = Reference(
-        Literal["ApSouth1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionApNortheast1(DataType):
-    """ap-northeast-1."""
-
-    data_type: Reference[Self, Literal["ApNortheast1"]] = Reference(
-        Literal["ApNortheast1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionApNortheast2(DataType):
-    """ap-northeast-2."""
-
-    data_type: Reference[Self, Literal["ApNortheast2"]] = Reference(
-        Literal["ApNortheast2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionApNortheast3(DataType):
-    """ap-northeast-3."""
-
-    data_type: Reference[Self, Literal["ApNortheast3"]] = Reference(
-        Literal["ApNortheast3"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionApSoutheast1(DataType):
-    """ap-southeast-1."""
-
-    data_type: Reference[Self, Literal["ApSoutheast1"]] = Reference(
-        Literal["ApSoutheast1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionApSoutheast2(DataType):
-    """ap-southeast-2."""
-
-    data_type: Reference[Self, Literal["ApSoutheast2"]] = Reference(
-        Literal["ApSoutheast2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionCnNorth1(DataType):
-    """cn-north-1."""
-
-    data_type: Reference[Self, Literal["CnNorth1"]] = Reference(
-        Literal["CnNorth1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionCnNorthwest1(DataType):
-    """cn-northwest-1."""
-
-    data_type: Reference[Self, Literal["CnNorthwest1"]] = Reference(
-        Literal["CnNorthwest1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionEuNorth1(DataType):
-    """eu-north-1."""
-
-    data_type: Reference[Self, Literal["EuNorth1"]] = Reference(
-        Literal["EuNorth1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionEuCentral1(DataType):
-    """eu-central-1."""
-
-    data_type: Reference[Self, Literal["EuCentral1"]] = Reference(
-        Literal["EuCentral1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionEuCentral2(DataType):
-    """eu-central-2."""
-
-    data_type: Reference[Self, Literal["EuCentral2"]] = Reference(
-        Literal["EuCentral2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionEuWest1(DataType):
-    """eu-west-1."""
-
-    data_type: Reference[Self, Literal["EuWest1"]] = Reference(
-        Literal["EuWest1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionEuWest2(DataType):
-    """eu-west-2."""
-
-    data_type: Reference[Self, Literal["EuWest2"]] = Reference(
-        Literal["EuWest2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionEuWest3(DataType):
-    """eu-west-3."""
-
-    data_type: Reference[Self, Literal["EuWest3"]] = Reference(
-        Literal["EuWest3"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionIlCentral1(DataType):
-    """il-central-1."""
-
-    data_type: Reference[Self, Literal["IlCentral1"]] = Reference(
-        Literal["IlCentral1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionMeSouth1(DataType):
-    """me-south-1."""
-
-    data_type: Reference[Self, Literal["MeSouth1"]] = Reference(
-        Literal["MeSouth1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionSaEast1(DataType):
-    """sa-east-1."""
-
-    data_type: Reference[Self, Literal["SaEast1"]] = Reference(
-        Literal["SaEast1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionDoNyc3(DataType):
-    """Digital Ocean nyc3."""
-
-    data_type: Reference[Self, Literal["DoNyc3"]] = Reference(
-        Literal["DoNyc3"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionDoAms3(DataType):
-    """Digital Ocean ams3."""
-
-    data_type: Reference[Self, Literal["DoAms3"]] = Reference(
-        Literal["DoAms3"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionDoSgp1(DataType):
-    """Digital Ocean sgp1."""
-
-    data_type: Reference[Self, Literal["DoSgp1"]] = Reference(
-        Literal["DoSgp1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionDoFra1(DataType):
-    """Digital Ocean fra1."""
-
-    data_type: Reference[Self, Literal["DoFra1"]] = Reference(
-        Literal["DoFra1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionYandex(DataType):
-    """Yandex Object Storage."""
-
-    data_type: Reference[Self, Literal["Yandex"]] = Reference(
-        Literal["Yandex"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaUsEast1(DataType):
-    """Wasabi us-east-1."""
-
-    data_type: Reference[Self, Literal["WaUsEast1"]] = Reference(
-        Literal["WaUsEast1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaUsEast2(DataType):
-    """Wasabi us-east-2."""
-
-    data_type: Reference[Self, Literal["WaUsEast2"]] = Reference(
-        Literal["WaUsEast2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaUsCentral1(DataType):
-    """Wasabi us-central-1."""
-
-    data_type: Reference[Self, Literal["WaUsCentral1"]] = Reference(
-        Literal["WaUsCentral1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaUsWest1(DataType):
-    """Wasabi us-west-1."""
-
-    data_type: Reference[Self, Literal["WaUsWest1"]] = Reference(
-        Literal["WaUsWest1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaCaCentral1(DataType):
-    """Wasabi ca-central-1."""
-
-    data_type: Reference[Self, Literal["WaCaCentral1"]] = Reference(
-        Literal["WaCaCentral1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaEuCentral1(DataType):
-    """Wasabi eu-central-1."""
-
-    data_type: Reference[Self, Literal["WaEuCentral1"]] = Reference(
-        Literal["WaEuCentral1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaEuCentral2(DataType):
-    """Wasabi eu-central-2."""
-
-    data_type: Reference[Self, Literal["WaEuCentral2"]] = Reference(
-        Literal["WaEuCentral2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaEuWest1(DataType):
-    """Wasabi eu-west-1."""
-
-    data_type: Reference[Self, Literal["WaEuWest1"]] = Reference(
-        Literal["WaEuWest1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaEuWest2(DataType):
-    """Wasabi eu-west-2."""
-
-    data_type: Reference[Self, Literal["WaEuWest2"]] = Reference(
-        Literal["WaEuWest2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaApNortheast1(DataType):
-    """Wasabi ap-northeast-1."""
-
-    data_type: Reference[Self, Literal["WaApNortheast1"]] = Reference(
-        Literal["WaApNortheast1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaApNortheast2(DataType):
-    """Wasabi ap-northeast-2."""
-
-    data_type: Reference[Self, Literal["WaApNortheast2"]] = Reference(
-        Literal["WaApNortheast2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaApSoutheast1(DataType):
-    """Wasabi ap-southeast-1."""
-
-    data_type: Reference[Self, Literal["WaApSoutheast1"]] = Reference(
-        Literal["WaApSoutheast1"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreRegionWaApSoutheast2(DataType):
-    """Wasabi ap-southeast-2."""
-
-    data_type: Reference[Self, Literal["WaApSoutheast2"]] = Reference(
-        Literal["WaApSoutheast2"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class S3StoreCustomRegion(DataType):
-    """Custom."""
-
-    data_type: Reference[Self, Literal["Custom"]] = Reference(
-        Literal["Custom"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    url: Reference[Self, str] = Reference(str)
-    """Endpoint URL."""
-    region: Reference[Self, str] = Reference(str)
-    """Region name."""
-
-
-class PublicStringOptionalNone(DataType):
-    """No value."""
+    cluster_file: NullReference[Self, str] = NullReference(str, default=None)
+    """Path to the cluster file for the FoundationDB cluster."""
+    machine_id: NullReference[Self, str] = NullReference(str, default=None)
+    """Machine ID in the FoundationDB cluster (optional)."""
+    datacenter_id: NullReference[Self, str] = NullReference(str, default=None)
+    """Data center ID (optional)."""
+    transaction_timeout: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Transaction timeout.
+
+    In milliseconds.
+    """
+    transaction_retry_delay: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Transaction maximum retry delay.
+
+    In milliseconds.
+    """
+    transaction_retry_limit: NullReference[Self, int] = NullReference(int, default=None)
+    """Transaction retry limit."""
+
+
+class SecretKeyOptionalNone(DataType):
+    """No secret."""
 
     data_type: Reference[Self, Literal["None"]] = Reference(
         Literal["None"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class PublicStringValue(DataType):
-    """Value."""
-
-    data_type: Reference[Self, Literal["Value"]] = Reference(
-        Literal["Value"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    value: Reference[Self, str] = Reference(str)
-    """Value."""
-
-
-class S3Store(DataType):
-    """S3-compatible storage."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["S3"]] = Reference(
-        Literal["S3"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    bucket: Reference[Self, str] = Reference(str)
-    """
-    The S3 bucket where blobs (e-mail messages, Sieve scripts, etc.) will be stored.
-    """
-    region: Reference[Self, S3StoreRegion] = Reference(S3StoreRegion, default=...)
-    """The S3 region where the bucket resides."""
-    key_prefix: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    A prefix that will be added to the keys of all objects stored in the blob store.
-    """
-    max_retries: Reference[Self, int] = Reference(int, default=3)
-    """
-    The maximum number of times to retry failed requests. Set to 0 to disable retries.
-    """
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for S3 operations.
-
-    In milliseconds.
-    """
-    verify_after_write: Reference[Self, bool] = Reference(bool, default=True)
-    """
-    After each successful write, verify the object is readable on the backend. Defends
-    against the rare case where an S3-compatible backend returns success but does not
-    actually persist the data. Adds one extra request per write.
-    """
-    access_key_id: Reference[Self, PublicStringOptional] = Reference(
-        PublicStringOptional, default=...
-    )
-    """Access key ID that identifies the S3 account."""
-    secret_key: Reference[Self, SecretKeyOptional] = Reference(
-        SecretKeyOptional, default=...
-    )
-    """The secret access key for the S3 account."""
-    session_token: Reference[Self, SecretKeyOptional] = Reference(
-        SecretKeyOptional, default=...
-    )
-    """
-    Session token for temporary credentials, sent as the x-amz-security-token header.
-    """
-    profile: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Used when retrieving credentials from a shared credentials file. If specified, the
-    server will use the access key ID, secret access key, and session token (if
-    available) associated with the given profile.
-    """
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Allow invalid TLS certificates when connecting to the S3 service."""
-
-
-class AzureAuthSharedKey(DataType):
-    """Shared Key."""
-
-    data_type: Reference[Self, Literal["SharedKey"]] = Reference(
-        Literal["SharedKey"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    account_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """The shared key of the Azure Storage Account."""
-
-
-class AzureAuthSasToken(DataType):
-    """SAS Token."""
-
-    data_type: Reference[Self, Literal["SasToken"]] = Reference(
-        Literal["SasToken"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    sas_token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """
-    SAS token granting read, write and delete permissions on the container. The leading
-    '?' is optional.
-    """
-
-
-class AzureAuthClientSecret(DataType):
-    """Service Principal (Client Secret)."""
-
-    data_type: Reference[Self, Literal["ClientSecret"]] = Reference(
-        Literal["ClientSecret"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    tenant_id: Reference[Self, str] = Reference(str)
-    """Microsoft Entra ID tenant ID."""
-    client_id: Reference[Self, str] = Reference(str)
-    """Application (client) ID of the service principal."""
-    client_secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """Application client secret."""
-
-
-class AzureAuthManagedIdentity(DataType):
-    """Managed Identity."""
-
-    data_type: Reference[Self, Literal["ManagedIdentity"]] = Reference(
-        Literal["ManagedIdentity"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    client_id: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Client ID of a user-assigned managed identity. When empty, the system-assigned
-    identity is used.
-    """
-
-
-class AzureAuthWorkloadIdentity(DataType):
-    """Workload Identity."""
-
-    data_type: Reference[Self, Literal["WorkloadIdentity"]] = Reference(
-        Literal["WorkloadIdentity"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    tenant_id: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Microsoft Entra ID tenant ID. When empty, the AZURE_TENANT_ID environment variable
-    is used.
-    """
-    client_id: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Application (client) ID. When empty, the AZURE_CLIENT_ID environment variable is
-    used.
-    """
-    token_file: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Path to the federated token file. When empty, the AZURE_FEDERATED_TOKEN_FILE
-    environment variable is used.
-    """
-
-
-class AzureStore(DataType):
-    """Azure blob storage."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Azure"]] = Reference(
-        Literal["Azure"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    storage_account: Reference[Self, str] = Reference(str)
-    """
-    The Azure Storage Account where blobs (e-mail messages, Sieve scripts, etc.) will be
-    stored.
-    """
-    container: Reference[Self, str] = Reference(str)
-    """The name of the container in the Storage Account."""
-    environment: Reference[Self, AzureEnvironment | str] = Reference(
-        AzureEnvironment | str, default=AzureEnvironment.PUBLIC
-    )
-    """
-    Azure cloud environment, used to derive the default blob service URL and the
-    Microsoft Entra ID authority.
-    """
-    url: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Custom blob service URL, for private endpoints or the Azurite emulator. When empty,
-    it is derived from the storage account and the cloud environment.
-    """
-    auth: Reference[Self, AzureAuth] = Reference(AzureAuth, default=...)
-    """Authentication method used to access the Storage Account."""
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for Azure Blob Storage operations.
-
-    In milliseconds.
-    """
-    max_retries: Reference[Self, int] = Reference(int, default=3)
-    """
-    The maximum number of times to retry failed requests. Set to 0 to disable retries.
-    """
-    key_prefix: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    A prefix that will be added to the keys of all objects stored in the blob store.
-    """
-
-
-class FoundationDbClusterFile(DataType):
-    """Cluster file."""
-
-    data_type: Reference[Self, Literal["File"]] = Reference(
-        Literal["File"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    path: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Path to the cluster file. When empty, the platform default
-    (/etc/foundationdb/fdb.cluster on Linux, /usr/local/etc/foundationdb/fdb.cluster on
-    macOS and FreeBSD, C:\\ProgramData\\foundationdb\\fdb.cluster on Windows).
-    """
-
-
-class FoundationDbClusterManual(DataType):
-    """Manual."""
-
-    id: Reference[Self, str] = Reference(str)
-    """
-    Cluster ID, the part of the connection string between ':' and '@' (letters and
-    digits).
-    """
-    data_type: Reference[Self, Literal["Manual"]] = Reference(
-        Literal["Manual"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    description: Reference[Self, str] = Reference(str)
-    """
-    Cluster description, the part of the connection string before ':' (letters, digits
-    and underscores).
-    """
-    coordinators: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
-    """
-    Coordinators as ip:port or hostname:port, with a ':tls' suffix for coordinators that
-    require TLS.
-    """
-
-
-class FoundationDbTlsDefault(DataType):
-    """FoundationDB default files."""
-
-    data_type: Reference[Self, Literal["Default"]] = Reference(
-        Literal["Default"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class TlsClientSettingsDefault(DataType):
-    """Default trust store, no client certificate."""
-
-    data_type: Reference[Self, Literal["Default"]] = Reference(
-        Literal["Default"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
 
@@ -1148,189 +389,6 @@ class PostgreSqlSettings(DataType):
     """Password to connect to the store."""
 
 
-class MySqlSettings(DataType):
-    host: Reference[Self, str] = Reference(str)
-    """Hostname of the database server."""
-    port: Reference[Self, int] = Reference(int, default=3306)
-    """Port of the database server."""
-    database: Reference[Self, str] = Reference(str, default="stalwart")
-    """Name of the database."""
-    auth_username: NullReference[Self, str] = NullReference(str, default="stalwart")
-    """Username to connect to the store."""
-    auth_secret: Reference[Self, SecretKeyOptional] = Reference(
-        SecretKeyOptional, default=...
-    )
-    """Password to connect to the store."""
-
-
-class PublicTextOptionalNone(DataType):
-    """No value."""
-
-    data_type: Reference[Self, Literal["None"]] = Reference(
-        Literal["None"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class PublicTextValue(DataType):
-    """Text value."""
-
-    data_type: Reference[Self, Literal["Text"]] = Reference(
-        Literal["Text"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    value: Reference[Self, str] = Reference(str)
-    """Text value."""
-
-
-class SecretTextOptionalNone(DataType):
-    """No secret."""
-
-    data_type: Reference[Self, Literal["None"]] = Reference(
-        Literal["None"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class SecretTextValue(DataType):
-    """Secret value."""
-
-    data_type: Reference[Self, Literal["Text"]] = Reference(
-        Literal["Text"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    secret: Reference[Self, str] = Reference(str)
-    """Password or secret value."""
-
-
-class FoundationDbTlsManual(DataType):
-    """Manual."""
-
-    data_type: Reference[Self, Literal["Manual"]] = Reference(
-        Literal["Manual"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    certificate: Reference[Self, PublicTextOptional] = Reference(
-        PublicTextOptional, default=...
-    )
-    """
-    Client certificate chain in PEM format, leaf certificate first. Certificates read
-    from a file are reloaded when the file changes.
-    """
-    private_key: Reference[Self, SecretTextOptional] = Reference(
-        SecretTextOptional, default=...
-    )
-    """
-    Client private key in PEM format (PKCS#8, optionally encrypted). Keys read from a
-    file are reloaded when the file changes.
-    """
-    private_key_password: Reference[Self, SecretKeyOptional] = Reference(
-        SecretKeyOptional, default=...
-    )
-    """Passphrase of an encrypted private key."""
-    ca_certificate: Reference[Self, PublicTextOptional] = Reference(
-        PublicTextOptional, default=...
-    )
-    """
-    Trusted CA certificates in PEM format. When empty, the last certificate of the
-    client chain is the trusted certificate.
-    """
-    verify_peers: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
-    """
-    Peer verification rules in FoundationDB tls_verify_peers syntax; a peer is accepted
-    when any rule matches. When empty, Check.Valid=1.
-    """
-    disable_plaintext_connection: Reference[Self, bool] = Reference(bool, default=...)
-    """Refuse coordinators and servers that do not use TLS."""
-
-
-class FoundationDbStore(DataType):
-    """FoundationDB."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["FoundationDb"]] = Reference(
-        Literal["FoundationDb"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    cluster: Reference[Self, FoundationDbCluster] = Reference(
-        FoundationDbCluster, default=...
-    )
-    """
-    How the FoundationDB cluster is located: from a cluster file or from coordinators
-    entered manually.
-    """
-    protocol: Reference[Self, FoundationDbProtocol | str] = Reference(
-        FoundationDbProtocol | str, default=FoundationDbProtocol.NEGOTIATE
-    )
-    """
-    FoundationDB protocol version to speak. Negotiate accepts every supported version; a
-    fixed version refuses clusters running any other.
-    """
-    tls: Reference[Self, FoundationDbTls] = Reference(FoundationDbTls, default=...)
-    """
-    TLS certificates and policy used for coordinators and servers with a ':tls' address.
-    """
-    machine_id: NullReference[Self, str] = NullReference(str, default=None)
-    """Machine ID in the FoundationDB cluster (optional)."""
-    datacenter_id: NullReference[Self, str] = NullReference(str, default=None)
-    """Data center ID (optional)."""
-    transaction_timeout: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Transaction timeout.
-
-    In milliseconds.
-    """
-    transaction_retry_delay: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Transaction maximum retry delay.
-
-    In milliseconds.
-    """
-    transaction_retry_limit: NullReference[Self, int] = NullReference(int, default=None)
-    """Transaction retry limit."""
-
-
-class TlsClientSettingsCustom(DataType):
-    """Custom."""
-
-    data_type: Reference[Self, Literal["Custom"]] = Reference(
-        Literal["Custom"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    ca_certificates: Reference[Self, PublicTextOptional] = Reference(
-        PublicTextOptional, default=...
-    )
-    """
-    Trusted certificate authorities in PEM format. When set, they replace the system
-    trust store.
-    """
-    revocation_lists: Reference[Self, PublicTextOptional] = Reference(
-        PublicTextOptional, default=...
-    )
-    """
-    Certificate revocation lists in PEM format, checked against the trusted certificate
-    authorities. Certificates issued by an authority without a matching list are
-    accepted.
-    """
-    verify_hostname: Reference[Self, bool] = Reference(bool, default=True)
-    """
-    Whether the server certificate must be valid for the hostname. When disabled, the
-    certificate only needs to chain to a trusted certificate authority.
-    """
-    certificate: Reference[Self, PublicTextOptional] = Reference(
-        PublicTextOptional, default=...
-    )
-    """
-    Client certificate chain in PEM format, leaf certificate first, presented to the
-    remote server.
-    """
-    private_key: Reference[Self, SecretTextOptional] = Reference(
-        SecretTextOptional, default=...
-    )
-    """Private key of the client certificate in PEM format."""
-
-
 class PostgreSqlStore(DataType):
     """PostgreSQL."""
 
@@ -1348,16 +406,9 @@ class PostgreSqlStore(DataType):
     """Name of the database."""
     options: NullReference[Self, str] = NullReference(str, default=None)
     """Additional connection options."""
-    connect_timeout: NullReference[Self, int] = NullReference(int, default=15000)
+    timeout: NullReference[Self, int] = NullReference(int, default=15000)
     """
-    Maximum time to wait for a connection to the database server to be established.
-
-    In milliseconds.
-    """
-    response_timeout: NullReference[Self, int] = NullReference(int, default=120000)
-    """
-    Maximum time to wait for the database server to start answering a request before the
-    connection is closed and the request fails. When unset, requests wait indefinitely.
+    Connection timeout to the database.
 
     In milliseconds.
     """
@@ -1371,13 +422,6 @@ class PostgreSqlStore(DataType):
     """Use TLS to connect to the store."""
     allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
     """Allow invalid TLS certificates when connecting to the store."""
-    tls_settings: Reference[Self, TlsClientSettings] = Reference(
-        TlsClientSettings, default=...
-    )
-    """
-    Trusted certificate authorities, revocation lists and client certificate used when
-    TLS is enabled.
-    """
     read_replicas: DictReference[Self, str, PostgreSqlSettings] = DictReference(
         str, PostgreSqlSettings, default=...
     )
@@ -1386,15 +430,27 @@ class PostgreSqlStore(DataType):
 
     Enterprise feature.
     """
-    pool_max_connections: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Maximum number of connections to the store. When unset, 4 per CPU core, between 16
-    and 32.
-    """
+    pool_max_connections: NullReference[Self, int] = NullReference(int, default=10)
+    """Maximum number of connections to the store."""
     pool_recycling_method: Reference[Self, PostgreSqlRecyclingMethod | str] = Reference(
         PostgreSqlRecyclingMethod | str, default=PostgreSqlRecyclingMethod.FAST
     )
     """Method to use when recycling connections in the pool."""
+
+
+class MySqlSettings(DataType):
+    host: Reference[Self, str] = Reference(str)
+    """Hostname of the database server."""
+    port: Reference[Self, int] = Reference(int, default=3306)
+    """Port of the database server."""
+    database: Reference[Self, str] = Reference(str, default="stalwart")
+    """Name of the database."""
+    auth_username: NullReference[Self, str] = NullReference(str, default="stalwart")
+    """Username to connect to the store."""
+    auth_secret: Reference[Self, SecretKeyOptional] = Reference(
+        SecretKeyOptional, default=...
+    )
+    """Password to connect to the store."""
 
 
 class MySqlStore(DataType):
@@ -1412,10 +468,9 @@ class MySqlStore(DataType):
     """Port of the database server."""
     database: Reference[Self, str] = Reference(str, default="stalwart")
     """Name of the database."""
-    idle_timeout: NullReference[Self, int] = NullReference(int, default=15000)
+    timeout: NullReference[Self, int] = NullReference(int, default=15000)
     """
-    Time an idle connection may stay open before the server closes it (sets the MySQL
-    wait_timeout session variable).
+    Connection timeout to the database.
 
     In milliseconds.
     """
@@ -1431,13 +486,6 @@ class MySqlStore(DataType):
     """Use TLS to connect to the store."""
     allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
     """Allow invalid TLS certificates when connecting to the store."""
-    tls_settings: Reference[Self, TlsClientSettings] = Reference(
-        TlsClientSettings, default=...
-    )
-    """
-    Trusted certificate authorities, revocation lists and client certificate used when
-    TLS is enabled.
-    """
     read_replicas: DictReference[Self, str, MySqlSettings] = DictReference(
         str, MySqlSettings, default=...
     )
@@ -1446,96 +494,10 @@ class MySqlStore(DataType):
 
     Enterprise feature.
     """
-    pool_max_connections: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Maximum number of connections to the store. When unset, 4 per CPU core, between 16
-    and 32.
-    """
+    pool_max_connections: NullReference[Self, int] = NullReference(int, default=10)
+    """Maximum number of connections to the store."""
     pool_min_connections: NullReference[Self, int] = NullReference(int, default=5)
     """Minimum number of connections to the store."""
-
-
-class ConferenceRoom(DataType):
-    provider_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """Provider that hosts the room. Empty for a fixed link."""
-    room_id: NullReference[Self, str] = NullReference(str, default=None)
-    """Random room identifier used to build the join links."""
-    url: NullReference[Self, str] = NullReference(str, default=None)
-    """Fixed meeting link."""
-    join_url: NullReference[Self, str] = NullReference(str, init=False)
-    """Join link returned by a provider that creates meetings through its API."""
-    host_url: NullReference[Self, str] = NullReference(str, init=False)
-    """Host or moderator link returned by the provider."""
-    external_id: NullReference[Self, str] = NullReference(str, init=False)
-    """Meeting identifier at the provider, used to update or delete the meeting."""
-    passcode: NullReference[Self, str] = NullReference(str, init=False)
-    """Meeting passcode set by the provider."""
-
-
-class FormAnswer(DataType):
-    key: Reference[Self, str] = Reference(str)
-    """Key of the question."""
-    values: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
-    """Answer values; several for multiple-choice questions."""
-
-
-class BookingTime(DataType):
-    start: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
-    """Start time."""
-
-
-class SchedulingRights(DataType):
-    may_update: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether the caller may change the record."""
-    may_destroy: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether the caller may delete the record."""
-    may_reply: Reference[Self, bool] = Reference(bool, default=...)
-    """
-    Whether the caller may answer the host invitation of a booking page through
-    hostReply, the only change a co-host can make.
-    """
-
-
-class ConferenceSettingDefault(DataType):
-    """Use the default video provider."""
-
-    data_type: Reference[Self, Literal["Default"]] = Reference(
-        Literal["Default"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class ConferenceProvider(DataType):
-    """Video provider."""
-
-    data_type: Reference[Self, Literal["Provider"]] = Reference(
-        Literal["Provider"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    provider_id: Reference[Self, ID] = Reference(ID)
-    """Video provider that creates the room."""
-
-
-class ConferenceLink(DataType):
-    """Fixed link."""
-
-    data_type: Reference[Self, Literal["Link"]] = Reference(
-        Literal["Link"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    url: Reference[Self, str] = Reference(str)
-    """Meeting link."""
-
-
-class WorkingHoursSlot(DataType):
-    days: DictReference[Self, Weekday | str, bool] = DictReference(
-        Weekday | str, bool, default=...
-    )
-    """Days of the week the interval applies to."""
-    start: Reference[Self, str] = Reference(str, default="09:00")
-    """Start of the interval."""
-    end: Reference[Self, str] = Reference(str, default="17:00")
-    """End of the interval; 24:00 is the end of the day."""
 
 
 class LdapDirectory(DataType):
@@ -1553,16 +515,9 @@ class LdapDirectory(DataType):
     """The base distinguished name (DN) from where searches should begin."""
     url: Reference[Self, str] = Reference(str, default="ldap://localhost:389")
     """URL of the LDAP server."""
-    url_failover: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
-    """
-    URLs of backup LDAP servers, tried in order when the primary server is unreachable.
-
-    Enterprise feature.
-    """
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """
-    Timeout for establishing a connection to the LDAP server and for each LDAP
-    operation.
+    Connection timeout to the server.
 
     In milliseconds.
     """
@@ -1570,13 +525,6 @@ class LdapDirectory(DataType):
     """Use TLS to connect to the remote server."""
     allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
     """Allow invalid TLS certificates when connecting to the server."""
-    tls_settings: Reference[Self, TlsClientSettings] = Reference(
-        TlsClientSettings, default=...
-    )
-    """
-    Trusted certificate authorities, revocation lists and client certificate used when
-    TLS is enabled.
-    """
     bind_dn: NullReference[Self, str] = NullReference(str, default=None)
     """
     The distinguished name of the account that the server will bind as to connect to the
@@ -1598,7 +546,7 @@ class LdapDirectory(DataType):
         str, default="(&(objectClass=inetOrgPerson)(mail=?))"
     )
     """Searches for user accounts by e-mail address during authentication."""
-    filter_recipient: Reference[Self, str] = Reference(
+    filter_mailbox: Reference[Self, str] = Reference(
         str,
         default="(|(&(objectClass=inetOrgPerson)(|(mail=?)(mailAlias=?)))(&(objectClass=groupOfNames)(|(mail=?)(mailAlias=?))))",
     )
@@ -1693,51 +641,30 @@ class OidcDirectory(DataType):
     """Short description of this directory."""
     issuer_url: Reference[Self, str] = Reference(str)
     """
-    The issuer URL of the OpenID Connect provider (e.g.
-    https://sso.example.com/realms/myrealm). It is compared exactly with the issuer
-    reported by the provider, so enter it exactly as the provider reports it, including
-    any trailing slash. Endpoints are discovered from
-    /.well-known/oauth-authorization-server first and then from
-    /.well-known/openid-configuration. For Microsoft Entra ID, use the tenant-specific
-    issuer.
+    The base URL of the OpenID Connect provider (e.g.
+    https://sso.example.com/realms/myrealm). Stalwart will use this URL to automatically
+    discover the provider's endpoints, including the token validation and user info
+    endpoints.
     """
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Allow invalid TLS certificates when connecting to the OpenID Connect provider."""
-    accepted_audiences: DictReference[Self, str, bool] = DictReference(
+    require_audience: NullReference[Self, str] = NullReference(str, default=None)
+    """
+    If set, Stalwart will reject any token whose aud (audience) claim does not include
+    this value. Set this to the client ID or resource identifier registered for Stalwart
+    in your identity provider to ensure tokens issued for other applications are not
+    accepted.
+    """
+    require_scopes: DictReference[Self, str, bool] = DictReference(
         str, bool, default=...
     )
     """
-    Additional values accepted in the token's aud claim besides this server's resource
-    identifiers. Use it for the audience the identity provider puts in access tokens,
-    for example the client id of the web interface, an API identifier, or a project id.
+    If set, Stalwart will reject any token that does not include all of the specified
+    scopes. Useful for ensuring that only tokens explicitly granted access to the mail
+    server are accepted.
     """
-    opaque_token_validation: Reference[Self, OidcOpaqueTokenValidation | str] = (
-        Reference(
-            OidcOpaqueTokenValidation | str, default=OidcOpaqueTokenValidation.NONE
-        )
-    )
-    """
-    How access tokens that are not JWTs are validated. Disabled rejects them. User info
-    calls the provider's UserInfo endpoint, which cannot check the token's audience or
-    scopes, so any token the provider issued to any application is accepted, with the
-    access set by the tokens without scopes option. Introspection calls the provider's
-    RFC 7662 introspection endpoint, checks audience and scopes, and requires client
-    credentials. Only one method is used per token.
-    """
-    introspection_client_id: NullReference[Self, str] = NullReference(str, default=None)
-    """Client id used to authenticate to the introspection endpoint."""
-    introspection_client_secret: Reference[Self, SecretKeyOptional] = Reference(
-        SecretKeyOptional, default=...
-    )
-    """Client secret used to authenticate to the introspection endpoint."""
-    introspection_auth_method: Reference[Self, OidcIntrospectionAuth | str] = Reference(
-        OidcIntrospectionAuth | str, default=OidcIntrospectionAuth.CLIENT_SECRET_BASIC
-    )
-    """How the server authenticates to the introspection endpoint."""
     claim_username: Reference[Self, str] = Reference(str, default="preferred_username")
     """
     The claim name used to retrieve the user's login name from the token or user info
-    response. Common values are preferred_username, email, or sub depending on the
+    response. Common values are preferred_username, email, or sub depending on your
     provider's configuration. If the claim value is not an email address and
     usernameDomain is set, the domain will be appended automatically (e.g. john becomes
     john@example.com). If the claim value already contains an @, it is used as-is. If
@@ -1752,57 +679,26 @@ class OidcDirectory(DataType):
     john@example.com). If not set, Stalwart will fall back to the email claim when the
     username claim does not contain a valid email address.
     """
-    claim_name: NullReference[Self, str] = NullReference(str, default=None)
+    claim_name: NullReference[Self, str] = NullReference(str, default="name")
     """
     The claim name used to retrieve the user's display name from the token or user info
     response. Common values are name or display_name. If not set, the display name will
-    not be populated. When it is set and the access token does not carry the claim,
-    every login calls the provider's user info endpoint to fetch it, so leave it unset
-    unless the provider includes it in access tokens or the extra request is acceptable.
+    not be populated.
     """
     claim_groups: NullReference[Self, str] = NullReference(str, default=None)
     """
     The claim name used to retrieve the user's group memberships from the token or user
-    info response. Common values are groups or roles depending on the provider's
+    info response. Common values are groups or roles depending on your provider's
     configuration. If not set, group information will not be populated. Note that some
     providers omit group claims from the token to keep its size small and only return
-    them via the user info endpoint. When it is set and the access token does not carry
-    the claim, every login calls the user info endpoint to fetch it.
+    them via the user info endpoint, if group information is missing, ensure your
+    provider is configured to include it.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
     """
     Identifier for the tenant this directory belongs to.
 
     Enterprise feature.
-    """
-    unscoped_tokens: Reference[Self, OidcUnscopedTokenPolicy | str] = Reference(
-        OidcUnscopedTokenPolicy | str, default=OidcUnscopedTokenPolicy.REJECT
-    )
-    """
-    How access tokens that carry none of the interoperable mail, contacts, calendars or
-    files scopes are handled. Tokens issued to this server's web interface always have
-    full access. Reject follows the OAuth profile for open public clients. Interoperable
-    services grants access to mail, contacts, calendars and files, which is enough for
-    mail clients when the provider cannot issue these scopes. Full access also grants
-    management permissions to any such token and should only be used together with a
-    strict audience check.
-    """
-    skip_audience_validation: Reference[Self, bool] = Reference(bool, default=...)
-    """
-    Accept access tokens whose aud claim is missing or matches none of this server's
-    resource identifiers or accepted audiences. Tokens issued to any application at the
-    provider will then be accepted.
-    """
-    allow_id_token_claims: Reference[Self, bool] = Reference(bool, default=...)
-    """
-    Accept JWT access tokens that carry ID token claims such as nonce or at_hash. Needed
-    for providers whose access tokens are copies of the ID token. When enabled, an ID
-    token can be presented as an access token.
-    """
-    lenient_issuer_match: Reference[Self, bool] = Reference(bool, default=...)
-    """
-    Ignore a trailing slash difference between the configured issuer URL and the issuer
-    reported by the provider and found in tokens.
     """
 
 
@@ -1845,7 +741,7 @@ class DnsServerTsig(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -1864,11 +760,7 @@ class DnsServerTsig(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerCloudflare(DataType):
@@ -1896,7 +788,7 @@ class DnsServerCloudflare(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -1915,11 +807,9 @@ class DnsServerCloudflare(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
+    email: NullReference[Self, str] = NullReference(str, default=None)
+    """Optional account email to authenticate with Cloudflare."""
 
 
 class DnsServerCloud(DataType):
@@ -2007,7 +897,7 @@ class DnsServerCloud(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2026,11 +916,7 @@ class DnsServerCloud(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerOvh(DataType):
@@ -2066,7 +952,7 @@ class DnsServerOvh(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2085,11 +971,7 @@ class DnsServerOvh(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerPorkbun(DataType):
@@ -2101,11 +983,11 @@ class DnsServerPorkbun(DataType):
         Literal["Porkbun"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    api_key_id: Reference[Self, str] = Reference(str)
-    """The public API key identifier used to authenticate with Porkbun."""
+    api_key: Reference[Self, str] = Reference(str)
+    """The API key used to authenticate with Porkbun."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
-    secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    secret_api_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
     """The secret API key used to authenticate with Porkbun."""
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """
@@ -2119,7 +1001,7 @@ class DnsServerPorkbun(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2138,11 +1020,9 @@ class DnsServerPorkbun(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
+    secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """Deprecated secret."""
 
 
 class DnsServerDnsimple(DataType):
@@ -2158,8 +1038,8 @@ class DnsServerDnsimple(DataType):
     """The account ID used to authenticate with DNSimple."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
-    token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """The API token used to authenticate with DNSimple."""
+    auth_token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """The authentication token used to authenticate with DNSimple."""
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """
     Request timeout for the DNS server.
@@ -2172,7 +1052,7 @@ class DnsServerDnsimple(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2191,11 +1071,9 @@ class DnsServerDnsimple(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
+    secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """Deprecated secret."""
 
 
 class DnsServerSpaceship(DataType):
@@ -2207,8 +1085,8 @@ class DnsServerSpaceship(DataType):
         Literal["Spaceship"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    api_key_id: Reference[Self, str] = Reference(str)
-    """The API key identifier used to authenticate with Spaceship."""
+    api_key: Reference[Self, str] = Reference(str)
+    """The API key used to authenticate with Spaceship."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -2225,7 +1103,7 @@ class DnsServerSpaceship(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2244,11 +1122,7 @@ class DnsServerSpaceship(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerRoute53(DataType):
@@ -2264,7 +1138,7 @@ class DnsServerRoute53(DataType):
     """The AWS access key ID."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
-    secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    secret_access_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
     """The AWS secret access key."""
     session_token: Reference[Self, SecretKeyOptional] = Reference(
         SecretKeyOptional, default=...
@@ -2288,7 +1162,7 @@ class DnsServerRoute53(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2307,74 +1181,7 @@ class DnsServerRoute53(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class DnsServerGoogleCloudDns(DataType):
-    """Google Cloud DNS."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["GoogleCloudDns"]] = Reference(
-        Literal["GoogleCloudDns"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    project_id: Reference[Self, str] = Reference(str)
-    """The Google Cloud project ID that owns the managed zone."""
-    description: Reference[Self, str] = Reference(str)
-    """Short description of this DNS server."""
-    service_account_json: Reference[Self, SecretText] = Reference(
-        SecretText, default=...
-    )
-    """Service account JSON credentials used to authenticate with Google Cloud."""
-    impersonate_service_account: NullReference[Self, str] = NullReference(
-        str, default=None
-    )
-    """Optional service account email to impersonate."""
-    managed_zone: NullReference[Self, str] = NullReference(str, default=None)
-    """Managed zone name (resolved automatically by longest suffix match if not set)."""
-    private_zone: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether to restrict zone resolution to private zones only."""
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for the DNS server.
-
-    In milliseconds.
-    """
-    ttl: Reference[Self, int] = Reference(int, default=300000)
-    """
-    The TTL for new DNS record.
-
-    In milliseconds.
-    """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
-    """
-    How often to check for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
-    """
-    How long to wait for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Initial delay before first propagation check (useful for slow providers).
-
-    In milliseconds.
-    """
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerAlidns(DataType):
@@ -2386,13 +1193,13 @@ class DnsServerAlidns(DataType):
         Literal["Alidns"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    access_key_id: Reference[Self, str] = Reference(str)
+    access_key: Reference[Self, str] = Reference(str)
     """The Alibaba Cloud access key ID."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
     """The Alibaba Cloud access key secret."""
-    session_token: Reference[Self, SecretKeyOptional] = Reference(
+    security_token: Reference[Self, SecretKeyOptional] = Reference(
         SecretKeyOptional, default=...
     )
     """Optional STS security token for temporary credentials."""
@@ -2412,7 +1219,7 @@ class DnsServerAlidns(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2431,11 +1238,7 @@ class DnsServerAlidns(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerAutodns(DataType):
@@ -2467,7 +1270,7 @@ class DnsServerAutodns(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2486,11 +1289,7 @@ class DnsServerAutodns(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerAzureDns(DataType):
@@ -2530,7 +1329,7 @@ class DnsServerAzureDns(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2549,11 +1348,7 @@ class DnsServerAzureDns(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerBaiduCloud(DataType):
@@ -2565,8 +1360,8 @@ class DnsServerBaiduCloud(DataType):
         Literal["BaiduCloud"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    access_key_id: Reference[Self, str] = Reference(str)
-    """Baidu Cloud access key ID."""
+    access_key: Reference[Self, str] = Reference(str)
+    """Baidu Cloud access key."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -2583,7 +1378,7 @@ class DnsServerBaiduCloud(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2602,11 +1397,7 @@ class DnsServerBaiduCloud(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerBluecatV2(DataType):
@@ -2618,7 +1409,7 @@ class DnsServerBluecatV2(DataType):
         Literal["BluecatV2"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    url: Reference[Self, str] = Reference(str)
+    base_url: Reference[Self, str] = Reference(str)
     """Base URL of the BlueCat Address Manager."""
     username: Reference[Self, str] = Reference(str)
     """BlueCat account username."""
@@ -2644,7 +1435,7 @@ class DnsServerBluecatV2(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2663,11 +1454,7 @@ class DnsServerBluecatV2(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerClouDns(DataType):
@@ -2699,7 +1486,7 @@ class DnsServerClouDns(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2718,11 +1505,7 @@ class DnsServerClouDns(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerConstellix(DataType):
@@ -2734,8 +1517,8 @@ class DnsServerConstellix(DataType):
         Literal["Constellix"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    api_key_id: Reference[Self, str] = Reference(str)
-    """Constellix API key identifier."""
+    api_key: Reference[Self, str] = Reference(str)
+    """Constellix API key."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -2752,7 +1535,7 @@ class DnsServerConstellix(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2771,11 +1554,7 @@ class DnsServerConstellix(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerCpanel(DataType):
@@ -2787,7 +1566,7 @@ class DnsServerCpanel(DataType):
         Literal["Cpanel"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    url: Reference[Self, str] = Reference(str)
+    base_url: Reference[Self, str] = Reference(str)
     """Base URL of the cPanel server (e.g. https://host:2083)."""
     username: Reference[Self, str] = Reference(str)
     """cPanel account username."""
@@ -2807,7 +1586,7 @@ class DnsServerCpanel(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2826,11 +1605,7 @@ class DnsServerCpanel(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerDnsMadeEasy(DataType):
@@ -2842,8 +1617,8 @@ class DnsServerDnsMadeEasy(DataType):
         Literal["DnsMadeEasy"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    api_key_id: Reference[Self, str] = Reference(str)
-    """DNS Made Easy API key identifier."""
+    api_key: Reference[Self, str] = Reference(str)
+    """DNS Made Easy API key."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -2860,7 +1635,7 @@ class DnsServerDnsMadeEasy(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2879,11 +1654,7 @@ class DnsServerDnsMadeEasy(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerDomeneshop(DataType):
@@ -2895,11 +1666,8 @@ class DnsServerDomeneshop(DataType):
         Literal["Domeneshop"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    token: Reference[Self, str] = Reference(str)
-    """
-    Domeneshop API token (the public half of the credential, paired with the API
-    secret).
-    """
+    auth_token: Reference[Self, str] = Reference(str)
+    """Domeneshop API token."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -2916,7 +1684,7 @@ class DnsServerDomeneshop(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2935,11 +1703,7 @@ class DnsServerDomeneshop(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerEasyDns(DataType):
@@ -2952,7 +1716,7 @@ class DnsServerEasyDns(DataType):
     )
     """The variant this is, its `@type`."""
     token: Reference[Self, str] = Reference(str)
-    """EasyDNS API token (the public half of the credential, paired with the key)."""
+    """EasyDNS token."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -2969,7 +1733,7 @@ class DnsServerEasyDns(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -2988,11 +1752,7 @@ class DnsServerEasyDns(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerEdgeDns(DataType):
@@ -3028,7 +1788,7 @@ class DnsServerEdgeDns(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3047,11 +1807,7 @@ class DnsServerEdgeDns(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerExoscale(DataType):
@@ -3063,8 +1819,8 @@ class DnsServerExoscale(DataType):
         Literal["Exoscale"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    api_key_id: Reference[Self, str] = Reference(str)
-    """Exoscale API key identifier."""
+    api_key: Reference[Self, str] = Reference(str)
+    """Exoscale API key."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -3081,7 +1837,7 @@ class DnsServerExoscale(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3100,11 +1856,7 @@ class DnsServerExoscale(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerGlesys(DataType):
@@ -3116,8 +1868,8 @@ class DnsServerGlesys(DataType):
         Literal["Glesys"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    username: Reference[Self, str] = Reference(str)
-    """GleSYS API username (the account or project name)."""
+    api_user: Reference[Self, str] = Reference(str)
+    """GleSYS API user."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     api_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -3134,7 +1886,7 @@ class DnsServerGlesys(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3153,11 +1905,7 @@ class DnsServerGlesys(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerGodaddy(DataType):
@@ -3169,8 +1917,8 @@ class DnsServerGodaddy(DataType):
         Literal["Godaddy"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    api_key_id: Reference[Self, str] = Reference(str)
-    """GoDaddy API key identifier."""
+    api_key: Reference[Self, str] = Reference(str)
+    """GoDaddy API key."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -3187,7 +1935,7 @@ class DnsServerGodaddy(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3206,11 +1954,7 @@ class DnsServerGodaddy(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerHuaweiCloud(DataType):
@@ -3222,8 +1966,8 @@ class DnsServerHuaweiCloud(DataType):
         Literal["HuaweiCloud"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    access_key_id: Reference[Self, str] = Reference(str)
-    """Huawei Cloud access key ID."""
+    access_key: Reference[Self, str] = Reference(str)
+    """Huawei Cloud access key."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -3242,7 +1986,7 @@ class DnsServerHuaweiCloud(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3261,11 +2005,7 @@ class DnsServerHuaweiCloud(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerIbmCloud(DataType):
@@ -3295,7 +2035,7 @@ class DnsServerIbmCloud(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3314,11 +2054,7 @@ class DnsServerIbmCloud(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerInfoblox(DataType):
@@ -3336,7 +2072,7 @@ class DnsServerInfoblox(DataType):
     """Infoblox account username."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
-    port: NullReference[Self, int] = NullReference(int, default=None)
+    port: NullReference[Self, str] = NullReference(str, default=None)
     """Optional port (defaults to 443)."""
     password: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
     """Infoblox account password."""
@@ -3356,7 +2092,7 @@ class DnsServerInfoblox(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3375,11 +2111,7 @@ class DnsServerInfoblox(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerInwx(DataType):
@@ -3415,7 +2147,7 @@ class DnsServerInwx(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3434,11 +2166,7 @@ class DnsServerInwx(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerLightsail(DataType):
@@ -3454,7 +2182,7 @@ class DnsServerLightsail(DataType):
     """AWS access key ID."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
-    secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    secret_access_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
     """AWS secret access key."""
     session_token: Reference[Self, SecretKeyOptional] = Reference(
         SecretKeyOptional, default=...
@@ -3476,7 +2204,7 @@ class DnsServerLightsail(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3495,11 +2223,7 @@ class DnsServerLightsail(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerLuaDns(DataType):
@@ -3515,7 +2239,7 @@ class DnsServerLuaDns(DataType):
     """LuaDNS account email or username."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
-    token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    auth_token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
     """LuaDNS API token."""
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """
@@ -3529,7 +2253,7 @@ class DnsServerLuaDns(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3548,11 +2272,7 @@ class DnsServerLuaDns(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerMythicBeasts(DataType):
@@ -3582,7 +2302,7 @@ class DnsServerMythicBeasts(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3601,11 +2321,7 @@ class DnsServerMythicBeasts(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerNamecheap(DataType):
@@ -3639,7 +2355,7 @@ class DnsServerNamecheap(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3658,11 +2374,7 @@ class DnsServerNamecheap(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerNameDotCom(DataType):
@@ -3678,7 +2390,7 @@ class DnsServerNameDotCom(DataType):
     """Name.com account username."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
-    token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    auth_token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
     """Name.com API token."""
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """
@@ -3692,7 +2404,7 @@ class DnsServerNameDotCom(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3711,11 +2423,7 @@ class DnsServerNameDotCom(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerNetcup(DataType):
@@ -3727,10 +2435,14 @@ class DnsServerNetcup(DataType):
         Literal["Netcup"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
+    customer_number: Reference[Self, str] = Reference(str)
+    """Netcup customer number."""
+    api_key: Reference[Self, str] = Reference(str)
+    """Netcup API key."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
-    api_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """Netcup API key used to authenticate with the netcup REST API."""
+    password: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """Netcup API password."""
     timeout: Reference[Self, int] = Reference(int, default=30000)
     """
     Request timeout for the DNS server.
@@ -3743,7 +2455,7 @@ class DnsServerNetcup(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3762,11 +2474,7 @@ class DnsServerNetcup(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerNifcloud(DataType):
@@ -3778,8 +2486,8 @@ class DnsServerNifcloud(DataType):
         Literal["Nifcloud"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    access_key_id: Reference[Self, str] = Reference(str)
-    """Nifcloud access key ID."""
+    access_key: Reference[Self, str] = Reference(str)
+    """Nifcloud access key."""
     description: Reference[Self, str] = Reference(str)
     """Short description of this DNS server."""
     secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
@@ -3796,7 +2504,7 @@ class DnsServerNifcloud(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3815,11 +2523,521 @@ class DnsServerNifcloud(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """Identifier for the tenant this DNS server belongs to."""
+
+
+class DnsServerPlesk(DataType):
+    """Plesk."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["Plesk"]] = Reference(
+        Literal["Plesk"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    base_url: Reference[Self, str] = Reference(str)
+    """Base URL of the Plesk server (e.g. https://host:8443)."""
+    description: Reference[Self, str] = Reference(str)
+    """Short description of this DNS server."""
+    api_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """Plesk API key."""
+    timeout: Reference[Self, int] = Reference(int, default=30000)
     """
-    Identifier for the tenant this DNS server belongs to.
+    Request timeout for the DNS server.
+
+    In milliseconds.
+    """
+    ttl: Reference[Self, int] = Reference(int, default=300000)
+    """
+    The TTL for new DNS record.
+
+    In milliseconds.
+    """
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
+    """
+    How often to check for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
+    """
+    How long to wait for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Initial delay before first propagation check (useful for slow providers).
+
+    In milliseconds.
+    """
+    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """Identifier for the tenant this DNS server belongs to."""
+
+
+class DnsServerTencentCloud(DataType):
+    """Tencent Cloud DNSPod."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["TencentCloud"]] = Reference(
+        Literal["TencentCloud"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    secret_id: Reference[Self, str] = Reference(str)
+    """Tencent Cloud secret ID."""
+    description: Reference[Self, str] = Reference(str)
+    """Short description of this DNS server."""
+    secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """Tencent Cloud secret key."""
+    session_token: Reference[Self, SecretKeyOptional] = Reference(
+        SecretKeyOptional, default=...
+    )
+    """Optional STS session token for temporary credentials."""
+    region: NullReference[Self, str] = NullReference(str, default=None)
+    """Optional regional endpoint."""
+    timeout: Reference[Self, int] = Reference(int, default=30000)
+    """
+    Request timeout for the DNS server.
+
+    In milliseconds.
+    """
+    ttl: Reference[Self, int] = Reference(int, default=300000)
+    """
+    The TTL for new DNS record.
+
+    In milliseconds.
+    """
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
+    """
+    How often to check for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
+    """
+    How long to wait for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Initial delay before first propagation check (useful for slow providers).
+
+    In milliseconds.
+    """
+    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """Identifier for the tenant this DNS server belongs to."""
+
+
+class DnsServerUltraDns(DataType):
+    """UltraDNS."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["UltraDns"]] = Reference(
+        Literal["UltraDns"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    username: Reference[Self, str] = Reference(str)
+    """UltraDNS account username."""
+    description: Reference[Self, str] = Reference(str)
+    """Short description of this DNS server."""
+    password: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """UltraDNS account password."""
+    endpoint: NullReference[Self, str] = NullReference(str, default=None)
+    """Optional REST API endpoint override."""
+    timeout: Reference[Self, int] = Reference(int, default=30000)
+    """
+    Request timeout for the DNS server.
+
+    In milliseconds.
+    """
+    ttl: Reference[Self, int] = Reference(int, default=300000)
+    """
+    The TTL for new DNS record.
+
+    In milliseconds.
+    """
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
+    """
+    How often to check for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
+    """
+    How long to wait for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Initial delay before first propagation check (useful for slow providers).
+
+    In milliseconds.
+    """
+    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """Identifier for the tenant this DNS server belongs to."""
+
+
+class DnsServerVercel(DataType):
+    """Vercel."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["Vercel"]] = Reference(
+        Literal["Vercel"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    description: Reference[Self, str] = Reference(str)
+    """Short description of this DNS server."""
+    auth_token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """Vercel auth token."""
+    team_id: NullReference[Self, str] = NullReference(str, default=None)
+    """Optional team ID to scope API requests to."""
+    timeout: Reference[Self, int] = Reference(int, default=30000)
+    """
+    Request timeout for the DNS server.
+
+    In milliseconds.
+    """
+    ttl: Reference[Self, int] = Reference(int, default=300000)
+    """
+    The TTL for new DNS record.
+
+    In milliseconds.
+    """
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
+    """
+    How often to check for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
+    """
+    How long to wait for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Initial delay before first propagation check (useful for slow providers).
+
+    In milliseconds.
+    """
+    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """Identifier for the tenant this DNS server belongs to."""
+
+
+class DnsServerVolcengine(DataType):
+    """Volcano Engine."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["Volcengine"]] = Reference(
+        Literal["Volcengine"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    access_key: Reference[Self, str] = Reference(str)
+    """Volcengine access key."""
+    description: Reference[Self, str] = Reference(str)
+    """Short description of this DNS server."""
+    secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """Volcengine secret key."""
+    region: NullReference[Self, str] = NullReference(str, default=None)
+    """Optional regional endpoint."""
+    host: NullReference[Self, str] = NullReference(str, default=None)
+    """Optional API host override."""
+    scheme: NullReference[Self, str] = NullReference(str, default=None)
+    """Optional URL scheme (http or https)."""
+    timeout: Reference[Self, int] = Reference(int, default=30000)
+    """
+    Request timeout for the DNS server.
+
+    In milliseconds.
+    """
+    ttl: Reference[Self, int] = Reference(int, default=300000)
+    """
+    The TTL for new DNS record.
+
+    In milliseconds.
+    """
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
+    """
+    How often to check for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
+    """
+    How long to wait for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Initial delay before first propagation check (useful for slow providers).
+
+    In milliseconds.
+    """
+    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """Identifier for the tenant this DNS server belongs to."""
+
+
+class DnsServerWebSupport(DataType):
+    """WebSupport."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["WebSupport"]] = Reference(
+        Literal["WebSupport"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    api_key: Reference[Self, str] = Reference(str)
+    """WebSupport API key."""
+    description: Reference[Self, str] = Reference(str)
+    """Short description of this DNS server."""
+    secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """WebSupport API secret."""
+    timeout: Reference[Self, int] = Reference(int, default=30000)
+    """
+    Request timeout for the DNS server.
+
+    In milliseconds.
+    """
+    ttl: Reference[Self, int] = Reference(int, default=300000)
+    """
+    The TTL for new DNS record.
+
+    In milliseconds.
+    """
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
+    """
+    How often to check for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
+    """
+    How long to wait for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Initial delay before first propagation check (useful for slow providers).
+
+    In milliseconds.
+    """
+    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """Identifier for the tenant this DNS server belongs to."""
+
+
+class DnsServerPowerDns(DataType):
+    """PowerDNS Authoritative."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["PowerDns"]] = Reference(
+        Literal["PowerDns"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    description: Reference[Self, str] = Reference(str)
+    """Short description of this DNS server."""
+    endpoint: NullReference[Self, str] = NullReference(str, default=None)
+    """Base URL of the PowerDNS HTTP API (defaults to http://localhost:8081)."""
+    server_id: NullReference[Self, str] = NullReference(str, default=None)
+    """PowerDNS server ID used in API paths (defaults to localhost)."""
+    api_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
+    """PowerDNS API key."""
+    timeout: Reference[Self, int] = Reference(int, default=30000)
+    """
+    Request timeout for the DNS server.
+
+    In milliseconds.
+    """
+    ttl: Reference[Self, int] = Reference(int, default=300000)
+    """
+    The TTL for new DNS record.
+
+    In milliseconds.
+    """
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
+    """
+    How often to check for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
+    """
+    How long to wait for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Initial delay before first propagation check (useful for slow providers).
+
+    In milliseconds.
+    """
+    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """Identifier for the tenant this DNS server belongs to."""
+
+
+class SqlAuthStoreDefault(DataType):
+    """Use data store (SQL only)."""
+
+    data_type: Reference[Self, Literal["Default"]] = Reference(
+        Literal["Default"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+
+
+class SqliteStore(DataType):
+    """SQLite."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["Sqlite"]] = Reference(
+        Literal["Sqlite"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    path: Reference[Self, str] = Reference(str)
+    """Path to the SQLite data directory."""
+    pool_workers: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Number of worker threads to use for the store, defaults to the number of cores.
+    """
+    pool_max_connections: Reference[Self, int] = Reference(int, default=10)
+    """Maximum number of connections to the store."""
+
+
+class SqlDirectory(DataType):
+    """SQL Database."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["Sql"]] = Reference(
+        Literal["Sql"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    description: Reference[Self, str] = Reference(str)
+    """Short description of this directory."""
+    store: Reference[Self, SqlAuthStore] = Reference(SqlAuthStore, default=...)
+    """Storage backend where accounts and groups are stored."""
+    column_email: Reference[Self, str] = Reference(str, default="name")
+    """
+    Column name for e-mail address. Optional, you can use instead a query to obtain the
+    account's addresses.
+    """
+    column_secret: Reference[Self, str] = Reference(str, default="secret")
+    """Column name for the account password."""
+    column_class: NullReference[Self, str] = NullReference(str, default="type")
+    """Column name for account type."""
+    column_description: NullReference[Self, str] = NullReference(
+        str, default="description"
+    )
+    """Column name for account full name or description."""
+    query_login: Reference[Self, str] = Reference(
+        str,
+        default=(
+            "SELECT name, secret, description, type FROM accounts WHERE name = $1"
+        ),
+    )
+    """Query to obtain the account details by login e-mail address."""
+    query_recipient: Reference[Self, str] = Reference(
+        str,
+        default=(
+            "SELECT name, secret, description, type FROM accounts WHERE "
+            "name = $1 AND active = true"
+        ),
+    )
+    """Query to obtain the account details by recipient e-mail address or alias."""
+    query_member_of: NullReference[Self, str] = NullReference(
+        str, default="SELECT member_of FROM group_members WHERE name = $1"
+    )
+    """Query to obtain the groups an account is member of."""
+    query_email_aliases: NullReference[Self, str] = NullReference(
+        str, default="SELECT address FROM emails WHERE name = $1"
+    )
+    """Query to obtain the e-mail aliases of an account."""
+    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """
+    Identifier for the tenant this directory belongs to.
 
     Enterprise feature.
     """
+
+
+class SecretTextValue(DataType):
+    """Secret value."""
+
+    data_type: Reference[Self, Literal["Text"]] = Reference(
+        Literal["Text"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    secret: Reference[Self, str] = Reference(str)
+    """Password or secret value."""
+
+
+class DnsServerGoogleCloudDns(DataType):
+    """Google Cloud DNS."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["GoogleCloudDns"]] = Reference(
+        Literal["GoogleCloudDns"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    project_id: Reference[Self, str] = Reference(str)
+    """The Google Cloud project ID that owns the managed zone."""
+    description: Reference[Self, str] = Reference(str)
+    """Short description of this DNS server."""
+    service_account_json: Reference[Self, SecretText] = Reference(
+        SecretText, default=...
+    )
+    """Service account JSON credentials used to authenticate with Google Cloud."""
+    impersonate_service_account: NullReference[Self, str] = NullReference(
+        str, default=None
+    )
+    """Optional service account email to impersonate."""
+    managed_zone: NullReference[Self, str] = NullReference(str, default=None)
+    """Managed zone name (resolved automatically by longest suffix match if not set)."""
+    private_zone: Reference[Self, bool] = Reference(bool, default=...)
+    """Whether to restrict zone resolution to private zones only."""
+    timeout: Reference[Self, int] = Reference(int, default=30000)
+    """
+    Request timeout for the DNS server.
+
+    In milliseconds.
+    """
+    ttl: Reference[Self, int] = Reference(int, default=300000)
+    """
+    The TTL for new DNS record.
+
+    In milliseconds.
+    """
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
+    """
+    How often to check for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
+    """
+    How long to wait for DNS records to propagate.
+
+    In milliseconds.
+    """
+    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
+    """
+    Initial delay before first propagation check (useful for slow providers).
+
+    In milliseconds.
+    """
+    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerOracleCloud(DataType):
@@ -3861,7 +3079,7 @@ class DnsServerOracleCloud(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -3880,123 +3098,7 @@ class DnsServerOracleCloud(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class DnsServerPlesk(DataType):
-    """Plesk."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Plesk"]] = Reference(
-        Literal["Plesk"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    url: Reference[Self, str] = Reference(str)
-    """Base URL of the Plesk server (e.g. https://host:8443)."""
-    description: Reference[Self, str] = Reference(str)
-    """Short description of this DNS server."""
-    api_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """Plesk API key."""
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for the DNS server.
-
-    In milliseconds.
-    """
-    ttl: Reference[Self, int] = Reference(int, default=300000)
-    """
-    The TTL for new DNS record.
-
-    In milliseconds.
-    """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
-    """
-    How often to check for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
-    """
-    How long to wait for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Initial delay before first propagation check (useful for slow providers).
-
-    In milliseconds.
-    """
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class DnsServerTencentCloud(DataType):
-    """Tencent Cloud DNSPod."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["TencentCloud"]] = Reference(
-        Literal["TencentCloud"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    access_key_id: Reference[Self, str] = Reference(str)
-    """Tencent Cloud SecretId that identifies the API key."""
-    description: Reference[Self, str] = Reference(str)
-    """Short description of this DNS server."""
-    secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """Tencent Cloud secret key."""
-    session_token: Reference[Self, SecretKeyOptional] = Reference(
-        SecretKeyOptional, default=...
-    )
-    """Optional STS session token for temporary credentials."""
-    region: NullReference[Self, str] = NullReference(str, default=None)
-    """Optional regional endpoint."""
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for the DNS server.
-
-    In milliseconds.
-    """
-    ttl: Reference[Self, int] = Reference(int, default=300000)
-    """
-    The TTL for new DNS record.
-
-    In milliseconds.
-    """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
-    """
-    How often to check for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
-    """
-    How long to wait for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Initial delay before first propagation check (useful for slow providers).
-
-    In milliseconds.
-    """
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerTransip(DataType):
@@ -4026,7 +3128,7 @@ class DnsServerTransip(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -4045,231 +3147,7 @@ class DnsServerTransip(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class DnsServerUltraDns(DataType):
-    """UltraDNS."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["UltraDns"]] = Reference(
-        Literal["UltraDns"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    username: Reference[Self, str] = Reference(str)
-    """UltraDNS account username."""
-    description: Reference[Self, str] = Reference(str)
-    """Short description of this DNS server."""
-    password: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """UltraDNS account password."""
-    url: NullReference[Self, str] = NullReference(str, default=None)
-    """Optional REST API base URL override."""
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for the DNS server.
-
-    In milliseconds.
-    """
-    ttl: Reference[Self, int] = Reference(int, default=300000)
-    """
-    The TTL for new DNS record.
-
-    In milliseconds.
-    """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
-    """
-    How often to check for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
-    """
-    How long to wait for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Initial delay before first propagation check (useful for slow providers).
-
-    In milliseconds.
-    """
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class DnsServerVercel(DataType):
-    """Vercel."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Vercel"]] = Reference(
-        Literal["Vercel"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    description: Reference[Self, str] = Reference(str)
-    """Short description of this DNS server."""
-    token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """Vercel auth token."""
-    team_id: NullReference[Self, str] = NullReference(str, default=None)
-    """Optional team ID to scope API requests to."""
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for the DNS server.
-
-    In milliseconds.
-    """
-    ttl: Reference[Self, int] = Reference(int, default=300000)
-    """
-    The TTL for new DNS record.
-
-    In milliseconds.
-    """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
-    """
-    How often to check for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
-    """
-    How long to wait for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Initial delay before first propagation check (useful for slow providers).
-
-    In milliseconds.
-    """
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class DnsServerVolcengine(DataType):
-    """Volcano Engine."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Volcengine"]] = Reference(
-        Literal["Volcengine"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    access_key_id: Reference[Self, str] = Reference(str)
-    """Volcengine access key ID."""
-    description: Reference[Self, str] = Reference(str)
-    """Short description of this DNS server."""
-    secret_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """Volcengine secret key."""
-    region: NullReference[Self, str] = NullReference(str, default=None)
-    """Optional regional endpoint."""
-    host: NullReference[Self, str] = NullReference(str, default=None)
-    """Optional API host override."""
-    scheme: NullReference[Self, str] = NullReference(str, default=None)
-    """Optional URL scheme (http or https)."""
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for the DNS server.
-
-    In milliseconds.
-    """
-    ttl: Reference[Self, int] = Reference(int, default=300000)
-    """
-    The TTL for new DNS record.
-
-    In milliseconds.
-    """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
-    """
-    How often to check for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
-    """
-    How long to wait for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Initial delay before first propagation check (useful for slow providers).
-
-    In milliseconds.
-    """
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class DnsServerWebSupport(DataType):
-    """WebSupport."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["WebSupport"]] = Reference(
-        Literal["WebSupport"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    api_key_id: Reference[Self, str] = Reference(str)
-    """WebSupport API key identifier."""
-    description: Reference[Self, str] = Reference(str)
-    """Short description of this DNS server."""
-    secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """WebSupport API secret."""
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for the DNS server.
-
-    In milliseconds.
-    """
-    ttl: Reference[Self, int] = Reference(int, default=300000)
-    """
-    The TTL for new DNS record.
-
-    In milliseconds.
-    """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
-    """
-    How often to check for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
-    """
-    How long to wait for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Initial delay before first propagation check (useful for slow providers).
-
-    In milliseconds.
-    """
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class DnsServerYandexCloud(DataType):
@@ -4299,7 +3177,7 @@ class DnsServerYandexCloud(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -4318,159 +3196,7 @@ class DnsServerYandexCloud(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class DnsServerPowerDns(DataType):
-    """PowerDNS Authoritative."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["PowerDns"]] = Reference(
-        Literal["PowerDns"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    description: Reference[Self, str] = Reference(str)
-    """Short description of this DNS server."""
-    url: NullReference[Self, str] = NullReference(str, default=None)
-    """Base URL of the PowerDNS HTTP API (defaults to http://localhost:8081)."""
-    server_id: NullReference[Self, str] = NullReference(str, default=None)
-    """PowerDNS server ID used in API paths (defaults to localhost)."""
-    api_key: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """PowerDNS API key."""
-    timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Request timeout for the DNS server.
-
-    In milliseconds.
-    """
-    ttl: Reference[Self, int] = Reference(int, default=300000)
-    """
-    The TTL for new DNS record.
-
-    In milliseconds.
-    """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
-    """
-    How often to check for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_timeout: Reference[Self, int] = Reference(int, default=60000)
-    """
-    How long to wait for DNS records to propagate.
-
-    In milliseconds.
-    """
-    propagation_delay: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Initial delay before first propagation check (useful for slow providers).
-
-    In milliseconds.
-    """
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class SqlAuthStoreDefault(DataType):
-    """Use data store (SQL only)."""
-
-    data_type: Reference[Self, Literal["Default"]] = Reference(
-        Literal["Default"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class SqliteStore(DataType):
-    """SQLite."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Sqlite"]] = Reference(
-        Literal["Sqlite"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    path: Reference[Self, str] = Reference(str)
-    """
-    Path to the SQLite database file, created if missing. When a directory is given, the
-    database is stored in it as stalwart.db.
-    """
-    pool_workers: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Number of worker threads to use for the store, defaults to the number of cores.
-    """
-    pool_max_connections: NullReference[Self, int] = NullReference(int, default=None)
-    """
-    Maximum number of connections to the store. When unset, the number of worker
-    threads, between 4 and 16.
-    """
-
-
-class SqlDirectory(DataType):
-    """SQL Database."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Sql"]] = Reference(
-        Literal["Sql"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    description: Reference[Self, str] = Reference(str)
-    """Short description of this directory."""
-    store: Reference[Self, SqlAuthStore] = Reference(SqlAuthStore, default=...)
-    """Storage backend where accounts and groups are stored."""
-    column_email: Reference[Self, str] = Reference(str, default="name")
-    """
-    Column holding the account's primary e-mail address. When the column is missing from
-    the result or does not hold an address, the login name is used as the address at
-    sign-in, and recipient lookups find no aliases or groups.
-    """
-    column_secret: Reference[Self, str] = Reference(str, default="secret")
-    """Column name for the account password."""
-    column_class: NullReference[Self, str] = NullReference(str, default="type")
-    """Column name for account type."""
-    column_description: NullReference[Self, str] = NullReference(
-        str, default="description"
-    )
-    """Column name for account full name or description."""
-    query_login: Reference[Self, str] = Reference(
-        str,
-        default=(
-            "SELECT name, secret, description, type FROM accounts WHERE "
-            "name = $1 AND active = true"
-        ),
-    )
-    """Query to obtain the account details by login e-mail address."""
-    query_recipient: Reference[Self, str] = Reference(
-        str,
-        default=(
-            "SELECT name, secret, description, type FROM accounts WHERE "
-            "name = $1 AND active = true"
-        ),
-    )
-    """Query to obtain the account details by recipient e-mail address or alias."""
-    query_member_of: NullReference[Self, str] = NullReference(
-        str, default="SELECT member_of FROM group_members WHERE name = $1"
-    )
-    """Query to obtain the groups an account is member of."""
-    query_email_aliases: NullReference[Self, str] = NullReference(
-        str, default="SELECT address FROM emails WHERE name = $1"
-    )
-    """Query to obtain the e-mail aliases of an account."""
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this directory belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class HurricaneCredential(DataType):
@@ -4507,7 +3233,7 @@ class DnsServerHurricane(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -4526,11 +3252,7 @@ class DnsServerHurricane(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class JokerAuthApiKey(DataType):
@@ -4582,7 +3304,7 @@ class DnsServerJoker(DataType):
 
     In milliseconds.
     """
-    poll_interval: Reference[Self, int] = Reference(int, default=15000)
+    polling_interval: Reference[Self, int] = Reference(int, default=15000)
     """
     How often to check for DNS records to propagate.
 
@@ -4601,56 +3323,7 @@ class DnsServerJoker(DataType):
     In milliseconds.
     """
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this DNS server belongs to.
-
-    Enterprise feature.
-    """
-
-
-class BrandText(DataType):
-    display_name: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Display name.
-
-    Enterprise feature.
-    """
-    footer_text: NullReference[Self, str] = NullReference(str, default=None)
-    """Footer text."""
-    cookie_notice: NullReference[Self, str] = NullReference(str, default=None)
-    """Cookie notice."""
-
-
-class PublicLinkText(DataType):
-    label: NullReference[Self, str] = NullReference(str, default=None)
-    """Label shown to visitors."""
-    url: NullReference[Self, str] = NullReference(str, default=None)
-    """Address of the page in this language."""
-    text: NullReference[Self, str] = NullReference(str, default=None)
-    """Text shown on the public about page."""
-
-
-class PublicLink(DataType):
-    kind: Reference[Self, PublicLinkKind | str] = Reference(
-        PublicLinkKind | str, default=PublicLinkKind.OTHER
-    )
-    """What the link points to; decides its default label and where it is shown."""
-    label: NullReference[Self, str] = NullReference(str, default=None)
-    """Label shown to visitors. When empty, the default label of the kind is used."""
-    url: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Address of the page. Use mailto: for contact addresses. A link needs an address, a
-    text or both.
-    """
-    text: NullReference[Self, str] = NullReference(str, default=None)
-    """Text shown on the public about page instead of, or in addition to, the link."""
-    translations: DictReference[Self, Locale | str, PublicLinkText] = DictReference(
-        Locale | str, PublicLinkText, default=...
-    )
-    """
-    Label, address and text in other languages, chosen like the brand translations;
-    empty fields use the values above.
-    """
+    """Identifier for the tenant this DNS server belongs to."""
 
 
 class RedisStore(DataType):
@@ -4664,14 +3337,12 @@ class RedisStore(DataType):
     """The variant this is, its `@type`."""
     url: Reference[Self, str] = Reference(str, default="redis://127.0.0.1")
     """URL of the Redis server."""
-    connect_timeout: Reference[Self, int] = Reference(int, default=10000)
+    timeout: Reference[Self, int] = Reference(int, default=10000)
     """
-    Maximum time to wait for a new connection to the Redis server to be established.
+    Connection timeout to the database.
 
     In milliseconds.
     """
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Allow invalid TLS certificates when connecting to the Redis server."""
     pool_max_connections: Reference[Self, int] = Reference(int, default=10)
     """Maximum number of connections to the store."""
     pool_timeout_create: NullReference[Self, int] = NullReference(int, default=30000)
@@ -4705,19 +3376,17 @@ class RedisClusterStore(DataType):
     """The variant this is, its `@type`."""
     urls: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
     """URL(s) of the Redis server(s)."""
-    connect_timeout: Reference[Self, int] = Reference(int, default=10000)
+    timeout: Reference[Self, int] = Reference(int, default=10000)
     """
-    Maximum time to wait for a new connection to the Redis server to be established.
+    Connection timeout to the database.
 
     In milliseconds.
     """
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Allow invalid TLS certificates when connecting to the Redis server."""
     protocol_version: Reference[Self, RedisProtocol | str] = Reference(
         RedisProtocol | str, default=RedisProtocol.RESP2
     )
     """Protocol Version."""
-    auth_username: NullReference[Self, str] = NullReference(str, default=None)
+    auth_username: NullReference[Self, str] = NullReference(str, default="stalwart")
     """Username to connect to the store."""
     auth_secret: Reference[Self, SecretKeyOptional] = Reference(
         SecretKeyOptional, default=...
@@ -4774,19 +3443,17 @@ class RedisSentinelStore(DataType):
     """Address(es) of the Sentinel node(s)."""
     service_name: Reference[Self, str] = Reference(str, default="mymaster")
     """Name of the monitored master (service) to query via the Sentinels."""
-    connect_timeout: Reference[Self, int] = Reference(int, default=10000)
+    timeout: Reference[Self, int] = Reference(int, default=10000)
     """
-    Maximum time to wait for a new connection to the Redis server to be established.
+    Connection timeout to the database.
 
     In milliseconds.
     """
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Allow invalid TLS certificates when connecting to the Redis server."""
     protocol_version: Reference[Self, RedisProtocol | str] = Reference(
         RedisProtocol | str, default=RedisProtocol.RESP2
     )
     """Protocol Version."""
-    auth_username: NullReference[Self, str] = NullReference(str, default=None)
+    auth_username: NullReference[Self, str] = NullReference(str, default="stalwart")
     """Username to connect to the data nodes."""
     auth_secret: Reference[Self, SecretKeyOptional] = Reference(
         SecretKeyOptional, default=...
@@ -4820,107 +3487,13 @@ class RedisSentinelStore(DataType):
     """
 
 
-class KeepTlsDisabled(DataType):
-    """Plaintext, authenticated with the cluster secret."""
+class SecretTextOptionalNone(DataType):
+    """No secret."""
 
-    data_type: Reference[Self, Literal["Disabled"]] = Reference(
-        Literal["Disabled"], attr_name="@type", init=False
+    data_type: Reference[Self, Literal["None"]] = Reference(
+        Literal["None"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-
-
-class KeepTlsRawPublicKeys(DataType):
-    """Mutual TLS with raw public keys."""
-
-    data_type: Reference[Self, Literal["RawPublicKeys"]] = Reference(
-        Literal["RawPublicKeys"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    key_path: Reference[Self, str] = Reference(str)
-    """Path of this node's private key file, in PEM or DER format."""
-    server_keys_path: Reference[Self, str] = Reference(str)
-    """
-    Path of the PEM file listing the public keys of the Stalwart Keep servers to accept.
-    """
-
-
-class KeepTlsAuthority(DataType):
-    """Mutual TLS with certificates from a cluster CA."""
-
-    data_type: Reference[Self, Literal["Authority"]] = Reference(
-        Literal["Authority"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    ca_path: Reference[Self, str] = Reference(str)
-    """Path of the cluster CA certificate file."""
-    cert_path: Reference[Self, str] = Reference(str)
-    """Path of this node's certificate chain file."""
-    key_path: Reference[Self, str] = Reference(str)
-    """Path of this node's private key file."""
-    server_name: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Name the server certificates must carry. Leave empty to use the host of each server.
-    """
-
-
-class KeepStore(DataType):
-    """Stalwart Keep."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Keep"]] = Reference(
-        Literal["Keep"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    hosts: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
-    """
-    Stalwart Keep servers to connect to, as host:port pairs. With cluster discovery
-    these are the seeds from which the members are learned; without it only the first
-    one is used.
-    """
-    cluster_discovery: Reference[Self, bool] = Reference(bool, default=...)
-    """
-    Learn the members of a Stalwart Keep cluster from the servers listed and place each
-    key on the member that owns it. Requires the cluster secret.
-    """
-    secret: Reference[Self, SecretKeyOptional] = Reference(
-        SecretKeyOptional, default=...
-    )
-    """
-    Cluster secret, as 32 hexadecimal digits. Required for cluster discovery and for
-    connections without TLS. When set, each request is sent directly to the shard that
-    owns its key.
-    """
-    tls: Reference[Self, KeepTls] = Reference(KeepTls, default=...)
-    """How connections to Stalwart Keep are protected and authenticated."""
-    connections: Reference[Self, int] = Reference(int, default=16)
-    """Number of connections per server when no cluster secret is set."""
-    shard_connections: Reference[Self, int] = Reference(int, default=2)
-    """Number of connections per server shard when the cluster secret is set."""
-    stream_mode: Reference[Self, KeepStreamMode | str] = Reference(
-        KeepStreamMode | str, default=KeepStreamMode.EVERYWHERE
-    )
-    """Which servers carry cluster events when this store is the cluster coordinator."""
-    connect_timeout: Reference[Self, int] = Reference(int, default=5000)
-    """
-    Maximum time to wait for the servers when the store is opened, and for a connection
-    to be established.
-
-    In milliseconds.
-    """
-    attempt_timeout: Reference[Self, int] = Reference(int, default=1000)
-    """
-    Maximum time to wait for the reply to one attempt of a request.
-
-    In milliseconds.
-    """
-    deadline: Reference[Self, int] = Reference(int, default=5000)
-    """
-    Maximum time a request may take over all its attempts. Must not be shorter than the
-    attempt timeout.
-
-    In milliseconds.
-    """
 
 
 class DmarcExtension(DataType):
@@ -5023,7 +3596,7 @@ class DmarcReport(DataType):
     """Additional contact information for the reporting organization."""
     generator: NullReference[Self, str] = NullReference(str, default=None)
     """Name and version of the software that generated the report."""
-    date_range_start: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
+    date_range_begin: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
     """Start of the reporting period."""
     date_range_end: Reference[Self, UTCDate] = Reference(UTCDate, default=...)
     """End of the reporting period."""
@@ -5069,6 +3642,17 @@ class DmarcReport(DataType):
         str, DmarcExtension, default=...
     )
     """Custom vendor-specific extensions to the report."""
+
+
+class Rate(DataType):
+    count: Reference[Self, int] = Reference(int, default=0)
+    """Count."""
+    period: Reference[Self, int] = Reference(int, default=0)
+    """
+    Period.
+
+    In milliseconds.
+    """
 
 
 class ShardedInMemoryStore(DataType):

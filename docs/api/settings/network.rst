@@ -10,7 +10,7 @@ The objects under Settings › Network in Stalwart's WebUI.
      - What it is
      - Methods
    * - :doc:`SystemSettings <../objects/system_settings>`
-     - Configures core server settings including hostname and network services.
+     - Configures core server settings including hostname, thread pool, and network services.
      - ``get``, ``set``
    * - :doc:`NetworkListener <../objects/network_listener>`
      - Defines a network listener for accepting incoming connections.
@@ -29,12 +29,6 @@ The objects under Settings › Network in Stalwart's WebUI.
      - ``get``, ``set``
    * - :doc:`WebDav <../objects/web_dav>`
      - Configures WebDAV protocol settings including property limits and locking.
-     - ``get``, ``set``
-   * - :doc:`Exchange <../objects/exchange>`
-     - Configures the Exchange protocols: Exchange Web Services (EWS), Exchange ActiveSync (EAS), MAPI over HTTP and Exchange Autodiscover.
-     - ``get``, ``set``
-   * - :doc:`Metadata <../objects/metadata>`
-     - Configures object metadata: JMAP metadata, WebDAV dead properties and IMAP annotations.
      - ``get``, ``set``
    * - :doc:`Asn <../objects/asn>`
      - Configures ASN and geolocation data sources for IP address lookups.
@@ -56,8 +50,6 @@ The objects under Settings › Network in Stalwart's WebUI.
    ../objects/jmap
    ../objects/imap
    ../objects/web_dav
-   ../objects/exchange
-   ../objects/metadata
    ../objects/asn
    ../objects/dns_server
    ../objects/dns_resolver

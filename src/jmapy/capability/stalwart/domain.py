@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from enum import StrEnum
 from typing import Annotated, ClassVar, Literal, Self
@@ -20,23 +20,8 @@ from jmapy.orm.filtering import FilterCondition
 from pydantic import Tag
 
 from jmapy.capability.stalwart._variants import BY_TYPE
-from jmapy.capability.stalwart.common import BrandText, Expression, PublicLink
-from jmapy.capability.stalwart.enums import (
-    BrandColorScheme,
-    BrandCorners,
-    BrandFont,
-    DnsRecordType,
-    Locale,
-)
-
-
-class DkimRsaKeySize(StrEnum):
-    RSA2048 = "rsa2048"
-    """2048 bits."""
-    RSA3072 = "rsa3072"
-    """3072 bits."""
-    RSA4096 = "rsa4096"
-    """4096 bits."""
+from jmapy.capability.stalwart.common import Expression
+from jmapy.capability.stalwart.enums import DnsRecordType
 
 
 class DkimSignatureType(StrEnum):
@@ -48,8 +33,6 @@ class DkimSignatureType(StrEnum):
     """DKIM2 (Ed25519 SHA-256)."""
     DKIM2_RSA_SHA256 = "Dkim2RsaSha256"
     """DKIM2 (RSA SHA-256)."""
-    DKIM2_ML_DSA44 = "Dkim2MlDsa44"
-    """DKIM2 (ML-DSA-44)."""
 
 
 type SubAddressing = Annotated[
@@ -126,18 +109,10 @@ class DkimManagementProperties(DataType):
     )
     """
     Template for generating DKIM selectors during key rotation. Supported variables: -
-    `{algorithm}`: signing algorithm in lowercase (`rsa`, `ed25519`, `mldsa44`) -
-    `{hash}`: hash algorithm (`sha256`, or `none` for ML-DSA-44) - `{version}`: DKIM
-    version number (`1`, `2`) - `{date-<fmt>}`: current UTC date formatted with strftime
-    specifiers (e.g. `{date-%Y%m%d}`) - `{epoch}`: current UTC unix timestamp -
-    `{random}`: random 8-character alphanumeric string.
-    """
-    rsa_key_size: Reference[Self, DkimRsaKeySize | str] = Reference(
-        DkimRsaKeySize | str, default=DkimRsaKeySize.RSA2048
-    )
-    """
-    Size of the RSA keys generated for the RSA signing algorithms. New sizes apply to
-    keys created from then on, at the next rotation or when an RSA algorithm is added.
+    `{algorithm}`: signing algorithm in lowercase (`rsa`, `ed25519`) - `{hash}`: hash
+    algorithm (`sha256`) - `{version}`: DKIM version number (`1`) - `{date-<fmt>}`:
+    current UTC date formatted with chrono strftime (e.g. `{date-%Y%m%d}`) - `{epoch}`:
+    current UTC unix timestamp - `{random}`: random 8-character alphanumeric string.
     """
     rotate_after: Reference[Self, int] = Reference(int, default=7776000000)
     """
@@ -155,8 +130,8 @@ class DkimManagementProperties(DataType):
     """
     delete_after: Reference[Self, int] = Reference(int, default=2592000000)
     """
-    How long to retain old DKIM keys on the server after their DNS record has been
-    removed before deleting them permanently. Requires automatic DNS management.
+    How long to retain old DKIM keys on the server after rotation before deleting them
+    permanently. Requires automatic DNS management.
 
     In milliseconds.
     """
@@ -193,12 +168,11 @@ class CertificateManagementProperties(DataType):
         str, bool, default=...
     )
     """
-    Hostnames to include in the certificate as Subject Alternative Names (SANs),
-    replacing the default names. Enter hostnames only (e.g. `mta-sts`, `autoconfig`),
-    the domain is appended automatically. Entries containing a dot are used as written.
-    To include the apex domain, enter it in full (e.g. `example.org`). Leave empty to
-    use the default names: the domain and a wildcard with DNS-01, otherwise the names
-    Stalwart serves under the domain.
+    Additional hostnames to include in the certificate as Subject Alternative Names
+    (SANs). Enter hostnames only (e.g. `mta-sts`, `autoconfig`), the domain is appended
+    automatically. To include the apex domain, enter it in full (e.g. `example.org`).
+    Leave empty to request a wildcard certificate when possible, or to use the default
+    SANs.
     """
 
 
@@ -231,110 +205,6 @@ class DnsManagementProperties(DataType):
         DnsRecordType | str, bool, default=...
     )
     """Which DNS record types should be automatically published and kept in sync."""
-    allow_subdomain_signing: Reference[Self, bool] = Reference(bool, default=True)
-    """
-    Whether DKIM2 signatures made by a subdomain of this domain may make From addresses
-    at this domain authentic. When disabled, this server does not DKIM2-sign messages
-    from this domain with a subdomain, and the DKIM2 domain policy record is published
-    with the strict flag when the dkim2Policy record type is selected. With manual DNS
-    management, the policy record found in DNS decides instead.
-    """
-
-
-class Brand(DataType):
-    display_name: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Name shown in the brand bar, page titles and as the sender name of system emails.
-
-    Enterprise feature.
-    """
-    logo: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    URL or base64-encoded logo for light backgrounds (PNG, JPEG, WebP or SVG, up to 256
-    KB).
-
-    Enterprise feature.
-    """
-    logo_dark: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    URL or base64-encoded logo for dark backgrounds. When empty, the light logo is used.
-
-    Enterprise feature.
-    """
-    icon: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    URL or base64-encoded square PNG used as the favicon and as the logo in emails, at
-    least 128x128 pixels and up to 64 KB. When empty, it is derived from the logo on
-    pages and the built-in icon is used in emails.
-
-    Enterprise feature.
-    """
-    accent_color: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Accent colour of buttons, links and highlights in light mode and in emails. Text on
-    it is black or white, whichever has the higher contrast.
-
-    Enterprise feature.
-    """
-    accent_color_dark: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Accent colour in dark mode. When empty, a lighter shade of the light accent is used.
-
-    Enterprise feature.
-    """
-    font: NullReference[Self, BrandFont | str] = NullReference(
-        BrandFont | str, default=None
-    )
-    """
-    Typeface of the public pages. Emails always use the system typeface.
-
-    Enterprise feature.
-    """
-    corners: NullReference[Self, BrandCorners | str] = NullReference(
-        BrandCorners | str, default=None
-    )
-    """
-    Corner style of buttons, inputs and cards.
-
-    Enterprise feature.
-    """
-    color_scheme: NullReference[Self, BrandColorScheme | str] = NullReference(
-        BrandColorScheme | str, default=None
-    )
-    """
-    Colour scheme of the public pages before the visitor picks one.
-
-    Enterprise feature.
-    """
-    footer_text: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Short text shown in the footer of public pages and emails, such as the company name
-    and registration number.
-    """
-    links: DictReference[Self, str, PublicLink] = DictReference(
-        str, PublicLink, default=...
-    )
-    """
-    Links shown in the footer and about page of public pages and in email footers, such
-    as the privacy notice, imprint, terms or support. When empty, the links of the level
-    above are used.
-    """
-    cookie_notice: NullReference[Self, str] = NullReference(str, default=None)
-    """Cookie notice shown on the first visit to a public page."""
-    hide_powered_by: NullReference[Self, bool] = NullReference(bool, default=None)
-    """
-    Hide the Powered by Stalwart footer.
-
-    Enterprise feature.
-    """
-    translations: DictReference[Self, Locale | str, BrandText] = DictReference(
-        Locale | str, BrandText, default=...
-    )
-    """
-    Display name, footer text and cookie notice in other languages. Visitors and email
-    recipients get the translation of their language, then of another region of it, then
-    the fields above. Each translated field follows the access of its field.
-    """
 
 
 class Domain(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
@@ -348,7 +218,7 @@ class Domain(GettableData, SettableData, QueryableData, DataType):  # pyright: i
     """Domain name."""
     aliases: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
     """List of additional domain names that are aliases of this domain."""
-    enable: Reference[Self, bool] = Reference(bool, default=True)
+    is_enabled: Reference[Self, bool] = Reference(bool, default=True)
     """Whether this domain is enabled."""
     member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
     """
@@ -413,17 +283,13 @@ class Domain(GettableData, SettableData, QueryableData, DataType):  # pyright: i
     Email address to receive DMARC, TLS-RPT and CAA reports for this domain, or null to
     not receive reports.
     """
-    public_hostname: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Host name that serves this domain's public pages, such as booking and poll pages,
-    for example pages.example.com. Links on it omit the domain.
-    """
     description: NullReference[Self, str] = NullReference(str, default=None)
     """Description of the domain."""
-    branding: Reference[Self, Brand] = Reference(Brand, default=...)
+    logo: NullReference[Self, str] = NullReference(str, default=None)
     """
-    Branding of this domain's login and public pages and of the emails of its accounts;
-    empty fields use the tenant and server branding.
+    URL or base64-encoded image representing the domain.
+
+    Enterprise feature.
     """
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Creation date of the domain."""

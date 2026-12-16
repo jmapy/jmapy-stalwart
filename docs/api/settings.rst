@@ -18,14 +18,12 @@ The server's configuration: its listeners and protocols, storage, authentication
    settings/files-sharing
    settings/sieve
    settings/security
-   settings/encryption
    settings/lookups
    settings/telemetry
    objects/search
    objects/task_manager
    objects/ai_model
    objects/application
-   objects/branding
    objects/enterprise
 
 Network
@@ -38,7 +36,7 @@ Network
      - What it is
      - Methods
    * - :doc:`SystemSettings <objects/system_settings>`
-     - Configures core server settings including hostname and network services.
+     - Configures core server settings including hostname, thread pool, and network services.
      - ``get``, ``set``
    * - :doc:`NetworkListener <objects/network_listener>`
      - Defines a network listener for accepting incoming connections.
@@ -57,12 +55,6 @@ Network
      - ``get``, ``set``
    * - :doc:`WebDav <objects/web_dav>`
      - Configures WebDAV protocol settings including property limits and locking.
-     - ``get``, ``set``
-   * - :doc:`Exchange <objects/exchange>`
-     - Configures the Exchange protocols: Exchange Web Services (EWS), Exchange ActiveSync (EAS), MAPI over HTTP and Exchange Autodiscover.
-     - ``get``, ``set``
-   * - :doc:`Metadata <objects/metadata>`
-     - Configures object metadata: JMAP metadata, WebDAV dead properties and IMAP annotations.
      - ``get``, ``set``
    * - :doc:`Asn <objects/asn>`
      - Configures ASN and geolocation data sources for IP address lookups.
@@ -265,8 +257,8 @@ Spam Filter
    * - :doc:`SpamClassifier <objects/spam_classifier>`
      - Configures the spam classifier model, training parameters, and auto-learning settings.
      - ``get``, ``set``
-   * - :doc:`SpamAi <objects/spam_ai>`
-     - Configures the AI spam classifier. Spam rules whose condition references an AI\_ tag, directly or through a tag emitted by another such rule, run after the classifier; all other rules run before it. Rules that build tag names dynamically are not detected. *Enterprise.*
+   * - :doc:`SpamLlm <objects/spam_llm>`
+     - Configures the LLM-based spam classifier. *Enterprise.*
      - ``get``, ``set``
    * - :doc:`SpamPyzor <objects/spam_pyzor>`
      - Configures the Pyzor collaborative spam detection service.
@@ -300,7 +292,7 @@ Email
      - What it is
      - Methods
    * - :doc:`Email <objects/email>`
-     - Configures email message limits, compression, and default folder settings.
+     - Configures email message limits, encryption, compression, and default folder settings.
      - ``get``, ``set``
 
 Calendar & Contacts
@@ -321,9 +313,6 @@ Calendar & Contacts
    * - :doc:`CalendarAlarm <objects/calendar_alarm>`
      - Configures calendar alarm email notifications.
      - ``get``, ``set``
-   * - :doc:`VideoProvider <objects/video_provider>`
-     - Defines a video conferencing service that creates meeting rooms for bookings and finalized polls. Invitations carry a stable server link that sends hosts and guests to the room with their own role.
-     - ``get``, ``set``, ``query``
    * - :doc:`AddressBook <objects/address_book>`
      - Configures address book and contact storage settings.
      - ``get``, ``set``
@@ -338,7 +327,7 @@ Files & Sharing
      - What it is
      - Methods
    * - :doc:`FileStorage <objects/file_storage>`
-     - Configures file storage limits, compression and encryption.
+     - Configures file storage limits.
      - ``get``, ``set``
    * - :doc:`Sharing <objects/sharing>`
      - Configures sharing settings for calendars, address books, and files.
@@ -385,28 +374,6 @@ Security
      - Defines an allowed IP address or network range.
      - ``get``, ``set``, ``query``
 
-Encryption
-----------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Object
-     - What it is
-     - Methods
-   * - :doc:`Encryption <objects/encryption>`
-     - Configures encryption at rest and the encryption gateway.
-     - ``get``, ``set``
-   * - :doc:`ExternalPublicKey <objects/external_public_key>`
-     - Public key of a remote recipient used by the encryption gateway, entered manually, kept up to date from a discovery method or learned from received mail.
-     - ``get``, ``set``, ``query``
-   * - :doc:`SmimeTrustAnchor <objects/smime_trust_anchor>`
-     - Additional certificate authority trusted when validating recipient S/MIME certificates.
-     - ``get``, ``set``, ``query``
-   * - :doc:`SymmetricKey <objects/symmetric_key>`
-     - Defines a symmetric key used to encrypt blobs at rest. Blobs encrypted with a key cannot be read without it, so keys can only be deleted by the recovery administrator.
-     - ``get``, ``set``, ``query``
-
 Lookups
 -------
 
@@ -447,9 +414,6 @@ Telemetry
    * - :doc:`Alert <objects/alert>`
      - Defines an alert rule triggered by metric conditions. *Enterprise.*
      - ``get``, ``set``, ``query``
-   * - :doc:`MessagingGateway <objects/messaging_gateway>`
-     - Defines an account that sends text and chat messages, used by alert channels. *Enterprise.*
-     - ``get``, ``set``, ``query``
    * - :doc:`EventTracingLevel <objects/event_tracing_level>`
      - Defines a custom logging level override for a specific event type.
      - ``get``, ``set``, ``query``
@@ -464,20 +428,17 @@ More
      - What it is
      - Methods
    * - :doc:`Search <objects/search>`
-     - Configures full-text search indexing for emails, calendars, contacts, files, and tracing.
+     - Configures full-text search indexing for emails, calendars, contacts, and tracing.
      - ``get``, ``set``
    * - :doc:`TaskManager <objects/task_manager>`
-     - Configures how background tasks are retried after transient failures.
+     - Configures task execution settings including retry strategies.
      - ``get``, ``set``
    * - :doc:`AiModel <objects/ai_model>`
-     - Defines an AI model endpoint used by AI-assisted features such as the spam classifier and the Sieve llm\_prompt function. *Enterprise.*
+     - Defines an AI model endpoint for LLM-based features. *Enterprise.*
      - ``get``, ``set``, ``query``
    * - :doc:`Application <objects/application>`
      - Defines a web application served by the server.
      - ``get``, ``set``, ``query``
-   * - :doc:`Branding <objects/branding>`
-     - Server-wide branding of the login, RSVP and other public pages and of the emails the server sends. Tenants and domains can override each field unless it is locked.
-     - ``get``, ``set``
    * - :doc:`Enterprise <objects/enterprise>`
-     - Configures enterprise licensing.
+     - Configures enterprise licensing and branding settings.
      - ``get``, ``set``

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -18,7 +18,7 @@ from jmapy.orm import (
 
 
 class MtaConnectionIpHost(DataType):
-    local_ip: Reference[Self, str] = Reference(str)
+    source_ip: Reference[Self, str] = Reference(str)
     """
     Local IPv4 and IPv6 address to use when delivering emails to remote SMTP servers.
     """
@@ -83,7 +83,7 @@ class MtaConnectionStrategy(GettableData, SettableData, QueryableData, DataType)
 
     In milliseconds.
     """
-    local_ips: DictReference[Self, str, MtaConnectionIpHost] = DictReference(
+    source_ips: DictReference[Self, str, MtaConnectionIpHost] = DictReference(
         str, MtaConnectionIpHost, default=...
     )
     """

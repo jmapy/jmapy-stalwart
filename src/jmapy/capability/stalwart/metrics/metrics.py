@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import Annotated, ClassVar, Literal, Self
 
@@ -51,23 +51,22 @@ class MetricsOtelHttp(DataType):
         Literal["Http"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    url: Reference[Self, str] = Reference(str)
-    """Base URL of the OpenTelemetry collector; /v1/metrics is appended."""
+    endpoint: Reference[Self, str] = Reference(str)
+    """The endpoint for Open Telemetry."""
     interval: Reference[Self, int] = Reference(int, default=60000)
     """
-    How often metrics are exported to the OpenTelemetry collector.
+    The minimum amount of time that must pass between each push request to the
+    OpenTelemetry endpoint.
 
     In milliseconds.
     """
     timeout: Reference[Self, int] = Reference(int, default=10000)
     """
     Maximum amount of time that Stalwart will wait for a response from the OpenTelemetry
-    collector.
+    endpoint.
 
     In milliseconds.
     """
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether to allow invalid SSL certificates."""
     http_auth: Reference[Self, HttpAuth] = Reference(HttpAuth, default=...)
     """The type of HTTP authentication to use."""
     http_headers: DictReference[Self, str, str] = DictReference(str, str, default=...)
@@ -81,30 +80,22 @@ class MetricsOtelGrpc(DataType):
         Literal["Grpc"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    url: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    URL of the OpenTelemetry collector; when unset, the collector on localhost port 4317
-    is used.
-    """
+    endpoint: NullReference[Self, str] = NullReference(str, default=None)
+    """The endpoint for Open Telemetry."""
     interval: Reference[Self, int] = Reference(int, default=60000)
     """
-    How often metrics are exported to the OpenTelemetry collector.
+    The minimum amount of time that must pass between each push request to the
+    OpenTelemetry endpoint.
 
     In milliseconds.
     """
     timeout: Reference[Self, int] = Reference(int, default=10000)
     """
     Maximum amount of time that Stalwart will wait for a response from the OpenTelemetry
-    collector.
+    endpoint.
 
     In milliseconds.
     """
-    allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
-    """Whether to allow invalid SSL certificates."""
-    http_auth: Reference[Self, HttpAuth] = Reference(HttpAuth, default=...)
-    """The type of HTTP authentication to use."""
-    http_headers: DictReference[Self, str, str] = DictReference(str, str, default=...)
-    """Additional headers to include in HTTP requests."""
 
 
 class MetricsPrometheusDisabled(DataType):
@@ -146,23 +137,6 @@ class Metrics(GettableData, SettableData, DataType):  # pyright: ignore[reportUn
         EventPolicy | str, default=EventPolicy.EXCLUDE
     )
     """How to interpret the metrics list."""
-    service_name: Reference[Self, str] = Reference(str, default="stalwart")
-    """
-    Service name reported to OpenTelemetry collectors by the metrics exporter and the
-    OpenTelemetry tracers.
-    """
-    service_namespace: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Optional service namespace reported to OpenTelemetry collectors by the metrics
-    exporter and the OpenTelemetry tracers.
-    """
-    resource_attributes: DictReference[Self, str, str] = DictReference(
-        str, str, default=...
-    )
-    """
-    Additional resource attributes reported to OpenTelemetry collectors by the metrics
-    exporter and the OpenTelemetry tracers.
-    """
     open_telemetry: Reference[Self, MetricsOtel] = Reference(MetricsOtel, default=...)
     """OpenTelemetry metrics configuration."""
     prometheus: Reference[Self, MetricsPrometheus] = Reference(

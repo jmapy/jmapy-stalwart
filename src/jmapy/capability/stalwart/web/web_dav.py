@@ -1,12 +1,12 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
 from jmapy.models import ID
-from jmapy.orm import DataType, GettableData, Reference, SettableData
+from jmapy.orm import DataType, GettableData, NullReference, Reference, SettableData
 
 
 class WebDav(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
@@ -16,7 +16,7 @@ class WebDav(GettableData, SettableData, DataType):  # pyright: ignore[reportUns
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
-    max_request_size: Reference[Self, int] = Reference(int, default=26214400)
+    request_max_size: Reference[Self, int] = Reference(int, default=26214400)
     """
     Determines the maximum XML size of a WebDAV request that the server will accept.
 
@@ -26,16 +26,21 @@ class WebDav(GettableData, SettableData, DataType):  # pyright: ignore[reportUns
     """Specifies the maximum number of results that a WebDAV query can return."""
     enable_assisted_discovery: Reference[Self, bool] = Reference(bool, default=True)
     """
-    Enables assisted discovery of shared calendars and address books for clients that do
-    not support multiple home sets. When enabled, a PROPFIND on the user's own calendar
-    or address book home also lists the collections shared with the user by other
-    accounts, and the home set properties contain only the user's own home. When
-    disabled, the home set properties list the home of every account that shares
-    collections with the user.
+    Enables assisted discovery of WebDAV shared collections by modifying PROPFIND
+    requests to the root collection. Requests with depth 1 are automatically changed to
+    depth 2, which may cause compatibility issues with some clients that expect the
+    original behavior.
     """
-    max_live_property_size: Reference[Self, int] = Reference(int, default=250)
+    live_property_max_size: Reference[Self, int] = Reference(int, default=250)
     """
     Specifies the maximum size of a WebDAV live property value that the server will
+    accept.
+
+    In bytes.
+    """
+    dead_property_max_size: NullReference[Self, int] = NullReference(int, default=1024)
+    """
+    Specifies the maximum size of a WebDAV dead property value that the server will
     accept.
 
     In bytes.

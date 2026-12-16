@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -56,6 +56,8 @@ class DmarcReportSettings(GettableData, SettableData, DataType):  # pyright: ign
     Email address that will be used in the From header of the DMARC aggregate report
     email.
     """
+    aggregate_subject: Reference[Self, Expression] = Reference(Expression, default=...)
+    """Subject name that will be used in the DMARC aggregate report email."""
     aggregate_dkim_sign_domain: Reference[Self, Expression] = Reference(
         Expression, default=...
     )
@@ -66,7 +68,7 @@ class DmarcReportSettings(GettableData, SettableData, DataType):  # pyright: ign
         Expression, default=...
     )
     """Contact information to be included in the report."""
-    max_aggregate_report_size: Reference[Self, Expression] = Reference(
+    aggregate_max_report_size: Reference[Self, Expression] = Reference(
         Expression, default=...
     )
     """Maximum size of the DMARC aggregate report in bytes."""

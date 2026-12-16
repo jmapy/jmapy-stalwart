@@ -17,7 +17,10 @@ DnsServer
 
 .. automodule:: jmapy.capability.stalwart.dns.dns_server
    :members:
-   :exclude-members: DnsServer
+   :exclude-members: DnsServer, DnsServerDeprecated1
 
    .. autoclass:: DnsServer
+      :members:
+
+   .. autoclass:: DnsServerDeprecated1
       :members:

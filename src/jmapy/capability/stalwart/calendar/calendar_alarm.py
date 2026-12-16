@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -38,8 +38,15 @@ class CalendarAlarm(GettableData, SettableData, DataType):  # pyright: ignore[re
     Specifies the name that will appear in the 'From' field of calendar alarm e-mails,
     providing a recognizable sender name for users.
     """
-    from_address: NullReference[Self, str] = NullReference(str, default=None)
+    from_email: NullReference[Self, str] = NullReference(str, default=None)
     """
     Specifies the e-mail address that will appear in the 'From' field of calendar alarm
     e-mails, ensuring that users can reply to or contact the sender.
+    """
+    template: NullReference[Self, str] = NullReference(str, default=None)
+    """
+    Specifies the HTML template used for rendering calendar alarm e-mails, allowing
+    customization of the alarm notification format.
+
+    Enterprise feature.
     """

@@ -7,7 +7,7 @@ Trace
    * - In the API
      - ``x:Trace``
    * - Methods
-     - ``Trace.get``, ``Trace.query``
+     - ``Trace.get``, ``Trace.set``, ``Trace.query``
    * - Edition
      - Enterprise
    * - In the WebUI

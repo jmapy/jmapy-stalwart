@@ -21,9 +21,6 @@ The objects under Settings › Telemetry in Stalwart's WebUI.
    * - :doc:`Alert <../objects/alert>`
      - Defines an alert rule triggered by metric conditions. *Enterprise.*
      - ``get``, ``set``, ``query``
-   * - :doc:`MessagingGateway <../objects/messaging_gateway>`
-     - Defines an account that sends text and chat messages, used by alert channels. *Enterprise.*
-     - ``get``, ``set``, ``query``
    * - :doc:`EventTracingLevel <../objects/event_tracing_level>`
      - Defines a custom logging level override for a specific event type.
      - ``get``, ``set``, ``query``
@@ -35,5 +32,4 @@ The objects under Settings › Telemetry in Stalwart's WebUI.
    ../objects/metrics
    ../objects/web_hook
    ../objects/alert
-   ../objects/messaging_gateway
    ../objects/event_tracing_level

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v0.16.27 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -28,9 +28,7 @@ class MtaStageAuth(GettableData, SettableData, DataType):  # pyright: ignore[rep
     sasl_mechanisms: Reference[Self, Expression] = Reference(Expression, default=...)
     """
     A list of SASL authentication mechanisms offered to clients, or an empty list to
-    disable authentication. Stalwart supports PLAIN, LOGIN, OAUTHBEARER and XOAUTH2.
-    OAUTHBEARER and XOAUTH2 are never offered on connections without TLS, whatever this
-    expression returns.
+    disable authentication. Stalwart supports PLAIN, LOGIN, and OAUTHBEARER mechanisms.
     """
     max_failures: Reference[Self, Expression] = Reference(Expression, default=...)
     """
