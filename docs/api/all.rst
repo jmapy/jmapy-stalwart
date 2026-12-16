@@ -1,7 +1,7 @@
 Objects A–Z
 ===========
 
-The 140 objects of Stalwart 1.3.0, by name, with what each is called in the API and where the WebUI has it.
+The 124 objects of Stalwart 1.0.3, by name, with what each is called in the API and where the WebUI has it.
 
 .. list-table::
    :header-rows: 1
@@ -63,27 +63,9 @@ The 140 objects of Stalwart 1.3.0, by name, with what each is called in the API 
    * - :doc:`BlockedIp <objects/blocked_ip>`
      - ``x:BlockedIp``
      - Settings › Security
-   * - :doc:`BlockedSender <objects/blocked_sender>`
-     - ``x:BlockedSender``
-     - Account › Filters & Auto-Replies
-   * - :doc:`Booking <objects/booking>`
-     - ``x:Booking``
-     - Account › Scheduling
-   * - :doc:`BookingPage <objects/booking_page>`
-     - ``x:BookingPage``
-     - Account › Scheduling
-   * - :doc:`BookingProfile <objects/booking_profile>`
-     - ``x:BookingProfile``
-     - Account › Calendars
-   * - :doc:`BookingSlot <objects/booking_slot>`
-     - ``x:BookingSlot``
-     - —
    * - :doc:`Bootstrap <objects/bootstrap>`
      - ``x:Bootstrap``
      - —
-   * - :doc:`Branding <objects/branding>`
-     - ``x:Branding``
-     - Settings
    * - :doc:`Cache <objects/cache>`
      - ``x:Cache``
      - Settings › Storage
@@ -96,9 +78,6 @@ The 140 objects of Stalwart 1.3.0, by name, with what each is called in the API 
    * - :doc:`CalendarScheduling <objects/calendar_scheduling>`
      - ``x:CalendarScheduling``
      - Settings › Calendar & Contacts
-   * - :doc:`CalendarSettings <objects/calendar_settings>`
-     - ``x:CalendarSettings``
-     - Account › Calendars
    * - :doc:`Certificate <objects/certificate>`
      - ``x:Certificate``
      - Settings › TLS
@@ -159,9 +138,6 @@ The 140 objects of Stalwart 1.3.0, by name, with what each is called in the API 
    * - :doc:`EventTracingLevel <objects/event_tracing_level>`
      - ``x:EventTracingLevel``
      - Settings › Telemetry
-   * - :doc:`Exchange <objects/exchange>`
-     - ``x:Exchange``
-     - Settings › Network
    * - :doc:`ExternalPublicKey <objects/external_public_key>`
      - ``x:ExternalPublicKey``
      - Settings › Encryption
@@ -192,9 +168,6 @@ The 140 objects of Stalwart 1.3.0, by name, with what each is called in the API 
    * - :doc:`Log <objects/log>`
      - ``x:Log``
      - Management › Observability
-   * - :doc:`MailRule <objects/mail_rule>`
-     - ``x:MailRule``
-     - Account › Filters & Auto-Replies
    * - :doc:`MailingList <objects/mailing_list>`
      - ``x:MailingList``
      - Management › Directory
@@ -207,9 +180,6 @@ The 140 objects of Stalwart 1.3.0, by name, with what each is called in the API 
    * - :doc:`MemoryLookupKeyValue <objects/memory_lookup_key_value>`
      - ``x:MemoryLookupKeyValue``
      - Settings › Lookups
-   * - :doc:`MessagingGateway <objects/messaging_gateway>`
-     - ``x:MessagingGateway``
-     - Settings › Telemetry
    * - :doc:`Metadata <objects/metadata>`
      - ``x:Metadata``
      - Settings › Network
@@ -294,21 +264,9 @@ The 140 objects of Stalwart 1.3.0, by name, with what each is called in the API 
    * - :doc:`OidcProvider <objects/oidc_provider>`
      - ``x:OidcProvider``
      - Settings › Authentication
-   * - :doc:`Passkey <objects/passkey>`
-     - ``x:Passkey``
-     - Account › Credentials
-   * - :doc:`Poll <objects/poll>`
-     - ``x:Poll``
-     - Account › Scheduling
-   * - :doc:`PollResponse <objects/poll_response>`
-     - ``x:PollResponse``
-     - Account › Scheduling
    * - :doc:`PublicKey <objects/public_key>`
      - ``x:PublicKey``
      - Account
-   * - :doc:`PublicOptOut <objects/public_opt_out>`
-     - ``x:PublicOptOut``
-     - Management › Emails
    * - :doc:`QueuedMessage <objects/queued_message>`
      - ``x:QueuedMessage``
      - Management › Emails
@@ -318,9 +276,6 @@ The 140 objects of Stalwart 1.3.0, by name, with what each is called in the API 
    * - :doc:`Role <objects/role>`
      - ``x:Role``
      - Management › Directory
-   * - :doc:`SafeSender <objects/safe_sender>`
-     - ``x:SafeSender``
-     - Account › Filters & Auto-Replies
    * - :doc:`Search <objects/search>`
      - ``x:Search``
      - Settings
@@ -420,9 +375,6 @@ The 140 objects of Stalwart 1.3.0, by name, with what each is called in the API 
    * - :doc:`TracingStore <objects/tracing_store>`
      - ``x:TracingStore``
      - Settings › Storage
-   * - :doc:`VideoProvider <objects/video_provider>`
-     - ``x:VideoProvider``
-     - Settings › Calendar & Contacts
    * - :doc:`WebDav <objects/web_dav>`
      - ``x:WebDav``
      - Settings › Network

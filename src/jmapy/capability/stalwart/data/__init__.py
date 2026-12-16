@@ -1,13 +1,9 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from jmapy.capability.stalwart.data.data_retention import (
-    BackupTarget,
-    BackupTargetDisabled,
-    BackupTargetFileSystem,
-    BackupVerifyMode,
     Cron,
     CronDaily,
     CronHourly,
@@ -21,10 +17,6 @@ from jmapy.capability.stalwart.data.data_store import (
 )
 
 __all__ = [
-    "BackupTarget",
-    "BackupTargetDisabled",
-    "BackupTargetFileSystem",
-    "BackupVerifyMode",
     "Cron",
     "CronDaily",
     "CronHourly",

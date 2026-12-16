@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -29,6 +29,12 @@ class SpamTrainingSample(GettableData, SettableData, QueryableData, DataType):  
 
     It can't be changed once the object is created.
     """
+    account_id: NullReference[Self, ID] = NullReference(ID, default=None)
+    """
+    Identifier of the account associated with this training sample.
+
+    It can't be changed once the object is created.
+    """
     is_spam: Reference[Self, bool] = Reference(bool, default=...)
     """
     Indicates whether the sample is spam (true) or ham (false).
@@ -42,8 +48,6 @@ class SpamTrainingSample(GettableData, SettableData, QueryableData, DataType):  
 
     It can't be changed once the object is created.
     """
-    account_id: NullReference[Self, ID] = NullReference(ID, init=False)
-    """Identifier of the account associated with this training sample."""
     from_: Reference[Self, str] = Reference(str, init=False)
     """
     Email address of the sender of the message associated with this training sample.

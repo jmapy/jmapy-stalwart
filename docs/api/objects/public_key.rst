@@ -15,7 +15,7 @@ PublicKey
    * - Import
      - ``from jmapy.capability.stalwart import PublicKey``
 
-.. automodule:: jmapy.capability.stalwart.public.public_key
+.. automodule:: jmapy.capability.stalwart.public_key
    :members:
    :exclude-members: PublicKey
 

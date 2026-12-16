@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from jmapy.capability.stalwart.task.task import (
     AccountType,
@@ -16,9 +16,6 @@ from jmapy.capability.stalwart.task.task import (
     TaskBlobRecodeEncryptionDisable,
     TaskBlobRecodeEncryptionKeep,
     TaskBlobRecodeKey,
-    TaskBookingMessage,
-    TaskBookingTimeout,
-    TaskBookingTimeoutKind,
     TaskCalendarAlarmEmail,
     TaskCalendarAlarmNotification,
     TaskCalendarItipContents,
@@ -29,8 +26,6 @@ from jmapy.capability.stalwart.task.task import (
     TaskDomainManagement,
     TaskExternalPublicKeyMaintenance,
     TaskMergeThreads,
-    TaskPollAction,
-    TaskPollMessage,
     TaskReportWindow,
     TaskRestoreArchivedItem,
     TaskShareRevokeCleanup,
@@ -67,9 +62,6 @@ __all__ = [
     "TaskBlobRecodeEncryptionDisable",
     "TaskBlobRecodeEncryptionKeep",
     "TaskBlobRecodeKey",
-    "TaskBookingMessage",
-    "TaskBookingTimeout",
-    "TaskBookingTimeoutKind",
     "TaskCalendarAlarmEmail",
     "TaskCalendarAlarmNotification",
     "TaskCalendarItipContents",
@@ -81,8 +73,6 @@ __all__ = [
     "TaskExternalPublicKeyMaintenance",
     "TaskManager",
     "TaskMergeThreads",
-    "TaskPollAction",
-    "TaskPollMessage",
     "TaskReportWindow",
     "TaskRestoreArchivedItem",
     "TaskRetryStrategy",

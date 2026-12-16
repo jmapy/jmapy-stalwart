@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -42,8 +42,12 @@ class OAuthGrant(GettableData, SettableData, QueryableData, DataType):  # pyrigh
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
-    account_id: Reference[Self, ID] = Reference(ID, init=False)
-    """Identifier for the account that granted the authorization."""
+    account_id: Reference[Self, ID] = Reference(ID)
+    """
+    Identifier for the account that granted the authorization.
+
+    It can't be changed once the object is created.
+    """
     client_name: NullReference[Self, str] = NullReference(str, init=False)
     """Name of the application, as provided by the client or its administrator."""
     client_id: Reference[Self, str] = Reference(str, init=False)

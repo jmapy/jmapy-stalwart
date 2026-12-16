@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -23,8 +23,3 @@ class Sharing(GettableData, SettableData, DataType):  # pyright: ignore[reportUn
     """
     allow_directory_queries: Reference[Self, bool] = Reference(bool, default=...)
     """Whether authenticated users can query the directory via WebDAV and JMAP."""
-    list_mailing_lists: Reference[Self, bool] = Reference(bool, default=...)
-    """
-    Whether JMAP principal queries also return mailing lists, so users can find them in
-    directory searches. Requires directory queries to be allowed.
-    """

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Self, cast, override
@@ -24,6 +24,7 @@ from pydantic import Tag
 from jmapy.capability.stalwart._variants import BY_TYPE, returning, with_type
 from jmapy.capability.stalwart.common import (
     AzureStore,
+    FileSystemStore,
     FoundationDbStore,
     MySqlStore,
     PostgreSqlStore,
@@ -38,8 +39,7 @@ type BlobStoreVariant = Annotated[
     | Annotated[FileSystemStore, Tag("FileSystem")]
     | Annotated[FoundationDbStore, Tag("FoundationDb")]
     | Annotated[PostgreSqlStore, Tag("PostgreSql")]
-    | Annotated[MySqlStore, Tag("MySql")]
-    | Annotated[MirroredBlobStore, Tag("Mirrored")],
+    | Annotated[MySqlStore, Tag("MySql")],
     BY_TYPE,
 ]
 """BlobStore of any variant, by its `@type`."""
@@ -67,21 +67,6 @@ class BlobStoreDefault(DataType):
     """The variant this is, its `@type`."""
 
 
-class FileSystemStore(DataType):
-    """Filesystem."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["FileSystem"]] = Reference(
-        Literal["FileSystem"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    path: Reference[Self, str] = Reference(str)
-    """Where to store the data in the server's filesystem."""
-    depth: Reference[Self, int] = Reference(int, default=2)
-    """Maximum depth of nested directories."""
-
-
 class ShardedBlobStore(DataType):
     """Sharded Blob Store."""
 
@@ -95,57 +80,6 @@ class ShardedBlobStore(DataType):
         str, BlobStoreBase, default=...
     )
     """Stores to use for sharding."""
-
-
-class MirroredBlobStore(DataType):
-    """Mirrored Blob Store."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Mirrored"]] = Reference(
-        Literal["Mirrored"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    primary: Reference[Self, BlobStoreBase] = Reference(BlobStoreBase, default=...)
-    """Store that receives every blob and serves reads while it is healthy."""
-    secondary: Reference[Self, BlobStoreBase] = Reference(BlobStoreBase, default=...)
-    """
-    Store that holds a copy of every blob and serves reads when the primary is down or
-    misses a blob.
-    """
-    read_timeout: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Maximum time to wait for one side to return a whole blob before reading from the
-    other side. It covers the full transfer, so set it above the time needed to read the
-    largest blob from the slower store.
-
-    In milliseconds.
-    """
-    write_timeout: Reference[Self, int] = Reference(int, default=10000)
-    """
-    Base time to wait for one side to store or delete a blob before recording it for
-    repair. One second is added for every megabyte written, so large blobs are not cut
-    off on slow links.
-
-    In milliseconds.
-    """
-    failure_threshold: Reference[Self, int] = Reference(int, default=3)
-    """
-    Number of consecutive failures after which a side is considered down and skipped.
-    """
-    down_duration: Reference[Self, int] = Reference(int, default=30000)
-    """
-    Time a side is skipped after reaching the failure threshold before it is tried
-    again.
-
-    In milliseconds.
-    """
-    repair_interval: Reference[Self, int] = Reference(int, default=300000)
-    """
-    How often blobs missed by one side are copied to it or removed from it.
-
-    In milliseconds.
-    """
 
 
 class BlobStore(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
@@ -166,7 +100,6 @@ class BlobStore(GettableData, SettableData, DataType):  # pyright: ignore[report
             "FoundationDb",
             "PostgreSql",
             "MySql",
-            "Mirrored",
         ],
     ] = Reference(
         Literal[
@@ -178,7 +111,6 @@ class BlobStore(GettableData, SettableData, DataType):  # pyright: ignore[report
             "FoundationDb",
             "PostgreSql",
             "MySql",
-            "Mirrored",
         ],
         attr_name="@type",
         init=False,

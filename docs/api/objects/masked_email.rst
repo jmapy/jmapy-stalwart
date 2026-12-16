@@ -8,6 +8,8 @@ MaskedEmail
      - ``x:MaskedEmail``
    * - Methods
      - ``MaskedEmail.get``, ``MaskedEmail.set``, ``MaskedEmail.query``
+   * - Edition
+     - Enterprise
    * - In the WebUI
      - Account › Masked Addresses
    * - Stalwart's reference

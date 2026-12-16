@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -25,11 +25,7 @@ from jmapy.orm.set import Patch
 from pydantic import Tag
 
 from jmapy.capability.stalwart._variants import BY_TYPE, returning, with_type
-from jmapy.capability.stalwart.common import (
-    SecretKey,
-    SecretKeyOptional,
-    TlsClientSettings,
-)
+from jmapy.capability.stalwart.common import SecretKeyOptional
 
 
 class MtaIpStrategy(StrEnum):
@@ -57,15 +53,6 @@ type MtaRouteVariant = Annotated[
     BY_TYPE,
 ]
 """MtaRoute of any variant, by its `@type`."""
-
-
-type MtaRelayAuth = Annotated[
-    Annotated[MtaRelayAuthNone, Tag("None")]
-    | Annotated[MtaRelayAuthBasic, Tag("Basic")]
-    | Annotated[MtaRelayAuthToken, Tag("OAuthToken")]
-    | Annotated[MtaRelayAuthClient, Tag("OAuthClient")],
-    BY_TYPE,
-]
 
 
 class MtaRouteMx(DataType):
@@ -101,94 +88,6 @@ class MtaRouteMx(DataType):
     """
 
 
-class MtaRouteCommon(DataType):
-    """Local Delivery."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Local"]] = Reference(
-        Literal["Local"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    name: Reference[Self, str] = Reference(str)
-    """
-    Short identifier for the route.
-
-    It can't be changed once the object is created.
-    """
-    description: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    A short description of the route, which can be used to identify it in the list of
-    routes.
-    """
-
-
-class MtaRelayAuthNone(DataType):
-    """No authentication."""
-
-    data_type: Reference[Self, Literal["None"]] = Reference(
-        Literal["None"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class MtaRelayAuthBasic(DataType):
-    """Username and password."""
-
-    data_type: Reference[Self, Literal["Basic"]] = Reference(
-        Literal["Basic"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    username: Reference[Self, str] = Reference(str)
-    """The username to use when authenticating with the remote server."""
-    secret: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """The password to use when authenticating with the remote server."""
-
-
-class MtaRelayAuthToken(DataType):
-    """OAuth 2.0 access token."""
-
-    data_type: Reference[Self, Literal["OAuthToken"]] = Reference(
-        Literal["OAuthToken"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    username: NullReference[Self, str] = NullReference(str, default=None)
-    """The username sent with XOAUTH2 or OAUTHBEARER, usually the mailbox address."""
-    token: Reference[Self, SecretKey] = Reference(SecretKey, default=...)
-    """The OAuth 2.0 access token."""
-
-
-class MtaRelayAuthClient(DataType):
-    """OAuth 2.0 token endpoint."""
-
-    data_type: Reference[Self, Literal["OAuthClient"]] = Reference(
-        Literal["OAuthClient"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    token_url: Reference[Self, str] = Reference(str)
-    """The token endpoint of the authorization server."""
-    client_id: Reference[Self, str] = Reference(str)
-    """The OAuth 2.0 client identifier."""
-    client_secret: Reference[Self, SecretKeyOptional] = Reference(
-        SecretKeyOptional, default=...
-    )
-    """The OAuth 2.0 client secret."""
-    refresh_token: Reference[Self, SecretKeyOptional] = Reference(
-        SecretKeyOptional, default=...
-    )
-    """
-    Refresh token used with the refresh_token grant; when none is set, the
-    client_credentials grant is used.
-    """
-    scope: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Space separated scopes to request, for example
-    https://outlook.office365.com/.default.
-    """
-    username: NullReference[Self, str] = NullReference(str, default=None)
-    """The username sent with XOAUTH2 or OAUTHBEARER, usually the mailbox address."""
-
-
 class MtaRouteRelay(DataType):
     """Relay Host."""
 
@@ -222,15 +121,34 @@ class MtaRouteRelay(DataType):
     """Whether to use TLS encryption for all connections to the remote server."""
     allow_invalid_certs: Reference[Self, bool] = Reference(bool, default=...)
     """Whether to allow connections to servers with invalid TLS certificates."""
-    tls_settings: Reference[Self, TlsClientSettings] = Reference(
-        TlsClientSettings, default=...
+    auth_username: NullReference[Self, str] = NullReference(str, default=None)
+    """The username to use when authenticating with the remote server."""
+    auth_secret: Reference[Self, SecretKeyOptional] = Reference(
+        SecretKeyOptional, default=...
     )
+    """The secret to use when authenticating with the remote server."""
+    description: NullReference[Self, str] = NullReference(str, default=None)
     """
-    Trusted certificate authorities, revocation lists and client certificate used for
-    TLS connections.
+    A short description of the route, which can be used to identify it in the list of
+    routes.
     """
-    auth: Reference[Self, MtaRelayAuth] = Reference(MtaRelayAuth, default=...)
-    """How to authenticate with the remote server."""
+
+
+class MtaRouteCommon(DataType):
+    """Local Delivery."""
+
+    id: Reference[Self, ID] = Reference(ID, init=False)
+    """The id the server gave the object."""
+    data_type: Reference[Self, Literal["Local"]] = Reference(
+        Literal["Local"], attr_name="@type", init=False
+    )
+    """The variant this is, its `@type`."""
+    name: Reference[Self, str] = Reference(str)
+    """
+    Short identifier for the route.
+
+    It can't be changed once the object is created.
+    """
     description: NullReference[Self, str] = NullReference(str, default=None)
     """
     A short description of the route, which can be used to identify it in the list of

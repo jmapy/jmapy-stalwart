@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from jmapy.capability.stalwart.dmarc.dmarc_external_report import DmarcExternalReport
 from jmapy.capability.stalwart.dmarc.dmarc_internal_report import DmarcInternalReport

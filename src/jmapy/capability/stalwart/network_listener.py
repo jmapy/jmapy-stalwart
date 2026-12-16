@@ -1,10 +1,10 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from enum import StrEnum
-from typing import Annotated, ClassVar, Literal, Self
+from typing import ClassVar, Self
 
 from jmapy.models import ID
 from jmapy.orm import (
@@ -16,10 +16,6 @@ from jmapy.orm import (
     Reference,
     SettableData,
 )
-from pydantic import Tag
-
-from jmapy.capability.stalwart._variants import BY_TYPE
-from jmapy.capability.stalwart.common import PublicText, PublicTextOptional
 
 
 class NetworkListenerProtocol(StrEnum):
@@ -69,44 +65,6 @@ class TlsVersion(StrEnum):
     """TLS version 1.3."""
 
 
-type TlsClientAuth = Annotated[
-    Annotated[TlsClientAuthDisabled, Tag("Disabled")]
-    | Annotated[TlsClientAuthRequired, Tag("Required")],
-    BY_TYPE,
-]
-
-
-class TlsClientAuthDisabled(DataType):
-    """Not requested."""
-
-    data_type: Reference[Self, Literal["Disabled"]] = Reference(
-        Literal["Disabled"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class TlsClientAuthRequired(DataType):
-    """Required."""
-
-    data_type: Reference[Self, Literal["Required"]] = Reference(
-        Literal["Required"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    ca_certificates: Reference[Self, PublicText] = Reference(PublicText, default=...)
-    """
-    Certificate authorities in PEM format that issue the client certificates accepted by
-    the listener.
-    """
-    revocation_lists: Reference[Self, PublicTextOptional] = Reference(
-        PublicTextOptional, default=...
-    )
-    """
-    Certificate revocation lists in PEM format; client certificates revoked by any of
-    them are rejected. Certificates issued by an authority without a matching list are
-    accepted.
-    """
-
-
 class NetworkListener(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """Defines a network listener for accepting incoming connections."""
 
@@ -151,13 +109,6 @@ class NetworkListener(GettableData, SettableData, QueryableData, DataType):  # p
     """
     tls_ignore_client_order: Reference[Self, bool] = Reference(bool, default=True)
     """Whether to ignore the client's cipher order."""
-    tls_client_auth: Reference[Self, TlsClientAuth] = Reference(
-        TlsClientAuth, default=...
-    )
-    """
-    Whether clients must present a TLS certificate issued by a trusted certificate
-    authority before the connection is accepted.
-    """
     override_proxy_trusted_networks: DictReference[Self, str, bool] = DictReference(
         str, bool, default=...
     )

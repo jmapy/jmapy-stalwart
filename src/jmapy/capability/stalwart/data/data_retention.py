@@ -1,9 +1,8 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
-from enum import StrEnum
 from typing import Annotated, ClassVar, Literal, Self
 
 from jmapy.models import ID
@@ -11,31 +10,11 @@ from jmapy.orm import DataType, GettableData, NullReference, Reference, Settable
 from pydantic import Tag
 
 from jmapy.capability.stalwart._variants import BY_TYPE
-from jmapy.capability.stalwart.common import S3Store
-from jmapy.capability.stalwart.enums import CompressionAlgo
-
-
-class BackupVerifyMode(StrEnum):
-    NONE = "none"
-    """Do not verify."""
-    SIZE = "size"
-    """Check that every file was written with the expected size."""
-    FULL = "full"
-    """Read every file back and check its contents."""
-
 
 type Cron = Annotated[
     Annotated[CronDaily, Tag("Daily")]
     | Annotated[CronWeekly, Tag("Weekly")]
     | Annotated[CronHourly, Tag("Hourly")],
-    BY_TYPE,
-]
-
-
-type BackupTarget = Annotated[
-    Annotated[BackupTargetDisabled, Tag("Disabled")]
-    | Annotated[BackupTargetFileSystem, Tag("FileSystem")]
-    | Annotated[S3Store, Tag("S3")],
     BY_TYPE,
 ]
 
@@ -79,29 +58,6 @@ class CronHourly(DataType):
     """Minute."""
 
 
-class BackupTargetDisabled(DataType):
-    """Disabled."""
-
-    data_type: Reference[Self, Literal["Disabled"]] = Reference(
-        Literal["Disabled"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class BackupTargetFileSystem(DataType):
-    """Directory."""
-
-    data_type: Reference[Self, Literal["FileSystem"]] = Reference(
-        Literal["FileSystem"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    path: Reference[Self, str] = Reference(str)
-    """
-    Directory where backups are written; it should be on a different disk from the data
-    store.
-    """
-
-
 class DataRetention(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """Configures data retention policies, expunge schedules, and archival settings."""
 
@@ -118,75 +74,15 @@ class DataRetention(GettableData, SettableData, DataType):  # pyright: ignore[re
 
     In milliseconds. Enterprise feature.
     """
-    archive_deleted_contacts_for: NullReference[Self, int] = NullReference(
+    archive_deleted_items_for: NullReference[Self, int] = NullReference(
         int, default=None
     )
     """
-    How long to keep deleted contact cards in the archive before they are permanently
-    deleted. If null, deleted contact cards will not be archived and will be permanently
-    deleted immediately.
-
-    In milliseconds. Enterprise feature.
-    """
-    archive_deleted_emails_for: NullReference[Self, int] = NullReference(
-        int, default=None
-    )
-    """
-    How long to keep deleted email messages in the archive before they are permanently
-    deleted. If null, deleted messages will not be archived and will be permanently
-    deleted immediately.
-
-    In milliseconds. Enterprise feature.
-    """
-    archive_deleted_events_for: NullReference[Self, int] = NullReference(
-        int, default=None
-    )
-    """
-    How long to keep deleted calendar events in the archive before they are permanently
-    deleted. If null, deleted events will not be archived and will be permanently
-    deleted immediately.
-
-    In milliseconds. Enterprise feature.
-    """
-    archive_deleted_files_for: NullReference[Self, int] = NullReference(
-        int, default=None
-    )
-    """
-    How long to keep deleted files in the archive before they are permanently deleted.
-    If null, deleted files will not be archived and will be permanently deleted
+    How long to keep deleted items in the archive before they are permanently deleted.
+    If null, deleted items will not be archived and will be permanently deleted
     immediately.
 
     In milliseconds. Enterprise feature.
-    """
-    archive_deleted_scripts_for: NullReference[Self, int] = NullReference(
-        int, default=None
-    )
-    """
-    How long to keep deleted Sieve scripts in the archive before they are permanently
-    deleted. If null, deleted Sieve scripts will not be archived and will be permanently
-    deleted immediately.
-
-    In milliseconds. Enterprise feature.
-    """
-    backup_compression: Reference[Self, CompressionAlgo | str] = Reference(
-        CompressionAlgo | str, default=CompressionAlgo.ZSTD
-    )
-    """Compression applied to backup files."""
-    backup_encryption_key: NullReference[Self, ID] = NullReference(ID, default=None)
-    """Key used to encrypt backup files. If empty, backups are not encrypted."""
-    backup_schedule: Reference[Self, Cron] = Reference(Cron, default=...)
-    """When to back up the data store. Ignored when backups are disabled."""
-    backup_target: Reference[Self, BackupTarget] = Reference(BackupTarget, default=...)
-    """
-    Where data store backups are written. Backups are supported for RocksDB and SQLite
-    data stores only.
-    """
-    backup_verify: Reference[Self, BackupVerifyMode | str] = Reference(
-        BackupVerifyMode | str, default=BackupVerifyMode.SIZE
-    )
-    """
-    How to verify each backup after it is written. For S3 destinations, the backup is
-    first written and verified in a temporary directory next to the data store.
     """
     blob_cleanup_schedule: Reference[Self, Cron] = Reference(Cron, default=...)
     """
@@ -231,12 +127,6 @@ class DataRetention(GettableData, SettableData, DataType):  # pyright: ignore[re
 
     In milliseconds.
     """
-    hold_bookings_for: NullReference[Self, int] = NullReference(int, default=2678400000)
-    """
-    How long booking records (booker details, answers, manage links) are kept after the
-    meeting ends. The calendar event stays in the host calendar. When empty, records are
-    kept until deleted.
-    """
     hold_metrics_for: NullReference[Self, int] = NullReference(int, default=7776000000)
     """
     How long to keep metrics history before it is permanently deleted.
@@ -251,12 +141,6 @@ class DataRetention(GettableData, SettableData, DataType):  # pyright: ignore[re
     disable storage.
 
     In milliseconds.
-    """
-    hold_polls_for: NullReference[Self, int] = NullReference(int, default=2592000000)
-    """
-    How long polls and their responses are kept after the poll is closed or cancelled,
-    or after the end of the meeting once a time is chosen. Open polls are kept. When
-    empty, polls are kept until deleted.
     """
     hold_traces_for: NullReference[Self, int] = NullReference(int, default=2592000000)
     """

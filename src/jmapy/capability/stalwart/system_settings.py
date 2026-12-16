@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -127,19 +127,3 @@ class SystemSettings(GettableData, SettableData, DataType):  # pyright: ignore[r
         ServiceProtocol | str, Service, default=...
     )
     """List of services to advertise in DNS and auto configuration services."""
-    tenant_trusted_destinations: DictReference[Self, str, bool] = DictReference(
-        str, bool, default=...
-    )
-    """
-    IP addresses, networks (CIDR) and host names that objects owned by a tenant (DNS
-    servers, ACME providers, OpenID Connect directories, video providers and branding
-    images) may connect to even when they are private. An object is trusted when the
-    host it is configured with is an IP address covered by a listed address or network,
-    or exactly a listed host name; subdomains and names that resolve into a listed
-    network do not match. Trusted objects may connect to their configured destination,
-    and every further request they make (redirects, discovered endpoints, host name
-    resolution) must reach a listed destination or a public address. Outside this list,
-    tenant-owned objects can only reach public addresses.
-
-    Enterprise feature.
-    """

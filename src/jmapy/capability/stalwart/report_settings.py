@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -38,12 +38,6 @@ class ReportSettings(GettableData, SettableData, DataType):  # pyright: ignore[r
     """
     Maximum size of inbound reports to be intercepted and analyzed, in bytes. Reports
     larger than this size will be ignored.
-    """
-    max_inbound_report_entries: Reference[Self, int] = Reference(int, default=100000)
-    """
-    Maximum number of entries in an inbound report: records, extensions and results in a
-    DMARC report, or policies, failure details, policy strings and MX hosts in a TLS
-    report. Reports with more entries are rejected.
     """
     outbound_report_domain: NullReference[Self, str] = NullReference(str, default=None)
     """

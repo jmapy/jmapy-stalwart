@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -33,8 +33,6 @@ class AccountType(StrEnum):
     """User account."""
     GROUP = "Group"
     """Group account."""
-    RESOURCE = "Resource"
-    """Resource account."""
 
 
 class ArchivedItemType(StrEnum):
@@ -85,34 +83,6 @@ class TaskBlobRecodeCompression(StrEnum):
     """Zstandard."""
 
 
-class TaskBookingTimeoutKind(StrEnum):
-    VERIFICATION = "verification"
-    """Email confirmation."""
-    APPROVAL = "approval"
-    """Host approval."""
-    RESCHEDULE = "reschedule"
-    """New time after a host reschedule request."""
-
-
-class TaskPollAction(StrEnum):
-    REMINDER = "reminder"
-    """Remind participants who have not voted."""
-    DIGEST = "digest"
-    """Send the organizer digest."""
-    DEADLINE = "deadline"
-    """Close voting at the deadline."""
-    AUTO_CLOSE = "autoClose"
-    """Close voting when every proposed time has passed."""
-    ARCHIVE = "archive"
-    """Archive after the meeting."""
-    PENDING_VOTE_EXPIRY = "pendingVoteExpiry"
-    """Discard votes whose email was not confirmed in time."""
-    REMOVE_HOLDS = "removeHolds"
-    """Remove tentative holds once the poll is closed or finalized."""
-    VOTE_NOTICE = "voteNotice"
-    """Tell the organizer about a vote once the voter stops changing it."""
-
-
 class TaskSpamFilterMaintenanceType(StrEnum):
     TRAIN = "train"
     """Train the spam classifier with the latest samples."""
@@ -155,10 +125,6 @@ class TaskStoreMaintenanceType(StrEnum):
     """Delete all DAV locks."""
     REMOVE_GREYLIST = "removeGreylist"
     """Delete all spam filter grey list entries."""
-    BACKUP = "backup"
-    """Back up the data store."""
-    REPAIR_BLOB_MIRROR = "repairBlobMirror"
-    """Repair the mirrored blob store."""
 
 
 class TaskTenantMaintenanceType(StrEnum):
@@ -186,10 +152,7 @@ type TaskVariant = Annotated[
     | Annotated[TaskReportWindow, Tag("DmarcReportWindow")]
     | Annotated[TaskReportWindow, Tag("TlsReportWindow")]
     | Annotated[TaskExternalPublicKeyMaintenance, Tag("ExternalPublicKeyMaintenance")]
-    | Annotated[TaskBlobRecode, Tag("BlobRecode")]
-    | Annotated[TaskBookingMessage, Tag("BookingMessage")]
-    | Annotated[TaskBookingTimeout, Tag("BookingTimeout")]
-    | Annotated[TaskPollMessage, Tag("PollMessage")],
+    | Annotated[TaskBlobRecode, Tag("BlobRecode")],
     BY_TYPE,
 ]
 """Task of any variant, by its `@type`."""
@@ -416,8 +379,6 @@ class TaskRestoreArchivedItem(DataType):
         ArchivedItemType | str, init=False
     )
     """Type of the archived item associated with the blob."""
-    name: NullReference[Self, str] = NullReference(str, init=False)
-    """Name under which the archived file or Sieve script is restored."""
     account_id: Reference[Self, ID] = Reference(ID, init=False)
     """Identifier of the account to which the archived item belongs."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
@@ -692,107 +653,6 @@ class TaskExternalPublicKeyMaintenance(DataType):
     """Due date and time for the task."""
 
 
-class TaskBookingMessage(DataType):
-    """Send a booking reminder."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["BookingMessage"]] = Reference(
-        Literal["BookingMessage"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    account_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the account associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    document_id: Reference[Self, str] = Reference(str)
-    """
-    Identifier of the document associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    reminder: Reference[Self, str] = Reference(str, init=False)
-    """Key of the reminder in the booking page's reminders."""
-    start: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
-    """
-    Start of the meeting the reminder was scheduled for; a moved meeting makes the task
-    obsolete.
-    """
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
-class TaskBookingTimeout(DataType):
-    """Release a booking that was not verified, approved or rescheduled in time."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["BookingTimeout"]] = Reference(
-        Literal["BookingTimeout"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    account_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the account associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    document_id: Reference[Self, str] = Reference(str)
-    """
-    Identifier of the document associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    timeout: Reference[Self, TaskBookingTimeoutKind | str] = Reference(
-        TaskBookingTimeoutKind | str, init=False
-    )
-    """What the booking was waiting for."""
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
-class TaskPollMessage(DataType):
-    """
-    A `TaskPollMessage`.
-
-    Send poll reminders and digests, close polls at their deadline and clean up votes
-    and holds.
-    """
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["PollMessage"]] = Reference(
-        Literal["PollMessage"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    account_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier of the account associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    document_id: Reference[Self, str] = Reference(str)
-    """
-    Identifier of the document associated with this task.
-
-    It can't be changed once the object is created.
-    """
-    status: Reference[Self, TaskStatus] = Reference(TaskStatus, default=...)
-    """Current status of the task."""
-    action: Reference[Self, TaskPollAction | str] = Reference(
-        TaskPollAction | str, init=False
-    )
-    """What the task does."""
-    due: NullReference[Self, UTCDate] = NullReference(UTCDate, init=False)
-    """Due date and time for the task."""
-
-
 class TaskCalendarItipContents(DataType):
     from_: Reference[Self, str] = Reference(str, init=False)
     """Email address of the sender of the iTIP message."""
@@ -800,8 +660,6 @@ class TaskCalendarItipContents(DataType):
     """Email addresses of the recipients of the iTIP message."""
     is_from_organizer: Reference[Self, bool] = Reference(bool, init=False)
     """Indicates whether the sender is the organizer of the calendar event."""
-    from_name: NullReference[Self, str] = NullReference(str, init=False)
-    """Display name of the sender, taken from the iTIP message."""
     summary: Reference[Self, str] = Reference(str, init=False)
     """Summary of the calendar event associated with the iTIP message."""
     i_calendar_data: Reference[Self, str] = Reference(str, init=False)
@@ -934,9 +792,6 @@ class Task(GettableData, SettableData, QueryableData, DataType):  # pyright: ign
             "TlsReportWindow",
             "ExternalPublicKeyMaintenance",
             "BlobRecode",
-            "BookingMessage",
-            "BookingTimeout",
-            "PollMessage",
         ],
     ] = Reference(
         Literal[
@@ -960,9 +815,6 @@ class Task(GettableData, SettableData, QueryableData, DataType):  # pyright: ign
             "TlsReportWindow",
             "ExternalPublicKeyMaintenance",
             "BlobRecode",
-            "BookingMessage",
-            "BookingTimeout",
-            "PollMessage",
         ],
         attr_name="@type",
         init=False,

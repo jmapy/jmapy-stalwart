@@ -18,9 +18,6 @@ The objects under Settings › Calendar & Contacts in Stalwart's WebUI.
    * - :doc:`CalendarAlarm <../objects/calendar_alarm>`
      - Configures calendar alarm email notifications.
      - ``get``, ``set``
-   * - :doc:`VideoProvider <../objects/video_provider>`
-     - Defines a video conferencing service that creates meeting rooms for bookings and finalized polls. Invitations carry a stable server link that sends hosts and guests to the room with their own role.
-     - ``get``, ``set``, ``query``
    * - :doc:`AddressBook <../objects/address_book>`
      - Configures address book and contact storage settings.
      - ``get``, ``set``
@@ -31,5 +28,4 @@ The objects under Settings › Calendar & Contacts in Stalwart's WebUI.
    ../objects/calendar
    ../objects/calendar_scheduling
    ../objects/calendar_alarm
-   ../objects/video_provider
    ../objects/address_book

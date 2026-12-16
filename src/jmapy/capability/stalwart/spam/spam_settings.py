@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -89,22 +89,4 @@ class SpamSettings(GettableData, SettableData, DataType):  # pyright: ignore[rep
     Time to cache the destination of a resolved URL redirect.
 
     In milliseconds.
-    """
-    qr_code_scan: Reference[Self, bool] = Reference(bool, default=True)
-    """
-    Whether to decode QR codes found in message images and in codes drawn with HTML
-    tables or block characters, and check the URLs they contain.
-    """
-    qr_code_max_images: Reference[Self, int] = Reference(int, default=4)
-    """Maximum number of images decoded per message when looking for QR codes."""
-    qr_code_max_image_size: Reference[Self, int] = Reference(int, default=2097152)
-    """
-    Images larger than this size are not decoded when looking for QR codes.
-
-    In bytes.
-    """
-    qr_code_fetch_remote: Reference[Self, bool] = Reference(bool, default=...)
-    """
-    Whether to download remote images referenced by HTML messages when looking for QR
-    codes. Downloading an image can confirm to the sender that the address is valid.
     """

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -42,6 +42,12 @@ class PublicKey(GettableData, SettableData, QueryableData, DataType):  # pyright
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
+    account_id: Reference[Self, ID] = Reference(ID)
+    """
+    Identifier for the account this public key belongs to.
+
+    It can't be changed once the object is created.
+    """
     key: Reference[Self, str] = Reference(str)
     """OpenPGP key or S/MIME certificate, armored, PEM, or binary encoded as base64."""
     description: Reference[Self, str] = Reference(str)
@@ -56,8 +62,6 @@ class PublicKey(GettableData, SettableData, QueryableData, DataType):  # pyright
     All mail clients holding the private key can read AES-GCM with RSA-OAEP. Applies to
     S/MIME RSA and elliptic-curve keys. Apple Mail and Thunderbird ESR cannot read it.
     """
-    account_id: Reference[Self, ID] = Reference(ID, init=False)
-    """Identifier for the account this public key belongs to."""
     created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
     """Creation date of the public key."""
     kind: NullReference[Self, PublicKeyKind | str] = NullReference(

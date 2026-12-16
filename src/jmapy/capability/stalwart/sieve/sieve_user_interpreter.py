@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -161,13 +161,13 @@ class SieveUserInterpreter(GettableData, SettableData, DataType):  # pyright: ig
     """The default maximum number of sieve scripts a user can create."""
     max_script_name_length: Reference[Self, int] = Reference(int, default=512)
     """Maximum length of a script name."""
-    max_script_size: Reference[Self, int] = Reference(int, default=524288)
+    max_script_size: Reference[Self, int] = Reference(int, default=102400)
     """
     Maximum size of a script.
 
     In bytes.
     """
-    max_string_length: Reference[Self, int] = Reference(int, default=8192)
+    max_string_length: Reference[Self, int] = Reference(int, default=4096)
     """Maximum length of a string."""
     max_var_name_length: Reference[Self, int] = Reference(int, default=32)
     """Maximum length of a variable name."""

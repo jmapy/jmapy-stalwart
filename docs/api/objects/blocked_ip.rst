@@ -15,7 +15,7 @@ BlockedIp
    * - Import
      - ``from jmapy.capability.stalwart import BlockedIp``
 
-.. automodule:: jmapy.capability.stalwart.blocked.blocked_ip
+.. automodule:: jmapy.capability.stalwart.blocked_ip
    :members:
    :exclude-members: BlockedIp
 

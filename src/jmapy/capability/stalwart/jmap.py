@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -30,11 +30,7 @@ class Jmap(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsaf
     """
     max_concurrent_requests: NullReference[Self, int] = NullReference(int, default=4)
     """
-    Maximum number of authenticated HTTP requests an account can have in progress at the
-    same time, counted together across JMAP (including WebSocket and EventSource),
-    WebDAV, CalDAV, CardDAV, Exchange, SCIM, OAuth and the management API. Accounts with
-    the unlimitedRequests permission are exempt. The value is also advertised to JMAP
-    clients in the session capabilities.
+    Restricts the number of concurrent requests a user can make to the JMAP server.
     """
     max_concurrent_uploads: NullReference[Self, int] = NullReference(int, default=4)
     """Restricts the number of concurrent file uploads a user can perform."""
@@ -65,8 +61,6 @@ class Jmap(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsaf
     Establishes the maximum number of objects that can be modified in a single method
     call.
     """
-    max_signature_size: Reference[Self, int] = Reference(int, default=102400)
-    """Maximum size in bytes of the text and HTML signatures of a JMAP Identity."""
     max_snippet_results: Reference[Self, int] = Reference(int, default=100)
     """Maximum number of search snippets to return in a single request."""
     max_subscriptions: NullReference[Self, int] = NullReference(int, default=15)

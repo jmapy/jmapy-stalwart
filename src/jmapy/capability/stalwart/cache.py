@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from typing import Annotated, ClassVar, Literal, Self
 
@@ -12,8 +12,8 @@ from pydantic import Tag
 from jmapy.capability.stalwart._variants import BY_TYPE
 from jmapy.capability.stalwart.common import (
     AzureStore,
+    FileSystemStore,
     FoundationDbStore,
-    KeepStore,
     MySqlStore,
     PostgreSqlStore,
     RedisClusterStore,
@@ -25,18 +25,17 @@ from jmapy.capability.stalwart.common import (
 type CacheSwap = Annotated[
     Annotated[CacheSwapDisabled, Tag("Disabled")]
     | Annotated[LocalFileSwap, Tag("LocalFile")]
-    | Annotated[InMemorySwap, Tag("InMemory")]
+    | Annotated[RedisSwap, Tag("Redis")]
     | Annotated[BlobStoreSwap, Tag("BlobStore")],
     BY_TYPE,
 ]
 
 
-type InMemorySwapStore = Annotated[
-    Annotated[InMemorySwapStoreDefault, Tag("Default")]
+type RedisSwapStore = Annotated[
+    Annotated[RedisSwapStoreDefault, Tag("Default")]
     | Annotated[RedisStore, Tag("Redis")]
     | Annotated[RedisClusterStore, Tag("RedisCluster")]
-    | Annotated[RedisSentinelStore, Tag("RedisSentinel")]
-    | Annotated[KeepStore, Tag("Keep")],
+    | Annotated[RedisSentinelStore, Tag("RedisSentinel")],
     BY_TYPE,
 ]
 
@@ -45,6 +44,7 @@ type BlobSwapStore = Annotated[
     Annotated[BlobSwapStoreDefault, Tag("Default")]
     | Annotated[S3Store, Tag("S3")]
     | Annotated[AzureStore, Tag("Azure")]
+    | Annotated[FileSystemStore, Tag("FileSystem")]
     | Annotated[FoundationDbStore, Tag("FoundationDb")]
     | Annotated[PostgreSqlStore, Tag("PostgreSql")]
     | Annotated[MySqlStore, Tag("MySql")],
@@ -100,8 +100,8 @@ class LocalFileSwap(DataType):
     """
 
 
-class InMemorySwapStoreDefault(DataType):
-    """Use in-memory store (Stalwart Keep or Redis)."""
+class RedisSwapStoreDefault(DataType):
+    """Use in-memory store (Redis only)."""
 
     data_type: Reference[Self, Literal["Default"]] = Reference(
         Literal["Default"], attr_name="@type", init=False
@@ -109,30 +109,24 @@ class InMemorySwapStoreDefault(DataType):
     """The variant this is, its `@type`."""
 
 
-class InMemorySwap(DataType):
-    """In-memory store (Stalwart Keep or Redis)."""
+class RedisSwap(DataType):
+    """In-memory store (Redis only)."""
 
-    data_type: Reference[Self, Literal["InMemory"]] = Reference(
-        Literal["InMemory"], attr_name="@type", init=False
+    data_type: Reference[Self, Literal["Redis"]] = Reference(
+        Literal["Redis"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
-    store: Reference[Self, InMemorySwapStore] = Reference(
-        InMemorySwapStore, default=...
-    )
-    """Stalwart Keep or Redis deployment in which cache snapshots are stored."""
-    chunk_size: Reference[Self, int] = Reference(int, default=262144)
+    store: Reference[Self, RedisSwapStore] = Reference(RedisSwapStore, default=...)
+    """Redis deployment in which cache snapshots are stored."""
+    chunk_size: Reference[Self, int] = Reference(int, default=1048576)
     """
-    Size of each snapshot chunk, stored as one value. Smaller chunks hold up other
-    requests to the store for less time.
+    Size of each snapshot chunk written to Redis.
 
     In bytes.
     """
     retention: Reference[Self, int] = Reference(int, default=604800000)
     """
-    How long a snapshot survives in Stalwart Keep or Redis without being rewritten
-    before it expires. Loading a snapshot does not extend it, so the deployment holds
-    the snapshots of every account written within this period, which can need far more
-    memory than the rest of the in-memory data.
+    How long a snapshot survives in Redis without being rewritten before it expires.
 
     In milliseconds.
     """
@@ -186,9 +180,8 @@ class BlobStoreSwap(DataType):
     """Blob store in which cache snapshots are stored."""
     retention: Reference[Self, int] = Reference(int, default=604800000)
     """
-    Minimum time a snapshot survives in the blob store without being rewritten. Expiry
-    times are rounded up to a multiple of this period, so the cleanup task removes a
-    snapshot between one and two periods after its last write.
+    How long a snapshot survives in the blob store without being rewritten before the
+    cleanup task removes it.
 
     In milliseconds.
     """
@@ -262,15 +255,6 @@ class Cache(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsa
     files: Reference[Self, int] = Reference(int, default=25165824)
     """
     Maximum size of the file storage data cache.
-
-    In bytes.
-    """
-    exchange: Reference[Self, int] = Reference(int, default=33554432)
-    """
-    Maximum size of the Exchange account cache, which holds for each account the
-    identifiers that Exchange clients use for messages, calendar and contact items and
-    folders and their mapping to the stored items, along with the account's replica
-    GUIDs, named properties, categories, ActiveSync devices and folder change numbers.
 
     In bytes.
     """

@@ -12,9 +12,6 @@ The objects under Account › Credentials in Stalwart's WebUI.
    * - :doc:`AccountPassword <../objects/account_password>`
      - Password-based authentication credential.
      - ``get``, ``set``
-   * - :doc:`Passkey <../objects/passkey>`
-     - Passkey for passwordless sign-in to the account.
-     - ``get``, ``set``, ``query``
    * - :doc:`AppPassword <../objects/app_password>`
      - App password credential for programmatic access.
      - ``get``, ``set``, ``query``
@@ -29,7 +26,6 @@ The objects under Account › Credentials in Stalwart's WebUI.
    :hidden:
 
    ../objects/account_password
-   ../objects/passkey
    ../objects/app_password
    ../objects/api_key
    ../objects/oauth_grant

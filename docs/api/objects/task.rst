@@ -17,7 +17,7 @@ Task
 
 .. automodule:: jmapy.capability.stalwart.task.task
    :members:
-   :exclude-members: Task, TaskCalendarAlarmEmail, TaskCalendarAlarmNotification, TaskCalendarItipMessage, TaskMergeThreads, TaskDmarcReport, TaskTlsReport, TaskRestoreArchivedItem, TaskDestroyAccount, TaskAccountMaintenance, TaskTenantMaintenance, TaskStoreMaintenance, TaskSpamFilterMaintenance, TaskDomainManagement, TaskDnsManagement, TaskShareRevokeCleanup, TaskReportWindow, TaskExternalPublicKeyMaintenance, TaskBlobRecode, TaskBookingMessage, TaskBookingTimeout, TaskPollMessage
+   :exclude-members: Task, TaskCalendarAlarmEmail, TaskCalendarAlarmNotification, TaskCalendarItipMessage, TaskMergeThreads, TaskDmarcReport, TaskTlsReport, TaskRestoreArchivedItem, TaskDestroyAccount, TaskAccountMaintenance, TaskTenantMaintenance, TaskStoreMaintenance, TaskSpamFilterMaintenance, TaskDomainManagement, TaskDnsManagement, TaskShareRevokeCleanup, TaskReportWindow, TaskExternalPublicKeyMaintenance, TaskBlobRecode
 
    .. autoclass:: Task
       :members:
@@ -74,13 +74,4 @@ Task
       :members:
 
    .. autoclass:: TaskBlobRecode
-      :members:
-
-   .. autoclass:: TaskBookingMessage
-      :members:
-
-   .. autoclass:: TaskBookingTimeout
-      :members:
-
-   .. autoclass:: TaskPollMessage
       :members:

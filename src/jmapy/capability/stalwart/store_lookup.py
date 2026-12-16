@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from typing import Annotated, ClassVar, Self
 
@@ -11,7 +11,6 @@ from pydantic import Tag
 
 from jmapy.capability.stalwart._variants import BY_TYPE
 from jmapy.capability.stalwart.common import (
-    KeepStore,
     MySqlStore,
     PostgreSqlStore,
     RedisClusterStore,
@@ -28,8 +27,7 @@ type LookupStore = Annotated[
     | Annotated[ShardedInMemoryStore, Tag("Sharded")]
     | Annotated[RedisStore, Tag("Redis")]
     | Annotated[RedisClusterStore, Tag("RedisCluster")]
-    | Annotated[RedisSentinelStore, Tag("RedisSentinel")]
-    | Annotated[KeepStore, Tag("Keep")],
+    | Annotated[RedisSentinelStore, Tag("RedisSentinel")],
     BY_TYPE,
 ]
 

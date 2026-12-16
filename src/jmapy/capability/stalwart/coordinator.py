@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from typing import Annotated, Any, ClassVar, Literal, Self, cast, override
@@ -24,7 +24,6 @@ from pydantic import Tag
 
 from jmapy.capability.stalwart._variants import BY_TYPE, returning, with_type
 from jmapy.capability.stalwart.common import (
-    KeepStore,
     RedisClusterStore,
     RedisSentinelStore,
     RedisStore,
@@ -40,8 +39,7 @@ type CoordinatorVariant = Annotated[
     | Annotated[ZenohCoordinator, Tag("Zenoh")]
     | Annotated[RedisStore, Tag("Redis")]
     | Annotated[RedisClusterStore, Tag("RedisCluster")]
-    | Annotated[RedisSentinelStore, Tag("RedisSentinel")]
-    | Annotated[KeepStore, Tag("Keep")],
+    | Annotated[RedisSentinelStore, Tag("RedisSentinel")],
     BY_TYPE,
 ]
 """Coordinator of any variant, by its `@type`."""
@@ -59,7 +57,7 @@ class CoordinatorDisabled(DataType):
 
 
 class CoordinatorDefault(DataType):
-    """Use in-memory store (Stalwart Keep or Redis only)."""
+    """Use in-memory store (Redis only)."""
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
@@ -199,7 +197,6 @@ class Coordinator(GettableData, SettableData, DataType):  # pyright: ignore[repo
             "Redis",
             "RedisCluster",
             "RedisSentinel",
-            "Keep",
         ],
     ] = Reference(
         Literal[
@@ -211,7 +208,6 @@ class Coordinator(GettableData, SettableData, DataType):  # pyright: ignore[repo
             "Redis",
             "RedisCluster",
             "RedisSentinel",
-            "Keep",
         ],
         attr_name="@type",
         init=False,

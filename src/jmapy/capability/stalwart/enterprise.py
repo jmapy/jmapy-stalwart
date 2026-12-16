@@ -1,18 +1,18 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from typing import ClassVar, Self
 
 from jmapy.models import ID
-from jmapy.orm import DataType, GettableData, Reference, SettableData
+from jmapy.orm import DataType, GettableData, NullReference, Reference, SettableData
 
 from jmapy.capability.stalwart.common import SecretKeyOptional
 
 
 class Enterprise(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
-    """Configures enterprise licensing."""
+    """Configures enterprise licensing and branding settings."""
 
     __data_type_name__: ClassVar[str] = "x:Enterprise"
 
@@ -31,4 +31,10 @@ class Enterprise(GettableData, SettableData, DataType):  # pyright: ignore[repor
     """
     API key for license retrieval and automatic renewals. Obtain your API key at
     https://license.stalw.art.
+    """
+    logo: NullReference[Self, str] = NullReference(str, default=None)
+    """
+    URL or base64-encoded image used as the default logo in the Webadmin interface.
+
+    Enterprise feature.
     """

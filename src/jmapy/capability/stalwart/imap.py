@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from typing import ClassVar, Self
 
@@ -47,16 +47,6 @@ class Imap(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsaf
     Maximum number of messages accepted by a single COPY or APPEND command, announced to
     clients through the SAVELIMIT capability. These commands are atomic, so exceeding
     the limit stores nothing; keep it at or above the MESSAGELIMIT value.
-    """
-    enable_compression: Reference[Self, bool] = Reference(bool, default=True)
-    """
-    Whether to offer the COMPRESS=DEFLATE extension (RFC 4978) to authenticated clients.
-    Each compressed session holds about 450 KB of compression state.
-    """
-    compression_level: Reference[Self, int] = Reference(int, default=6)
-    """
-    DEFLATE compression level used for server responses on compressed sessions, from 1
-    (fastest) to 9 (smallest).
     """
     min_uid_batch_size: Reference[Self, int] = Reference(int, default=500)
     """

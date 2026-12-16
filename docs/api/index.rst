@@ -1,7 +1,7 @@
 API reference
 =============
 
-Every object of the management API of Stalwart 1.3.0 is a class here, with the methods Stalwart has for it. The reference is generated from the schema Stalwart 1.3.0 publishes, and is arranged as Stalwart's WebUI arranges the same objects: under **Management**, **Settings** and **Account**, in the groups of each menu. To find an object by its name, see :doc:`all`.
+Every object of the management API of Stalwart 1.0.3 is a class here, with the methods Stalwart has for it. The reference is generated from the schema Stalwart 1.0.3 publishes, and is arranged as Stalwart's WebUI arranges the same objects: under **Management**, **Settings** and **Account**, in the groups of each menu. To find an object by its name, see :doc:`all`.
 
 The methods themselves, such as ``Domain.get`` and ``Account.set``, are jmapy's, and are in `jmapy's API reference <https://jmapy.github.io/jmapy/api/requests.html>`_. What each object and property means to the server is in `Stalwart's reference <https://stalw.art/docs/ref/>`_, which every object's page here links to.
 
@@ -32,7 +32,7 @@ What an administrator works with day to day: the accounts and domains, the messa
    * - :doc:`Domains <management/domains>`
      - :doc:`Domain <objects/domain>`, :doc:`DkimSignature <objects/dkim_signature>`
    * - :doc:`Emails <management/emails>`
-     - :doc:`QueuedMessage <objects/queued_message>`, :doc:`Trace <objects/trace>`, :doc:`PublicOptOut <objects/public_opt_out>`
+     - :doc:`QueuedMessage <objects/queued_message>`, :doc:`Trace <objects/trace>`
    * - :doc:`Reports <management/reports>`
      - :doc:`DmarcExternalReport <objects/dmarc_external_report>`, :doc:`TlsExternalReport <objects/tls_external_report>`, :doc:`ArfExternalReport <objects/arf_external_report>`, :doc:`DmarcInternalReport <objects/dmarc_internal_report>`, :doc:`TlsInternalReport <objects/tls_internal_report>`
    * - :doc:`Observability <management/observability>`
@@ -53,7 +53,7 @@ The server's configuration: its listeners and protocols, storage, authentication
    * - Group
      - Objects
    * - :doc:`Network <settings/network>`
-     - :doc:`SystemSettings <objects/system_settings>`, :doc:`NetworkListener <objects/network_listener>`, :doc:`Http <objects/http>`, :doc:`HttpForm <objects/http_form>`, :doc:`Jmap <objects/jmap>`, :doc:`Imap <objects/imap>`, :doc:`WebDav <objects/web_dav>`, :doc:`Exchange <objects/exchange>`, :doc:`Metadata <objects/metadata>`, :doc:`Asn <objects/asn>`, :doc:`DnsServer <objects/dns_server>`, :doc:`DnsResolver <objects/dns_resolver>`
+     - :doc:`SystemSettings <objects/system_settings>`, :doc:`NetworkListener <objects/network_listener>`, :doc:`Http <objects/http>`, :doc:`HttpForm <objects/http_form>`, :doc:`Jmap <objects/jmap>`, :doc:`Imap <objects/imap>`, :doc:`WebDav <objects/web_dav>`, :doc:`Metadata <objects/metadata>`, :doc:`Asn <objects/asn>`, :doc:`DnsServer <objects/dns_server>`, :doc:`DnsResolver <objects/dns_resolver>`
    * - :doc:`Storage <settings/storage>`
      - :doc:`DataStore <objects/data_store>`, :doc:`BlobStore <objects/blob_store>`, :doc:`SearchStore <objects/search_store>`, :doc:`InMemoryStore <objects/in_memory_store>`, :doc:`TracingStore <objects/tracing_store>`, :doc:`MetricsStore <objects/metrics_store>`, :doc:`DataRetention <objects/data_retention>`, :doc:`Cache <objects/cache>`
    * - :doc:`Authentication <settings/authentication>`
@@ -69,7 +69,7 @@ The server's configuration: its listeners and protocols, storage, authentication
    * - :doc:`Email <settings/email>`
      - :doc:`Email <objects/email>`
    * - :doc:`Calendar & Contacts <settings/calendar-contacts>`
-     - :doc:`Calendar <objects/calendar>`, :doc:`CalendarScheduling <objects/calendar_scheduling>`, :doc:`CalendarAlarm <objects/calendar_alarm>`, :doc:`VideoProvider <objects/video_provider>`, :doc:`AddressBook <objects/address_book>`
+     - :doc:`Calendar <objects/calendar>`, :doc:`CalendarScheduling <objects/calendar_scheduling>`, :doc:`CalendarAlarm <objects/calendar_alarm>`, :doc:`AddressBook <objects/address_book>`
    * - :doc:`Files & Sharing <settings/files-sharing>`
      - :doc:`FileStorage <objects/file_storage>`, :doc:`Sharing <objects/sharing>`
    * - :doc:`Sieve <settings/sieve>`
@@ -81,9 +81,9 @@ The server's configuration: its listeners and protocols, storage, authentication
    * - :doc:`Lookups <settings/lookups>`
      - :doc:`HttpLookup <objects/http_lookup>`, :doc:`StoreLookup <objects/store_lookup>`, :doc:`MemoryLookupKeyValue <objects/memory_lookup_key_value>`
    * - :doc:`Telemetry <settings/telemetry>`
-     - :doc:`Tracer <objects/tracer>`, :doc:`Metrics <objects/metrics>`, :doc:`WebHook <objects/web_hook>`, :doc:`Alert <objects/alert>`, :doc:`MessagingGateway <objects/messaging_gateway>`, :doc:`EventTracingLevel <objects/event_tracing_level>`
+     - :doc:`Tracer <objects/tracer>`, :doc:`Metrics <objects/metrics>`, :doc:`WebHook <objects/web_hook>`, :doc:`Alert <objects/alert>`, :doc:`EventTracingLevel <objects/event_tracing_level>`
    * - :doc:`More <settings>`
-     - :doc:`Search <objects/search>`, :doc:`TaskManager <objects/task_manager>`, :doc:`AiModel <objects/ai_model>`, :doc:`Application <objects/application>`, :doc:`Branding <objects/branding>`, :doc:`Enterprise <objects/enterprise>`
+     - :doc:`Search <objects/search>`, :doc:`TaskManager <objects/task_manager>`, :doc:`AiModel <objects/ai_model>`, :doc:`Application <objects/application>`, :doc:`Enterprise <objects/enterprise>`
 
 Account self-service
 --------------------
@@ -96,17 +96,11 @@ What a signed-in account manages for itself: its credentials, its filters, its k
    * - Group
      - Objects
    * - :doc:`Credentials <account/credentials>`
-     - :doc:`AccountPassword <objects/account_password>`, :doc:`Passkey <objects/passkey>`, :doc:`AppPassword <objects/app_password>`, :doc:`ApiKey <objects/api_key>`, :doc:`OAuthGrant <objects/oauth_grant>`
-   * - :doc:`Calendars <account/calendars>`
-     - :doc:`CalendarSettings <objects/calendar_settings>`, :doc:`BookingProfile <objects/booking_profile>`
-   * - :doc:`Filters & Auto-Replies <account/filters-auto-replies>`
-     - :doc:`MailRule <objects/mail_rule>`, :doc:`BlockedSender <objects/blocked_sender>`, :doc:`SafeSender <objects/safe_sender>`
-   * - :doc:`Scheduling <account/scheduling>`
-     - :doc:`BookingPage <objects/booking_page>`, :doc:`Booking <objects/booking>`, :doc:`Poll <objects/poll>`, :doc:`PollResponse <objects/poll_response>`
+     - :doc:`AccountPassword <objects/account_password>`, :doc:`AppPassword <objects/app_password>`, :doc:`ApiKey <objects/api_key>`, :doc:`OAuthGrant <objects/oauth_grant>`
    * - :doc:`More <account>`
      - :doc:`AccountSettings <objects/account_settings>`, :doc:`MaskedEmail <objects/masked_email>`, :doc:`ArchivedItem <objects/archived_item>`, :doc:`SpamTrainingSample <objects/spam_training_sample>`, :doc:`PublicKey <objects/public_key>`
 
 Other objects
 -------------
 
-No menu of the WebUI has these: :doc:`BookingSlot <objects/booking_slot>`, :doc:`Bootstrap <objects/bootstrap>`, :doc:`Metric <objects/metric>`. See :doc:`other`.
+No menu of the WebUI has these: :doc:`Bootstrap <objects/bootstrap>`, :doc:`Metric <objects/metric>`. See :doc:`other`.

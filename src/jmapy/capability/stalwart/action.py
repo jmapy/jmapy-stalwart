@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -28,8 +28,8 @@ from jmapy.capability.stalwart.enums import DmarcDisposition
 class SpamClassifyParameters(StrEnum):
     BIT7 = "bit7"
     """7-bit message content."""
-    BIT8_MIME = "bit8Mime"
-    """8-bit MIME message content."""
+    BIT8_MIME_8_BIT_MIME_MESSAGE_CONTENT = "bit8Mime - 8-bit MIME message content"
+    """bit8Mime - 8-bit MIME message content."""
     BINARY_MIME = "binaryMime"
     """Binary MIME message content."""
     SMTP_UTF8 = "smtpUtf8"
@@ -233,15 +233,12 @@ class DmarcTroubleshoot(DataType):
     """Remote IP address of the SMTP client."""
     ehlo_domain: Reference[Self, str] = Reference(str)
     """EHLO domain provided by the SMTP client."""
+    mail_from: Reference[Self, str] = Reference(str)
+    """MAIL FROM address provided by the SMTP client."""
     spf_ehlo_domain: Reference[Self, str] = Reference(str)
     """Domain used for SPF check based on EHLO domain."""
     spf_mail_from_domain: Reference[Self, str] = Reference(str)
     """Domain used for SPF check based on MAIL FROM address."""
-    mail_from: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    MAIL FROM address provided by the SMTP client, or null for the null reverse-path
-    (MAIL FROM:<>).
-    """
     rcpt_to: DictReference[Self, str, bool] = DictReference(str, bool, default=...)
     """
     RCPT TO addresses provided by the SMTP client, used for DKIM2 envelope verification.
@@ -320,15 +317,12 @@ class SpamClassify(DataType):
     """Remote IP address of the SMTP client."""
     ehlo_domain: Reference[Self, str] = Reference(str)
     """EHLO domain provided by the SMTP client."""
+    mail_from: Reference[Self, str] = Reference(str)
+    """MAIL FROM address provided by the SMTP client."""
     authenticated_as: NullReference[Self, str] = NullReference(str, default=None)
     """Authentication identity of the SMTP client, if authenticated."""
     is_tls: Reference[Self, bool] = Reference(bool, default=True)
     """Whether the SMTP connection is secured with TLS."""
-    mail_from: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    MAIL FROM address provided by the SMTP client, or null for the null reverse-path
-    (MAIL FROM:<>).
-    """
     mail_from_parameters: NullReference[Self, SpamClassifyParameters | str] = (
         NullReference(SpamClassifyParameters | str, default=None)
     )

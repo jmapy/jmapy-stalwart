@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from enum import StrEnum
 from typing import ClassVar, Self
@@ -100,7 +100,11 @@ class Email(GettableData, SettableData, DataType):  # pyright: ignore[reportUnsa
     max_mailboxes_per_email: Reference[Self, int] = Reference(int, default=100)
     """Maximum number of mailboxes a single email can belong to."""
     max_masked_addresses: NullReference[Self, int] = NullReference(int, default=5)
-    """The default maximum number of masked email addresses a user can create."""
+    """
+    The default maximum number of masked email addresses a user can create.
+
+    Enterprise feature.
+    """
     max_message_size: Reference[Self, int] = Reference(int, default=75000000)
     """
     Determines the maximum size for an email message.

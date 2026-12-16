@@ -25,7 +25,6 @@ The server's configuration: its listeners and protocols, storage, authentication
    objects/task_manager
    objects/ai_model
    objects/application
-   objects/branding
    objects/enterprise
 
 Network
@@ -57,9 +56,6 @@ Network
      - ``get``, ``set``
    * - :doc:`WebDav <objects/web_dav>`
      - Configures WebDAV protocol settings including property limits and locking.
-     - ``get``, ``set``
-   * - :doc:`Exchange <objects/exchange>`
-     - Configures the Exchange protocols: Exchange Web Services (EWS), Exchange ActiveSync (EAS), MAPI over HTTP and Exchange Autodiscover.
      - ``get``, ``set``
    * - :doc:`Metadata <objects/metadata>`
      - Configures object metadata: JMAP metadata, WebDAV dead properties and IMAP annotations.
@@ -321,9 +317,6 @@ Calendar & Contacts
    * - :doc:`CalendarAlarm <objects/calendar_alarm>`
      - Configures calendar alarm email notifications.
      - ``get``, ``set``
-   * - :doc:`VideoProvider <objects/video_provider>`
-     - Defines a video conferencing service that creates meeting rooms for bookings and finalized polls. Invitations carry a stable server link that sends hosts and guests to the room with their own role.
-     - ``get``, ``set``, ``query``
    * - :doc:`AddressBook <objects/address_book>`
      - Configures address book and contact storage settings.
      - ``get``, ``set``
@@ -447,9 +440,6 @@ Telemetry
    * - :doc:`Alert <objects/alert>`
      - Defines an alert rule triggered by metric conditions. *Enterprise.*
      - ``get``, ``set``, ``query``
-   * - :doc:`MessagingGateway <objects/messaging_gateway>`
-     - Defines an account that sends text and chat messages, used by alert channels. *Enterprise.*
-     - ``get``, ``set``, ``query``
    * - :doc:`EventTracingLevel <objects/event_tracing_level>`
      - Defines a custom logging level override for a specific event type.
      - ``get``, ``set``, ``query``
@@ -475,9 +465,6 @@ More
    * - :doc:`Application <objects/application>`
      - Defines a web application served by the server.
      - ``get``, ``set``, ``query``
-   * - :doc:`Branding <objects/branding>`
-     - Server-wide branding of the login, RSVP and other public pages and of the emails the server sends. Tenants and domains can override each field unless it is locked.
-     - ``get``, ``set``
    * - :doc:`Enterprise <objects/enterprise>`
-     - Configures enterprise licensing.
+     - Configures enterprise licensing and branding settings.
      - ``get``, ``set``

@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Nathan Zilora
 # SPDX-License-Identifier: MIT
 #
-# Generated from the Stalwart v1.3.0 schema. Do not edit.
+# Generated from the Stalwart v1.0.3 schema. Do not edit.
 
 from collections.abc import Iterable, Mapping
 from enum import StrEnum
@@ -35,22 +35,6 @@ from jmapy.capability.stalwart.common import (
     Roles,
 )
 from jmapy.capability.stalwart.enums import Locale, TimeZone
-
-
-class PasskeyAlgorithm(StrEnum):
-    ES256 = "es256"
-    """ECDSA P-256 with SHA-256."""
-    ED25519 = "ed25519"
-    """Ed25519."""
-    RS256 = "rs256"
-    """RSASSA-PKCS1-v1_5 with SHA-256."""
-
-
-class ResourceKind(StrEnum):
-    ROOM = "room"
-    """Room."""
-    EQUIPMENT = "equipment"
-    """Equipment."""
 
 
 class StorageQuota(StrEnum):
@@ -92,18 +76,10 @@ class StorageQuota(StrEnum):
     """Maximum number of public keys."""
     MAX_DISK_QUOTA = "maxDiskQuota"
     """Maximum disk space allocated (bytes)."""
-    MAX_PASSKEYS = "maxPasskeys"
-    """Maximum number of passkeys."""
-    MAX_BOOKING_PAGES = "maxBookingPages"
-    """Maximum number of booking pages."""
-    MAX_POLLS = "maxPolls"
-    """Maximum number of polls."""
 
 
 type AccountVariant = Annotated[
-    Annotated[UserAccount, Tag("User")]
-    | Annotated[GroupAccount, Tag("Group")]
-    | Annotated[ResourceAccount, Tag("Resource")],
+    Annotated[UserAccount, Tag("User")] | Annotated[GroupAccount, Tag("Group")],
     BY_TYPE,
 ]
 """Account of any variant, by its `@type`."""
@@ -112,8 +88,7 @@ type AccountVariant = Annotated[
 type Credential = Annotated[
     Annotated[PasswordCredential, Tag("Password")]
     | Annotated[SecondaryCredential, Tag("AppPassword")]
-    | Annotated[SecondaryCredential, Tag("ApiKey")]
-    | Annotated[PasskeyCredential, Tag("Passkey")],
+    | Annotated[SecondaryCredential, Tag("ApiKey")],
     BY_TYPE,
 ]
 
@@ -122,13 +97,6 @@ type UserRoles = Annotated[
     Annotated[UserRolesUser, Tag("User")]
     | Annotated[UserRolesAdmin, Tag("Admin")]
     | Annotated[CustomRoles, Tag("Custom")],
-    BY_TYPE,
-]
-
-
-type ResourceBooking = Annotated[
-    Annotated[AutomaticBooking, Tag("Automatic")]
-    | Annotated[ResourceBookingManual, Tag("Manual")],
     BY_TYPE,
 ]
 
@@ -236,32 +204,6 @@ class SecondaryCredential(DataType):
     """Unique identifier for the credential."""
 
 
-class PasskeyCredential(DataType):
-    """Passkey for passwordless sign-in."""
-
-    data_type: Reference[Self, Literal["Passkey"]] = Reference(
-        Literal["Passkey"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    description: Reference[Self, str] = Reference(str)
-    """Name of the passkey."""
-    algorithm: Reference[Self, PasskeyAlgorithm | str] = Reference(
-        PasskeyAlgorithm | str, init=False
-    )
-    """Signature algorithm of the credential public key."""
-    created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
-    """Creation date of the passkey."""
-    credential_id: Reference[Self, str] = Reference(str, init=False)
-    """Unique identifier for the credential."""
-    key_id: Reference[Self, str] = Reference(str, init=False)
-    """WebAuthn credential identifier, base64url encoded."""
-    public_key: Reference[Self, str] = Reference(str, init=False)
-    """
-    Credential public key, base64url encoded: an uncompressed P-256 point, an Ed25519
-    key, or an RSA exponent length byte followed by the exponent and modulus.
-    """
-
-
 class UserRolesUser(DataType):
     """User role."""
 
@@ -353,108 +295,6 @@ class UserAccount(DataType):
     """Amount of disk space currently used by this account (bytes)."""
 
 
-class AutomaticBooking(DataType):
-    """Accept or decline automatically."""
-
-    data_type: Reference[Self, Literal["Automatic"]] = Reference(
-        Literal["Automatic"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    allow_conflicts: Reference[Self, bool] = Reference(bool, default=...)
-    """Accept requests that overlap an existing booking."""
-    allow_recurring: Reference[Self, bool] = Reference(bool, default=True)
-    """Accept recurring requests."""
-    allow_external: Reference[Self, bool] = Reference(bool, default=...)
-    """Accept requests from organizers outside this server."""
-    booking_window: NullReference[Self, int] = NullReference(int, default=None)
-    """How far into the future the resource can be booked."""
-    max_duration: NullReference[Self, int] = NullReference(int, default=None)
-    """Longest booking accepted."""
-
-
-class ResourceBookingManual(DataType):
-    """Delegates accept or decline."""
-
-    data_type: Reference[Self, Literal["Manual"]] = Reference(
-        Literal["Manual"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-
-
-class ResourceAccount(DataType):
-    """Resource account."""
-
-    id: Reference[Self, ID] = Reference(ID, init=False)
-    """The id the server gave the object."""
-    data_type: Reference[Self, Literal["Resource"]] = Reference(
-        Literal["Resource"], attr_name="@type", init=False
-    )
-    """The variant this is, its `@type`."""
-    name: Reference[Self, str] = Reference(str)
-    """Name of the resource, typically an email address local part."""
-    domain_id: Reference[Self, ID] = Reference(ID)
-    """
-    Identifier for the domain this resource belongs to. This is used to determine the
-    email address of the resource, which is formed as name@domain.
-    """
-    description: NullReference[Self, str] = NullReference(str, default=None)
-    """Display name of the resource."""
-    kind: Reference[Self, ResourceKind | str] = Reference(
-        ResourceKind | str, default=ResourceKind.ROOM
-    )
-    """Whether the resource is a room or a piece of equipment."""
-    member_tenant_id: NullReference[Self, ID] = NullReference(ID, default=None)
-    """
-    Identifier for the tenant this resource belongs to.
-
-    Enterprise feature.
-    """
-    capacity: NullReference[Self, int] = NullReference(int, default=None)
-    """Number of people the room holds."""
-    location: NullReference[Self, str] = NullReference(str, default=None)
-    """Where the resource is, such as the building and floor."""
-    booking: Reference[Self, ResourceBooking] = Reference(ResourceBooking, default=...)
-    """How booking requests sent to the resource are answered."""
-    delegate_ids: DictReference[Self, ID, bool] = DictReference(ID, bool, default=...)
-    """
-    Accounts that manage the resource calendar, seeing its bookings and answering
-    booking requests.
-    """
-    roles: Reference[Self, Roles] = Reference(Roles, default=...)
-    """Roles assigned to this resource."""
-    permissions: Reference[Self, Permissions] = Reference(Permissions, default=...)
-    """Permissions assigned to this resource."""
-    aliases: DictReference[Self, str, EmailAlias] = DictReference(
-        str, EmailAlias, default=...
-    )
-    """List of email aliases for the resource."""
-    quotas: DictReference[Self, StorageQuota | str, int] = DictReference(
-        StorageQuota | str, int, default=...
-    )
-    """Quotas for different object types within this resource."""
-    locale: Reference[Self, Locale | str] = Reference(
-        Locale | str, default=Locale.EN_US
-    )
-    """Preferred locale for the resource."""
-    time_zone: NullReference[Self, TimeZone | str] = NullReference(
-        TimeZone | str, default=None
-    )
-    """Preferred time zone for the resource."""
-    external_id: NullReference[Self, str] = NullReference(str, default=None)
-    """
-    Identifier assigned by an external provisioning client such as a SCIM identity
-    provider.
-
-    Enterprise feature.
-    """
-    email_address: Reference[Self, str] = Reference(str, init=False)
-    """Email address of the resource, formed as name@domain."""
-    created_at: Reference[Self, UTCDate] = Reference(UTCDate, init=False)
-    """Creation date of the account."""
-    used_disk_quota: Reference[Self, int] = Reference(int, init=False)
-    """Amount of disk space currently used by this account (bytes)."""
-
-
 class Account(GettableData, SettableData, QueryableData, DataType):  # pyright: ignore[reportUnsafeMultipleInheritance]
     """Defines a user or group account for authentication and email access."""
 
@@ -462,8 +302,8 @@ class Account(GettableData, SettableData, QueryableData, DataType):  # pyright: 
 
     id: Reference[Self, ID] = Reference(ID, init=False)
     """The id the server gave the object."""
-    data_type: Reference[Self, Literal["User", "Group", "Resource"]] = Reference(
-        Literal["User", "Group", "Resource"], attr_name="@type", init=False
+    data_type: Reference[Self, Literal["User", "Group"]] = Reference(
+        Literal["User", "Group"], attr_name="@type", init=False
     )
     """The variant this is, its `@type`."""
     email_address: Reference[Self, str] = Reference(str, init=False)
